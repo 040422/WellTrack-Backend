@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/WellTrack.Api/WellTrack.Api.csproj" />
+    <Project Path="src/WellTrack.Modules.Compliance/WellTrack.Modules.Compliance.csproj" />
+    <Project Path="src/WellTrack.Modules.Engagement/WellTrack.Modules.Engagement.csproj" />
+    <Project Path="src/WellTrack.Modules.Identity/WellTrack.Modules.Identity.csproj" />
+    <Project Path="src/WellTrack.Modules.Notification/WellTrack.Modules.Notification.csproj" />
+    <Project Path="src/WellTrack.Modules.Participation/WellTrack.Modules.Participation.csproj" />
+    <Project Path="src/WellTrack.Modules.Reporting/WellTrack.Modules.Reporting.csproj" />
+    <Project Path="src/WellTrack.Modules.Wellness/WellTrack.Modules.Wellness.csproj" />
+    <Project Path="src/WellTrack.SharedKernel/WellTrack.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WellTrack.Compliance.Tests/WellTrack.Compliance.Tests.csproj" />
+    <Project Path="tests/WellTrack.Engagement.Tests/WellTrack.Engagement.Tests.csproj" />
+    <Project Path="tests/WellTrack.Identity.Tests/WellTrack.Identity.Tests.csproj" />
+    <Project Path="tests/WellTrack.Integration.Tests/WellTrack.Integration.Tests.csproj" />
+    <Project Path="tests/WellTrack.Notification.Tests/WellTrack.Notification.Tests.csproj" />
+    <Project Path="tests/WellTrack.Participation.Tests/WellTrack.Participation.Tests.csproj" />
+    <Project Path="tests/WellTrack.Reporting.Tests/WellTrack.Reporting.Tests.csproj" />
+    <Project Path="tests/WellTrack.Wellness.Tests/WellTrack.Wellness.Tests.csproj" />
+  </Folder>
+</Solution>
