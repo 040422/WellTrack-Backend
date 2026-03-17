@@ -12,7 +12,7 @@ using WellTrack.Modules.Wellness.Infrastructure.EF;
 namespace WellTrack.Modules.Wellness.Migrations
 {
     [DbContext(typeof(ProgramDbContext))]
-    [Migration("20260317064409_InitialCreate")]
+    [Migration("20260317113758_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

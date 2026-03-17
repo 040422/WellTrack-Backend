@@ -12,7 +12,7 @@ using WellTrack.Modules.Notification.Infrastructure.EF;
 namespace WellTrack.Modules.Notification.Migrations
 {
     [DbContext(typeof(NotificationDbContext))]
-    [Migration("20260317064245_InitialCreate")]
+    [Migration("20260317113700_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
