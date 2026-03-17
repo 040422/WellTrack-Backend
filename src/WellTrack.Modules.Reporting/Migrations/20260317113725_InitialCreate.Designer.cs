@@ -12,8 +12,8 @@ using WellTrack.Modules.Reporting.Infrastructure.EF;
 namespace WellTrack.Modules.Reporting.Migrations
 {
     [DbContext(typeof(ReportingDbContext))]
-    [Migration("20260317070355_SyncReportingModels")]
-    partial class SyncReportingModels
+    [Migration("20260317113725_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

@@ -12,7 +12,7 @@ using WellTrack.Modules.Identity.Infrastructure.EF;
 namespace WellTrack.Modules.Identity.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
-    [Migration("20260317064202_InitialCreate")]
+    [Migration("20260317113626_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
