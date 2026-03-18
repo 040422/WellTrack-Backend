@@ -1,4 +1,13 @@
+using System.Reflection;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+
+using Microsoft.OpenApi.Models;
+using WellTrack.Api.Middleware;
+using WellTrack.Api.Services;
 using WellTrack.Modules.Compliance.Infrastructure.EF;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
 using WellTrack.Modules.Identity.Infrastructure.EF;
@@ -6,14 +15,55 @@ using WellTrack.Modules.Notification.Infrastructure.EF;
 using WellTrack.Modules.Participation.Infrastructure.EF;
 using WellTrack.Modules.Reporting.Infrastructure.EF;
 using WellTrack.Modules.Wellness.Infrastructure.EF;
+using WellTrack.SharedKernel.Interfaces;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-builder.Services.AddSwaggerGen();
+builder.Services.AddControllers()
+	.ConfigureApplicationPartManager(manager =>
+	{
+		var assemblies = AppDomain.CurrentDomain.GetAssemblies()
+			.Where(a => a.FullName!.StartsWith("WellTrack"));
+
+		foreach (var assembly in assemblies)
+		{
+			manager.ApplicationParts.Add(new Microsoft.AspNetCore.Mvc.ApplicationParts.AssemblyPart(assembly));
+		}
+	});
+
+builder.Services.AddEndpointsApiExplorer();
+
+
+builder.Services.AddSwaggerGen(c =>
+{
+	c.SwaggerDoc("v1", new OpenApiInfo { Title = "WellTrack API", Version = "v1" });
+	c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
+	c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+	{
+		Description = "JWT Authorization header using the Bearer scheme",
+		Name = "Authorization",
+		In = ParameterLocation.Header,
+		Type = SecuritySchemeType.ApiKey,
+		Scheme = "Bearer"
+	});
+	c.AddSecurityRequirement(new OpenApiSecurityRequirement
+	{
+		{
+			new OpenApiSecurityScheme
+			{
+				Reference = new OpenApiReference
+				{
+					Type = ReferenceType.SecurityScheme,
+					Id = "Bearer"
+				}
+			},
+			Array.Empty<string>()
+		}
+	});
+});
+
 
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -53,38 +103,185 @@ builder.Services.AddDbContext<NotificationDbContext>(options =>
 		connectionString,
 		x => x.MigrationsAssembly("WellTrack.Modules.Notification")));
 
-var app = builder.Build();
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.MapOpenApi();
-	app.UseSwagger();
-	app.UseSwaggerUI();
-}
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
-app.UseHttpsRedirection();
 
-var summaries = new[]
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+
+//Add your AddScope lines as per your modules
+//Module Identity
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+//Module ProgramManagement
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+//Module Participation
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+//Module Compliance
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+//Module Engagement
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+//Module Reports and analysis
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+//Module Notification
+//services Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+//Repository Scopes
+//#1
+//#2
+//#3
+//#4
+//#5
+//#6
+//#7
+
+
+builder.Services.AddHttpContextAccessor();
+
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "YourSuperSecretKeyForJWTTokenGeneration12345";
+var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "WellTrack";
+var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "WellTrackUsers";
+
+builder.Services.AddAuthentication(options =>
 {
-	"Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-app.MapGet("/weatherforecast", () =>
-{
-	var forecast = Enumerable.Range(1, 5).Select(index =>
-		new WeatherForecast
-		(
-			DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-			Random.Shared.Next(-20, 55),
-			summaries[Random.Shared.Next(summaries.Length)]
-		))
-		.ToArray();
-	return forecast;
+	options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+	options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
 })
-.WithName("GetWeatherForecast");
+.AddJwtBearer(options =>
+{
+	options.TokenValidationParameters = new TokenValidationParameters
+	{
+		ValidateIssuer = true,
+		ValidateAudience = true,
+		ValidateLifetime = true,
+		ValidateIssuerSigningKey = true,
+		ValidIssuer = jwtIssuer,
+		ValidAudience = jwtAudience,
+		IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+	};
+});
+
+builder.Services.AddAuthorization();
+
+
+var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+	c.SwaggerEndpoint("/swagger/v1/swagger.json", "WellTrack API v1");
+	c.RoutePrefix = "swagger";
+});
+
+
+app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
