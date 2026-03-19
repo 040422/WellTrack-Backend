@@ -103,7 +103,9 @@ builder.Services.AddDbContext<NotificationDbContext>(options =>
 		connectionString,
 		x => x.MigrationsAssembly("WellTrack.Modules.Notification")));
 
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+builder.Services.AddAutoMapper(cfg => {
+
+}, AppDomain.CurrentDomain.GetAssemblies());
 
 
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
