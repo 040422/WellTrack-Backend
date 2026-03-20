@@ -12,6 +12,7 @@ using WellTrack.Modules.Compliance.Infrastructure.EF;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
 using WellTrack.Modules.Identity.Infrastructure.EF;
 using WellTrack.Modules.Notification.Infrastructure.EF;
+using WellTrack.Modules.Participation.Extensions;
 using WellTrack.Modules.Participation.Infrastructure.EF;
 using WellTrack.Modules.Reporting.Infrastructure.EF;
 using WellTrack.Modules.Wellness.Infrastructure.EF;
@@ -150,7 +151,7 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 //Module Participation
 //services Scopes
-//#1
+builder.Services.AddGoalModule();
 //#2
 //#3
 //#4
