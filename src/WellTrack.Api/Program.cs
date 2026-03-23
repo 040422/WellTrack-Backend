@@ -10,7 +10,9 @@ using WellTrack.Api.Middleware;
 using WellTrack.Api.Services;
 using WellTrack.Modules.Compliance.Infrastructure.EF;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
+using WellTrack.Modules.Identity.Application.Services;
 using WellTrack.Modules.Identity.Infrastructure.EF;
+using WellTrack.Modules.Identity.Repositories;
 using WellTrack.Modules.Notification.Infrastructure.EF;
 using WellTrack.Modules.Participation.Extensions;
 using WellTrack.Modules.Participation.Infrastructure.EF;
@@ -120,16 +122,17 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 //Add your AddScope lines as per your modules
 //Module Identity
 //services Scopes
-//#1
-//#2
-//#3
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthService,AuthService>();
+builder.Services.AddScoped<ILogAuditService, LogAuditService>();
 //#4
 //#5
 //#6
 //#7
 //Repository Scopes
-//#1
-//#2
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+
 //#3
 //#4
 //#5
