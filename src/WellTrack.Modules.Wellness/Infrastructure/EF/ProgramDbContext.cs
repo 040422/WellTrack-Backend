@@ -10,7 +10,7 @@ public class ProgramDbContext : DbContext
 	{
 	}
 
-	public DbSet<Program> Programs { get; set; }
+	public DbSet<programs> Programs { get; set; }
 	public DbSet<Activity> Activities { get; set; }
 	public DbSet<Session> Sessions { get; set; }
 	public DbSet<SessionAttendance> SessionAttendances { get; set; }
@@ -20,7 +20,7 @@ public class ProgramDbContext : DbContext
 	{
 		base.OnModelCreating(modelBuilder);
 
-		modelBuilder.Entity<Program>(entity =>
+		modelBuilder.Entity<programs>(entity =>
 		{
 			entity.ToTable("Programs", "Wellness");
 			entity.HasKey(e => e.Id);
@@ -83,8 +83,8 @@ public class ProgramDbContext : DbContext
 		var program2Id = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
 		var seedDate = new DateTime(2026, 3, 1, 0, 0, 0, DateTimeKind.Utc);
 
-		modelBuilder.Entity<Program>().HasData(
-			new Program
+		modelBuilder.Entity<programs>().HasData(
+			new programs
 			{
 				Id = program1Id,
 				Title = "Fitness Challenge 2026",
@@ -95,7 +95,7 @@ public class ProgramDbContext : DbContext
 				Status = SharedKernel.Enum.StatusType.Active,
 				CreatedAt = seedDate
 			},
-			new Program
+			new programs
 			{
 				Id = program2Id,
 				Title = "Mental Health Awareness",
