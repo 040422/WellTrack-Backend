@@ -20,6 +20,6 @@ namespace WellTrack.Modules.Wellness.Domain.Entities
 		public Guid? SessionID { get; set; }
 		public string? SessionTitle { get; set; }
 
-		public Program? Program { get; set; }
+		public programs? Program { get; set; }
 	}
 }
