@@ -66,6 +66,7 @@ namespace WellTrack.Modules.Participation.Application.Services
 
 
 		//UPDATE GOAL PROGRESS only BY ID
+		//update
 		public async Task UpdateGoalProgressAsync(Guid goalId, decimal progressValue)
 		{
 			var goal = await _goalRepository.GetByIdAsync(goalId);

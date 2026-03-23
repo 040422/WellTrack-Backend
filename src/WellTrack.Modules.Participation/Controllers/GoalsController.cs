@@ -71,7 +71,8 @@ namespace WellTrack.Modules.Participation.Controllers
 			var updated = goals.FirstOrDefault(g => g.Id == id);
 			return Ok(new ApiResponse<object>(updated ?? (object)new { id }, "Progress updated successfully"));
 		}
-
+		//DELETE /api/v1/goals/{id}
+		//Delete goal by ID, only if it belongs to the current user
 		[HttpDelete("{id}")]
 		public async Task<ActionResult<ApiResponse<object>>> Delete(Guid id)
 		{

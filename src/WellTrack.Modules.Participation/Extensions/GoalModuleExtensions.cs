@@ -13,7 +13,7 @@ namespace WellTrack.Modules.Participation.Extensions
 		public static IServiceCollection AddGoalModule(this IServiceCollection services){
 			services.AddScoped<IGoalTrackingService, GoalTrackingService>();
 			services.AddScoped<IGoalRepository, SQLGoalRepository>();
-			services.AddAutoMapper(cfg => { }, typeof(GoalModuleExtensions));
+			//services.AddAutoMapper(cfg => { }, typeof(GoalModuleExtensions));
 			return services;
 		}
 	}

@@ -156,20 +156,12 @@ builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
 //Module Participation
 //services Scopes
 builder.Services.AddGoalModule();
-//#2
+builder.Services.AddParticipationModule();
 //#3
 //#4
 //#5
 //#6
-//#7
-//Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+
 
 //Module Compliance
 //services Scopes
