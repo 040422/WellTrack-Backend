@@ -1,0 +1,96 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using WellTrack.Modules.Wellness.Application.DTOs;
+using WellTrack.Modules.Wellness.Application.Service;
+using WellTrack.Modules.Wellness.Application.Services;
+using WellTrack.SharedKernel.Wrappers;
+
+namespace WellTrack.Modules.Wellness.Controllers
+{
+	[ApiController]
+	[Route("api/v1/programs")]
+	public class ProgramController : ControllerBase // Inheriting from ControllerBase is better for APIs
+	{
+		// Removed _programDbContext as Controllers should only talk to Services, not the DB directly.
+		private readonly IProgramService _programService;
+		private readonly IMapper _mapper;
+
+		public ProgramController(IProgramService programService, IMapper mapper)
+		{
+			_programService = programService;
+			_mapper = mapper;
+		}
+
+		[HttpGet]
+		// Removed redundant [Route("GetAllPrograms")] to follow REST standards (GET api/v1/programs)
+		public async Task<ActionResult<ApiResponse<IEnumerable<ProgramDto>>>> GetAll()
+		{
+			var programs = await _programService.GetAllProgramsAsync();
+			// Map to DTOs if the service returns Entities; if it already returns DTOs, just pass it through.
+			var programDtos = _mapper.Map<IEnumerable<ProgramDto>>(programs);
+			return Ok(new ApiResponse<IEnumerable<ProgramDto>>(programDtos));
+		}
+
+		[HttpGet("{id:guid}", Name = "GetProgram")]
+		public async Task<ActionResult<ApiResponse<ProgramDto?>>> GetById([FromRoute] Guid id)
+		{
+			var program = await _programService.GetProgramByIdAsync(id);
+
+			if (program == null)
+			{
+				// ApiResponse<ProgramDto?> allows for a null data property safely
+				return NotFound(new ApiResponse<ProgramDto?>(null, "Program not found"));
+			}
+
+			return Ok(new ApiResponse<ProgramDto>(program));
+		}
+
+		[HttpPost]
+		// Standard POST api/v1/programs
+		public async Task<ActionResult<ApiResponse<ProgramDto>>> Add([FromBody] AddDto addDto)
+		{
+			var program = await _programService.AddAsync(addDto);
+
+			// Correctly returns 201 Created with the location header
+			return CreatedAtRoute(
+				"GetProgram",
+				new { id = program.Id },
+				new ApiResponse<ProgramDto>(program, "Program created successfully")
+			);
+		}
+
+		[HttpPut("{id:guid}")]
+		public async Task<ActionResult<ApiResponse<ProgramDto?>>> Update([FromRoute] Guid id, [FromBody] UpdateDto updateDto)
+		{
+			var updatedProgram = await _programService.UpdateAsync(id, updateDto);
+
+			if (updatedProgram == null)
+			{
+				return NotFound(new ApiResponse<ProgramDto?>(null, "Program not found"));
+			}
+
+			return Ok(new ApiResponse<ProgramDto>(updatedProgram, "Program updated successfully"));
+		}
+
+		[HttpDelete("{id:guid}")]
+		public async Task<ActionResult<ApiResponse<string?>>> Delete([FromRoute] Guid id)
+		{
+			await _programService.DeleteAsync(id);
+			return Ok(new ApiResponse<string?>(null, "Program deleted successfully"));
+		}
+
+		[HttpPatch("{id:guid}/deactivate")]
+		public async Task<ActionResult<ApiResponse<object>>> Deactivate([FromRoute] Guid id)
+		{
+			// Renamed from 'Deactive' to 'Deactivate' (Verb)
+			// Currently a mock response as per your design
+			var result = new { programId = id, deactivated = true };
+			return Ok(new ApiResponse<object>(result, "Program deactivated successfully"));
+		}
+
+
+	}
+}
