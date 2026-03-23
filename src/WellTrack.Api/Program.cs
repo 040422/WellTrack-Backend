@@ -12,6 +12,7 @@ using WellTrack.Modules.Compliance.Infrastructure.EF;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
 using WellTrack.Modules.Identity.Infrastructure.EF;
 using WellTrack.Modules.Notification.Infrastructure.EF;
+using WellTrack.Modules.Participation.Extensions;
 using WellTrack.Modules.Participation.Infrastructure.EF;
 using WellTrack.Modules.Reporting.Infrastructure.EF;
 using WellTrack.Modules.Wellness.Application.Service;
@@ -154,21 +155,13 @@ builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
 
 //Module Participation
 //services Scopes
-//#1
-//#2
+builder.Services.AddGoalModule();
+builder.Services.AddParticipationModule();
 //#3
 //#4
 //#5
 //#6
-//#7
-//Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+
 
 //Module Compliance
 //services Scopes
