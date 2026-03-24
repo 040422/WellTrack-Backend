@@ -13,6 +13,7 @@ using WellTrack.Modules.Engagement.Application.Services;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
 using WellTrack.Modules.Engagement.Mapping;
 using WellTrack.Modules.Engagement.Repositories;
+using WellTrack.Modules.Identity.Application.Services;
 using WellTrack.Modules.Identity.Infrastructure.EF;
 using WellTrack.Modules.Identity.Repositories;
 using WellTrack.Modules.Notification.Infrastructure.EF;
