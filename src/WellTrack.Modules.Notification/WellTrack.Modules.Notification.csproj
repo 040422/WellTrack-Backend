@@ -10,9 +10,11 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
 	  <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+	  <PackageReference Include="MailKit" Version="4.15.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\WellTrack.Modules.Identity\WellTrack.Modules.Identity.csproj" />
     <ProjectReference Include="..\WellTrack.SharedKernel\WellTrack.SharedKernel.csproj" />
   </ItemGroup>
 

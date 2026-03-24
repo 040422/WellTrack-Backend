@@ -1,0 +1,15 @@
+﻿using WellTrack.Modules.Identity.Application.DTOs;
+
+namespace WellTrack.Modules.Identity.Application.Services
+{
+	public interface IAuthService
+	{
+		Task<LoginResponseDto> LoginAsync(LoginDto loginDto);
+
+		Task LogoutAsync(Guid id);
+
+		Task<UserDto> GetProfileAsync(Guid userId);
+
+		Task ChangePasswordAsync(Guid userId, ChangePasswordDto changePasswordDto);
+	}
+}

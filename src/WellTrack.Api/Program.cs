@@ -14,10 +14,16 @@ using WellTrack.Modules.Engagement.Infrastructure.EF;
 using WellTrack.Modules.Engagement.Mapping;
 using WellTrack.Modules.Engagement.Repositories;
 using WellTrack.Modules.Identity.Infrastructure.EF;
+using WellTrack.Modules.Identity.Repositories;
 using WellTrack.Modules.Notification.Infrastructure.EF;
+using WellTrack.Modules.Participation.Extensions;
 using WellTrack.Modules.Participation.Infrastructure.EF;
 using WellTrack.Modules.Reporting.Infrastructure.EF;
+using WellTrack.Modules.Wellness.Application.Service;
+using WellTrack.Modules.Wellness.Application.Services;
 using WellTrack.Modules.Wellness.Infrastructure.EF;
+using WellTrack.Modules.Wellness.mappings;
+using WellTrack.Modules.Wellness.Repositories;
 using WellTrack.SharedKernel.Interfaces;
 
 
@@ -106,6 +112,7 @@ builder.Services.AddDbContext<NotificationDbContext>(options =>
 		connectionString,
 		x => x.MigrationsAssembly("WellTrack.Modules.Notification")));
 
+// This explicitly tells AutoMapper to scan these assemblies for Profiles
 builder.Services.AddAutoMapper(cfg => {
 
 }, AppDomain.CurrentDomain.GetAssemblies());
@@ -117,16 +124,17 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 //Add your AddScope lines as per your modules
 //Module Identity
 //services Scopes
-//#1
-//#2
-//#3
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthService,AuthService>();
+builder.Services.AddScoped<ILogAuditService, LogAuditService>();
 //#4
 //#5
 //#6
 //#7
 //Repository Scopes
-//#1
-//#2
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+
 //#3
 //#4
 //#5
@@ -135,39 +143,30 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 //Module ProgramManagement
 //services Scopes
-//#1
-//#2
-//#3
+builder.Services.AddScoped<IProgramService, ProgramService>();
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<WellnessMappingProfile>());
+builder.Services.AddScoped<IActivityService, ActivityService>();
+builder.Services.AddScoped<ISessionService, SessionService>();
 //#4
 //#5
 //#6
 //#7
 //Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+builder.Services.AddScoped<IProgramRepository, ProgramRepository>();
+builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
+
+
+
 
 //Module Participation
 //services Scopes
-//#1
-//#2
+builder.Services.AddGoalModule();
+builder.Services.AddParticipationModule();
 //#3
 //#4
 //#5
 //#6
-//#7
-//Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+
 
 //Module Compliance
 //services Scopes
