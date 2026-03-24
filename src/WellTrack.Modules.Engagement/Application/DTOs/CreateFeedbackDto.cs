@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace WellTrack.Modules.Engagement.Application.DTOs
+{
+	public class CreateFeedbackDto
+	{
+		public Guid ProgramId { get; set; }
+		public Guid? ActivityId { get; set; } 
+		public int Rating { get; set; }
+		public string? Comments { get; set; }
+	}
+}
