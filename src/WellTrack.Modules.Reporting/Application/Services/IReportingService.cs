@@ -9,5 +9,7 @@ namespace WellTrack.Modules.Reporting.Application.Services
 		Task<ComplianceReportDto> GetComplianceReportAsync();
 		Task<ParticipationTrendReportDto> GetParticipationTrendsAsync();
 		Task<EngagementScoreReportDto> GetEngagementScoresAsync();
+
+		Task<List<UserDistributionDto>> GetUserDistributionAsync();
 	}
 }
