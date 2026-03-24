@@ -148,7 +148,7 @@ builder.Services.AddScoped<ISessionService, SessionService>();
 //Repository Scopes
 builder.Services.AddScoped<IProgramRepository, ProgramRepository>();
 builder.Services.AddScoped<IActivityRepository, ActivityRepository>();
-
+builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
 
 

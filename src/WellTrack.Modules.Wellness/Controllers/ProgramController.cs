@@ -12,6 +12,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/programs")]
+	
 	public class ProgramController : ControllerBase // Inheriting from ControllerBase is better for APIs
 	{
 		// Removed _programDbContext as Controllers should only talk to Services, not the DB directly.
@@ -23,6 +24,9 @@ namespace WellTrack.Modules.Wellness.Controllers
 			_programService = programService;
 			_mapper = mapper;
 		}
+
+	
+
 
 		[HttpGet]
 		// Removed redundant [Route("GetAllPrograms")] to follow REST standards (GET api/v1/programs)
@@ -50,9 +54,9 @@ namespace WellTrack.Modules.Wellness.Controllers
 
 		[HttpPost]
 		// Standard POST api/v1/programs
-		public async Task<ActionResult<ApiResponse<ProgramDto>>> Add([FromBody] AddDto addDto)
+		public async Task<ActionResult<ApiResponse<ProgramDto>>> Add([FromBody] CreatePragramDto addDto)
 		{
-			var program = await _programService.AddAsync(addDto);
+			var program = await _programService.CreateProgramAsync(addDto);
 
 			// Correctly returns 201 Created with the location header
 			return CreatedAtRoute(
@@ -63,9 +67,9 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 
 		[HttpPut("{id:guid}")]
-		public async Task<ActionResult<ApiResponse<ProgramDto?>>> Update([FromRoute] Guid id, [FromBody] UpdateDto updateDto)
+		public async Task<ActionResult<ApiResponse<ProgramDto?>>> Update([FromRoute] Guid id, [FromBody] UpdateProgramDto updateDto)
 		{
-			var updatedProgram = await _programService.UpdateAsync(id, updateDto);
+			var updatedProgram = await _programService.UpdateProgramAsync(id, updateDto);
 
 			if (updatedProgram == null)
 			{
@@ -78,7 +82,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		[HttpDelete("{id:guid}")]
 		public async Task<ActionResult<ApiResponse<string?>>> Delete([FromRoute] Guid id)
 		{
-			await _programService.DeleteAsync(id);
+			await _programService.DeleteProgramAsync(id);
 			return Ok(new ApiResponse<string?>(null, "Program deleted successfully"));
 		}
 
@@ -90,7 +94,6 @@ namespace WellTrack.Modules.Wellness.Controllers
 			var result = new { programId = id, deactivated = true };
 			return Ok(new ApiResponse<object>(result, "Program deactivated successfully"));
 		}
-
-
+		
 	}
 }

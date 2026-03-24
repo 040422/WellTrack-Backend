@@ -4,7 +4,7 @@ using System.Text;
 
 namespace WellTrack.Modules.Wellness.Application.DTOs
 {
-	public class UpdateDto
+	public class UpdateProgramDto
 	{
 		public string Title { get; set; } = string.Empty;
 		public string Description { get; set; } = string.Empty;

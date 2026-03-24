@@ -8,6 +8,7 @@ namespace WellTrack.Modules.Wellness.Repositories
 {
 	public interface IProgramRepository : IRepository<programs>{
 		Task<IEnumerable<programs>> GetActivePrograms();
+		
 
 	}
 }
