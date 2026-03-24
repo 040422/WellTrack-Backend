@@ -9,9 +9,15 @@ using Microsoft.OpenApi.Models;
 using WellTrack.Api.Middleware;
 using WellTrack.Api.Services;
 using WellTrack.Modules.Compliance.Infrastructure.EF;
+using WellTrack.Modules.Engagement.Application.Services;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
+using WellTrack.Modules.Engagement.Mapping;
+using WellTrack.Modules.Engagement.Repositories;
+using WellTrack.Modules.Identity.Application.Services;
 using WellTrack.Modules.Identity.Infrastructure.EF;
+using WellTrack.Modules.Identity.Repositories;
 using WellTrack.Modules.Notification.Infrastructure.EF;
+using WellTrack.Modules.Participation.Extensions;
 using WellTrack.Modules.Participation.Infrastructure.EF;
 using WellTrack.Modules.Reporting.Infrastructure.EF;
 using WellTrack.Modules.Wellness.Application.Service;
@@ -119,16 +125,17 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 //Add your AddScope lines as per your modules
 //Module Identity
 //services Scopes
-//#1
-//#2
-//#3
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthService,AuthService>();
+builder.Services.AddScoped<ILogAuditService, LogAuditService>();
 //#4
 //#5
 //#6
 //#7
 //Repository Scopes
-//#1
-//#2
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+
 //#3
 //#4
 //#5
@@ -154,21 +161,13 @@ builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
 //Module Participation
 //services Scopes
-//#1
-//#2
+builder.Services.AddGoalModule();
+builder.Services.AddParticipationModule();
 //#3
 //#4
 //#5
 //#6
-//#7
-//Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+
 
 //Module Compliance
 //services Scopes
@@ -190,21 +189,13 @@ builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
 //Module Engagement
 //services Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+builder.Services.AddScoped<IEngagementService, EngagementService>();
+builder.Services.AddScoped<IFeedbackService, FeedbackService>();
 //Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+builder.Services.AddScoped<IEngagementRepository, EngagementRepository>();
+builder.Services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+
+builder.Services.AddAutoMapper(cfs=>cfs.AddProfile<MappingProfile>());
 
 //Module Reports and analysis
 //services Scopes
