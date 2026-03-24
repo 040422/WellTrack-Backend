@@ -9,7 +9,10 @@ using Microsoft.OpenApi.Models;
 using WellTrack.Api.Middleware;
 using WellTrack.Api.Services;
 using WellTrack.Modules.Compliance.Infrastructure.EF;
+using WellTrack.Modules.Engagement.Application.Services;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
+using WellTrack.Modules.Engagement.Mapping;
+using WellTrack.Modules.Engagement.Repositories;
 using WellTrack.Modules.Identity.Application.Services;
 using WellTrack.Modules.Identity.Infrastructure.EF;
 using WellTrack.Modules.Identity.Repositories;
@@ -188,21 +191,13 @@ builder.Services.AddParticipationModule();
 
 //Module Engagement
 //services Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+builder.Services.AddScoped<IEngagementService, EngagementService>();
+builder.Services.AddScoped<IFeedbackService, FeedbackService>();
 //Repository Scopes
-//#1
-//#2
-//#3
-//#4
-//#5
-//#6
-//#7
+builder.Services.AddScoped<IEngagementRepository, EngagementRepository>();
+builder.Services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+
+builder.Services.AddAutoMapper(cfs=>cfs.AddProfile<MappingProfile>());
 
 //Module Reports and analysis
 //services Scopes
