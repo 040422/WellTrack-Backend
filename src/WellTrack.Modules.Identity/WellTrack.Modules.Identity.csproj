@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\WellTrack.Modules.Participation\WellTrack.Modules.Participation.csproj" />
+    <ProjectReference Include="..\WellTrack.Modules.Engagement\WellTrack.Modules.Engagement.csproj" />
     <ProjectReference Include="..\WellTrack.SharedKernel\WellTrack.SharedKernel.csproj" />
   </ItemGroup>
 

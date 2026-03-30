@@ -12,16 +12,10 @@ namespace WellTrack.Modules.Compliance.Controllers
 {
 	[ApiController]
 	[Route("api/v1/audits")]
-	//[Authorize]
+	[Authorize]
 	public class AuditsController : ControllerBase
 	{
 		private readonly IAuditService _auditService;
-
-		private string? Role => User.FindFirstValue(ClaimTypes.Role) ?? User.FindFirstValue("role");
-
-		private bool IsCompliance => Role is "ComplianceOfficer";
-		private bool IsAdmin => Role is "Admin";
-		private bool IsComplianceOrAdmin => IsCompliance || IsAdmin;
 
 		public AuditsController(IAuditService auditService)
 		{
@@ -36,9 +30,9 @@ namespace WellTrack.Modules.Compliance.Controllers
 		}
 
 		[HttpPost]
+		[Authorize(Roles = "ComplianceOfficer,Admin")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Create([FromBody] CreateAuditDto dto)
 		{
-			//if (!IsComplianceOrAdmin) return Forbid();
 
 			if (dto == null)
 			{
@@ -50,33 +44,33 @@ namespace WellTrack.Modules.Compliance.Controllers
 		}
 
 		[HttpPatch("{id}/submit")]
+		[Authorize(Roles = "ComplianceOfficer,Admin")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Submit(Guid id)
 		{
-			//if (!IsComplianceOrAdmin) return Forbid();
 			var audit = await _auditService.SubmitAuditAsync(id);
 			return Ok(new ApiResponse<AuditDto>(audit, "Audit submitted for approval"));
 		}
 
 		[HttpPatch("{id}/approve")]
+		[Authorize(Roles = "Admin")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Approve(Guid id)
 		{
-			//if (!IsAdmin) return Forbid();
 			var audit = await _auditService.ApproveAuditAsync(id);
 			return Ok(new ApiResponse<AuditDto>(audit, "Audit approved"));
 		}
 
 		[HttpPatch("{id}/reject")]
+		[Authorize(Roles = "Admin")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Reject(Guid id, [FromBody] RejectAuditDto dto)
 		{
-			//if (!IsAdmin) return Forbid();
 			var audit = await _auditService.RejectAuditAsync(id, dto);
 			return Ok(new ApiResponse<AuditDto>(audit, "Audit Rejected"));
 		}
 
 		[HttpPatch("{id}/close")]
+		[Authorize(Roles = "Admin")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> CloseAuditAsync(Guid id, [FromBody] CloseAuditDto dto)
 		{
-			//if (!IsAdmin) return Forbid();
 			var audit = await _auditService.CloseAuditAsync(id, dto);
 			return Ok(new ApiResponse<AuditDto>(audit, "Audit closed"));
 		}

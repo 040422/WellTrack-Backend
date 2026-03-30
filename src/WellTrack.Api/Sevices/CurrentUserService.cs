@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using WellTrack.Modules.Identity.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
@@ -13,7 +14,17 @@ public class CurrentUserService : ICurrentUserService
 		this.httpContextAccessor = httpContextAccessor;
 	}
 
-	public string? UserId => httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+	public Guid UserId
+	{
+		get
+		{
+			var claim = httpContextAccessor.HttpContext?.User?.FindFirstValue(JwtRegisteredClaimNames.Sub)
+					 ?? httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+
+			return Guid.TryParse(claim, out var id) ? id : Guid.Empty;
+		}
+	}
+
 	public string? Name => httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.Name);
 
 	public string? Email => httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.Email);

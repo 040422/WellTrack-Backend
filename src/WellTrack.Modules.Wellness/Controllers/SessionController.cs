@@ -10,6 +10,7 @@ using WellTrack.Modules.Wellness.Application.DTOs;
 using WellTrack.SharedKernel.Wrappers;
 using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Authorization;
+using WellTrack.SharedKernel.Interfaces;
 
 namespace WellTrack.Modules.Wellness.Controllers
 {
@@ -19,16 +20,14 @@ namespace WellTrack.Modules.Wellness.Controllers
 	public class SessionController:ControllerBase
 	{
 	private readonly ISessionService _sessionService;
-		public SessionController(ISessionService sessionService)
+		private readonly ICurrentUserService currentUserService;
+
+		public SessionController(ISessionService sessionService,ICurrentUserService currentUserService)
 		{
-		_sessionService = sessionService;
-			
+			_sessionService = sessionService;
+			this.currentUserService = currentUserService;
 		}
-		private Guid CurrentUserId => Guid.Parse(
-			User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-			?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-			?? User.FindFirstValue("sub")
-			?? Guid.Empty.ToString());
+
 
 
 		// GET /api/v1/sessions/all — HR/Admin sees all sessions
@@ -47,21 +46,21 @@ namespace WellTrack.Modules.Wellness.Controllers
 		[HttpGet]
 
 		public async Task<ActionResult<ApiResponse<IEnumerable<SessionDto>>>> GetCoachsession(){
-			var sessions = await _sessionService.GetByCoachIdAsync(CurrentUserId);
+			var sessions = await _sessionService.GetByCoachIdAsync(currentUserService.UserId);
 			return Ok(new ApiResponse<IEnumerable<SessionDto>>(sessions));
 		}
 
 		// GET /api/v1/sessions/upcoming
 		[HttpGet("Upcoming")]
 		public async Task<ActionResult<ApiResponse<IEnumerable<SessionDto>>>> GetUpcoming(){
-			var sessions = await _sessionService.GetUpcomingByCoachIdAsync(CurrentUserId);
+			var sessions = await _sessionService.GetUpcomingByCoachIdAsync(currentUserService.UserId);
 			return Ok(new ApiResponse<IEnumerable<SessionDto>>(sessions));
 
 		}
 		[HttpGet("stats")]
 		public async Task<ActionResult<ApiResponse<object>>> GetStats()
 		{
-			var stats = await _sessionService.GetCoachStatsAsync(CurrentUserId);
+			var stats = await _sessionService.GetCoachStatsAsync(currentUserService.UserId);
 			return Ok(new ApiResponse<object>(stats));
 		}
 		[HttpGet("{id}/session")]
@@ -75,7 +74,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		[HttpPost]
 		public async Task<ActionResult<ApiResponse<SessionDto>>> Create([FromBody] CreateSessionDto createsessiondto)
 		{
-			var session = await _sessionService.CreateAsync(createsessiondto, CurrentUserId);
+			var session = await _sessionService.CreateAsync(createsessiondto, currentUserService.UserId);
 			return CreatedAtAction(nameof(GetById), new { id = session.Id }, new ApiResponse<SessionDto>(session));
 		}
 		// PATCH /api/v1/sessions/{id}/status
@@ -119,7 +118,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		{
 			// The error happens here because the Service wants a different type.
 			// You might need to use AutoMapper or manually create the object:
-			var resource = await _sessionService.AddResourceAsync(id, createResourceDto, CurrentUserId);
+			var resource = await _sessionService.AddResourceAsync(id, createResourceDto, currentUserService.UserId);
 
 			return Ok(new ApiResponse<SessionResourceDto>(resource, "Resource added successfully"));
 		}

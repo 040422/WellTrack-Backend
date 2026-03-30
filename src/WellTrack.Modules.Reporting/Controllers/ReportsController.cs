@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using WellTrack.Modules.Identity.Infrastructure.EF;
 using WellTrack.Modules.Reporting.Application.DTOs;
 using WellTrack.Modules.Reporting.Application.Services;
+using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Modules.Reporting.Controllers
@@ -20,10 +21,6 @@ namespace WellTrack.Modules.Reporting.Controllers
 	public class ReportsController: ControllerBase
 	{
 		private readonly IReportingService _reportingService;
-
-
-		private bool IsHROrAdmin => User.FindFirstValue(ClaimTypes.Role) is "HR" or "Admin"
-		|| User.FindFirstValue("role") is "HR" or "Admin";
 
 		public ReportsController(IReportingService reportingService)
 		{
@@ -60,7 +57,6 @@ namespace WellTrack.Modules.Reporting.Controllers
 
 		[HttpGet("participation")]
 		[Authorize(Roles = "Admin,HR")]
-
 		public async Task<ActionResult<ApiResponse<object>>> GetParticipationReport()
 		{
 			var report = await _reportingService.GetParticipationTrendsAsync();

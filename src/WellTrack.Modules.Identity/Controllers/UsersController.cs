@@ -26,7 +26,7 @@ public class UsersController : ControllerBase
 	public async Task<ActionResult<ApiResponse<UserDto>>> UpdateMe([FromBody] UpdateProfileDto dto)
 	{
 
-		var user = await userService.UpdateProfileAsync(Guid.Parse(currentUserService.UserId), dto);
+		var user = await userService.UpdateProfileAsync(currentUserService.UserId, dto);
 		return Ok(new ApiResponse<UserDto>(user, "Profile updated successfully"));
 	}
 
@@ -34,7 +34,7 @@ public class UsersController : ControllerBase
 	[HttpGet("me")]
 	public async Task<ActionResult<ApiResponse<UserDto>>> GetMe()
 	{
-		var user = await userService.GetUserByIdAsync(Guid.Parse(currentUserService.UserId));
+		var user = await userService.GetUserByIdAsync(currentUserService.UserId);
 		return Ok(new ApiResponse<UserDto>(user));
 	}
 
@@ -43,7 +43,7 @@ public class UsersController : ControllerBase
 	[HttpPost("me/change-password")]
 	public async Task<ActionResult<ApiResponse<object>>> ChangePassword([FromBody] ChangePasswordDto dto)
 	{
-		await userService.ChangePasswordAsync(Guid.Parse(currentUserService.UserId), dto);
+		await userService.ChangePasswordAsync(currentUserService.UserId, dto);
 
 		return Ok(new ApiResponse<object>("Password changed successfully"));
 	}

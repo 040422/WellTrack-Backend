@@ -32,7 +32,7 @@ public class AuthController : ControllerBase
 
 	[HttpPost("logout")]
 	public async Task<ActionResult<ApiResponse<object>>> Logout(){
-		var userId = Guid.Parse(currentUserService.UserId);
+		var userId = currentUserService.UserId;
 
 		await authService.LogoutAsync(userId);
 
@@ -42,7 +42,7 @@ public class AuthController : ControllerBase
 	[HttpGet("profile")]
 	public async Task<ActionResult<ApiResponse<UserDto>>> GetProfile()
 	{
-		var userId = Guid.Parse(currentUserService.UserId);
+		var userId = currentUserService.UserId;
 		var name = currentUserService.Name;
 		var result = await authService.GetProfileAsync(userId);
 		result.Name = name;
@@ -52,7 +52,7 @@ public class AuthController : ControllerBase
 	[HttpPut("change-password")]
 	public async Task<ActionResult<ApiResponse<object>>> ChangePassword([FromBody] ChangePasswordDto changePasswordDto)
 	{
-		var userId = Guid.Parse(currentUserService.UserId);
+		var userId = currentUserService.UserId;
 
 		await authService.ChangePasswordAsync(userId, changePasswordDto);
 

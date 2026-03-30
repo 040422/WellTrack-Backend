@@ -29,12 +29,11 @@ namespace WellTrack.Modules.Wellness.Controllers
 
 			if (programId.HasValue)
 			{
-				// Only fetch activities for a specific program
+
 				data = await _activityService.GetActivitiesByProgramIdAsync(programId.Value);
 			}
 			else
 			{
-				// Fetch everything
 				data = await _activityService.GetAllActivitiesAsync();
 			}
 

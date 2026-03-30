@@ -12,7 +12,7 @@ namespace WellTrack.Modules.Compliance.Controllers
 {
 	[ApiController]
 	[Route("api/v1/compliance-records")]
-	//[Authorize]
+	[Authorize]
 	public class ComplianceController : ControllerBase
 	{
 		private readonly IComplianceService _complianceService;

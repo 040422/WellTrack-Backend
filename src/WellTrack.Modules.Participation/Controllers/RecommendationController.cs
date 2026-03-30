@@ -9,6 +9,7 @@ using WellTrack.Modules.Participation.Domain.Entities;
 using WellTrack.SharedKernel.Wrappers;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Authorization;
+using WellTrack.SharedKernel.Interfaces;
 
 namespace WellTrack.Modules.Participation.Controllers
 {
@@ -18,34 +19,28 @@ namespace WellTrack.Modules.Participation.Controllers
 	public class RecommendationController : ControllerBase
 	{
 		private readonly IRecommendationService _service;
+		private readonly ICurrentUserService currentUserService;
 
-		public RecommendationController(IRecommendationService service)
+		public RecommendationController(IRecommendationService service,ICurrentUserService currentUserService)
 		{
 			_service = service;
+			this.currentUserService = currentUserService;
 		}
 
-		
-		private Guid CurrentUserId => Guid.Parse(
-			User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-			?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-			?? User.FindFirstValue("sub")
-			?? Guid.Empty.ToString());    
 
-		private string CurrentUserName => User.FindFirstValue(ClaimTypes.Name) ?? "HR Manager";
-		private bool IsHROrAdmin => User.IsInRole("HR") || User.IsInRole("Admin");
-		
-
-
-		// --- GET Endpoints ---
 
 		[HttpGet]
+		[Authorize(Roles = "HR,Admin")]
 		public async Task<ActionResult<ApiResponse<IEnumerable<RecommendationDto>>>> GetAll()
 		{
-			// If HR/Admin, get all. If Coach, get only theirs.
-			var recs = IsHROrAdmin
-				? await _service.GetRecommendationsAsync()
-				: await _service.GetRecommendationsAsync(coachId: CurrentUserId);
+			var recs = await _service.GetRecommendationsAsync();
+			return Ok(new ApiResponse<IEnumerable<RecommendationDto>>(recs));
+		}
 
+		[HttpGet("my")]
+		public async Task<ActionResult<ApiResponse<IEnumerable<RecommendationDto>>>> GetMine()
+		{
+			var recs = await _service.GetRecommendationsAsync(currentUserService.UserId);
 			return Ok(new ApiResponse<IEnumerable<RecommendationDto>>(recs));
 		}
 
@@ -60,24 +55,23 @@ namespace WellTrack.Modules.Participation.Controllers
 		[HttpGet("approved")]
 		public async Task<ActionResult<ApiResponse<IEnumerable<RecommendationDto>>>> GetApproved()
 		{
-			// Employees/Public view
+
 			var recs = await _service.GetRecommendationsAsync(status: RecommendationStatus.Approved);
 			return Ok(new ApiResponse<IEnumerable<RecommendationDto>>(recs));
 		}
 
-		// --- POST/PATCH Endpoints ---
 
 		[HttpPost]
 		public async Task<ActionResult<ApiResponse<RecommendationDto>>> Create([FromBody] CreateRecommendationDto dto)
 		{
-			var result = await _service.CreateRecommendationAsync(dto, CurrentUserId);
+			var result = await _service.CreateRecommendationAsync(dto, currentUserService.UserId);
 			return Ok(new ApiResponse<RecommendationDto>(result, "Recommendation submitted for HR review"));
 		}
 
 		[HttpPatch("{id}/approve")]
 		public async Task<ActionResult<ApiResponse<RecommendationDto>>> Approve(Guid id)
 		{ 
-			var result = await _service.ApproveRecommendationAsync(id, CurrentUserName);
+			var result = await _service.ApproveRecommendationAsync(id, currentUserService.Name);
 			return Ok(new ApiResponse<RecommendationDto>(result, "Recommendation approved"));
 		}
 
@@ -85,7 +79,7 @@ namespace WellTrack.Modules.Participation.Controllers
 		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<RecommendationDto>>> Reject(Guid id)
 		{
-			var result = await _service.RejectRecommendationAsync(id, CurrentUserName);
+			var result = await _service.RejectRecommendationAsync(id, currentUserService.Name);
 			return Ok(new ApiResponse<RecommendationDto>(result, "Recommendation rejected"));
 		}
 	}

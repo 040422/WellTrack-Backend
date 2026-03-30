@@ -15,12 +15,6 @@ namespace WellTrack.Modules.Notification.Controllers
 		private readonly INotificationService notificationService;
 		private readonly ICurrentUserService currentUserService;
 
-		//private Guid CurrentUserId => Guid.Parse(
-		//User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-		//?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-		//?? User.FindFirstValue("sub")
-		//?? Guid.Empty.ToString());
-
 
 		public NotificationsController(INotificationService notificationService,ICurrentUserService currentUserService)
 		{
@@ -31,7 +25,7 @@ namespace WellTrack.Modules.Notification.Controllers
 
 		[HttpGet]
 		public async Task<ActionResult<ActionResult<IEnumerable<NotificationDto>>>> GetMyNotification(){
-			var notifications = await notificationService.GetByUserIdAsync(Guid.Parse(currentUserService.UserId));
+			var notifications = await notificationService.GetByUserIdAsync(currentUserService.UserId);
 
 			return Ok(new ApiResponse<IEnumerable<NotificationDto>>(notifications,"Your Notifications"));
 		}
@@ -44,7 +38,7 @@ namespace WellTrack.Modules.Notification.Controllers
 
 		[HttpGet("unread-count")]
 		public async Task<ActionResult<ApiResponse<object>>> GetUnreadCount(){
-			var notifications = await notificationService.GetByUserIdAsync(Guid.Parse(currentUserService.UserId));
+			var notifications = await notificationService.GetByUserIdAsync(currentUserService.UserId);
 			var count = notifications.Count(n => n.Status != "Read");
 
 			return Ok(new ApiResponse<object>(new { count }, "Count Task completetd"));

@@ -13,7 +13,7 @@ namespace WellTrack.Modules.Compliance.Controllers
 {
 	[ApiController]
 	[Route("api/v1/policies")]
-	//[Authorize]
+	[Authorize]
 	public class PolicyController : ControllerBase
 	{
 		private readonly IPolicyService _policyService;
