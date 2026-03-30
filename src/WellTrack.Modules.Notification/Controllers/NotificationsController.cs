@@ -1,9 +1,8 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Modules.Notification.Application.DTOs;
 using WellTrack.Modules.Notification.Application.Services;
+using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Modules.Notification.Controllers
@@ -14,23 +13,25 @@ namespace WellTrack.Modules.Notification.Controllers
 	public class NotificationsController:ControllerBase
 	{
 		private readonly INotificationService notificationService;
+		private readonly ICurrentUserService currentUserService;
 
-		private Guid CurrentUserId => Guid.Parse(
-		User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-		?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-		?? User.FindFirstValue("sub")
-		?? Guid.Empty.ToString());
+		//private Guid CurrentUserId => Guid.Parse(
+		//User.FindFirstValue(JwtRegisteredClaimNames.Sub)
+		//?? User.FindFirstValue(ClaimTypes.NameIdentifier)
+		//?? User.FindFirstValue("sub")
+		//?? Guid.Empty.ToString());
 
 
-		public NotificationsController(INotificationService notificationService)
+		public NotificationsController(INotificationService notificationService,ICurrentUserService currentUserService)
 		{
 			this.notificationService = notificationService;
+			this.currentUserService = currentUserService;
 		}
 
 
 		[HttpGet]
 		public async Task<ActionResult<ActionResult<IEnumerable<NotificationDto>>>> GetMyNotification(){
-			var notifications = await notificationService.GetByUserIdAsync(CurrentUserId);
+			var notifications = await notificationService.GetByUserIdAsync(Guid.Parse(currentUserService.UserId));
 
 			return Ok(new ApiResponse<IEnumerable<NotificationDto>>(notifications,"Your Notifications"));
 		}
@@ -43,7 +44,7 @@ namespace WellTrack.Modules.Notification.Controllers
 
 		[HttpGet("unread-count")]
 		public async Task<ActionResult<ApiResponse<object>>> GetUnreadCount(){
-			var notifications = await notificationService.GetByUserIdAsync(CurrentUserId);
+			var notifications = await notificationService.GetByUserIdAsync(Guid.Parse(currentUserService.UserId));
 			var count = notifications.Count(n => n.Status != "Read");
 
 			return Ok(new ApiResponse<object>(new { count }, "Count Task completetd"));
