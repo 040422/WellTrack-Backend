@@ -19,6 +19,8 @@ using WellTrack.Modules.Identity.Repositories;
 using WellTrack.Modules.Notification.Infrastructure.EF;
 using WellTrack.Modules.Participation.Extensions;
 using WellTrack.Modules.Participation.Infrastructure.EF;
+using WellTrack.Modules.Reporting.Application;
+using WellTrack.Modules.Reporting.Application.Services;
 using WellTrack.Modules.Reporting.Infrastructure.EF;
 using WellTrack.Modules.Wellness.Application.Service;
 using WellTrack.Modules.Wellness.Application.Services;
@@ -199,7 +201,7 @@ builder.Services.AddAutoMapper(cfs=>cfs.AddProfile<MappingProfile>());
 
 //Module Reports and analysis
 //services Scopes
-//#1
+builder.Services.AddScoped<IReportingService, ReportingService>();
 //#2
 //#3
 //#4
