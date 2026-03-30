@@ -21,8 +21,10 @@ namespace WellTrack.Modules.Wellness.Repositories
 
 		public async Task<Activity> AddAsync(Activity entity)
 		{
+
 			await _dbContext.Activities.AddAsync(entity);
 			await _dbContext.SaveChangesAsync();
+
 			return entity;
 		}
 
@@ -87,45 +89,3 @@ namespace WellTrack.Modules.Wellness.Repositories
 
 
 
-//public Task<Activity> AddAsync(Activity entity)
-//{
-//	throw new NotImplementedException();
-//}
-
-//public Task<int> CountAsync(Expression<Func<Activity, bool>>? predicate = null)
-//{
-//	throw new NotImplementedException();
-//}
-
-//public Task DeleteAsync(Activity entity)
-//{
-//	throw new NotImplementedException();
-//}
-
-//public Task<bool> ExistsAsync(Expression<Func<Activity, bool>> predicate)
-//{
-//	throw new NotImplementedException();
-//}
-
-//public Task<IEnumerable<Activity>> FindAsync(Expression<Func<Activity, bool>> predicate)
-//{
-//	throw new NotImplementedException();
-//}
-
-//public async Task<IEnumerable<Activity>> GetAllAsync()
-//{
-//	var getall = await _dbContext.Activities.Include(a => a.Program).ToListAsync();
-
-//	return getall;
-//}
-
-//public async Task<Activity?> GetByIdAsync(Guid id)
-//{
-//	var getbyid = await _dbContext.Activities.Include(a => a.Program).FirstOrDefaultAsync(a => a.Id == id);
-//	return getbyid;
-//}
-
-//public Task UpdateAsync(Activity entity)
-//{
-//	throw new NotImplementedException();
-//}

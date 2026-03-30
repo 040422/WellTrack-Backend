@@ -16,4 +16,5 @@ namespace WellTrack.Modules.Wellness.Application.DTOs
 		public DateTime? LeaveTime { get; set; }
 		public string? Notes { get; set; }
 	}
+
 }

@@ -9,11 +9,13 @@ using System.IdentityModel.Tokens.Jwt;
 using WellTrack.Modules.Wellness.Application.DTOs;
 using WellTrack.SharedKernel.Wrappers;
 using System.Runtime.InteropServices;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WellTrack.Modules.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/Sessions")]
+
 	public class SessionController:ControllerBase
 	{
 	private readonly ISessionService _sessionService;
@@ -23,17 +25,19 @@ namespace WellTrack.Modules.Wellness.Controllers
 			
 		}
 		private Guid CurrentUserId => Guid.Parse(
-		User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-		?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-		?? User.FindFirstValue("sub")
-		?? "44444444-4444-4444-4444-444444444444");
+			User.FindFirstValue(JwtRegisteredClaimNames.Sub)
+			?? User.FindFirstValue(ClaimTypes.NameIdentifier)
+			?? User.FindFirstValue("sub")
+			?? Guid.Empty.ToString());
+
 
 		// GET /api/v1/sessions/all — HR/Admin sees all sessions
 		[HttpGet("all")]
+		[Authorize(Roles = "Admin,HR")]
 
 		public async Task<ActionResult<ApiResponse<IEnumerable<SessionDto>>>> GetAll(){
 
-			//if (!IsHROrAdmin) return Forbid();
+			
 			var session = await _sessionService.GetAllAsync();
 			return Ok(new ApiResponse<IEnumerable<SessionDto>>(session));
 
@@ -69,14 +73,14 @@ namespace WellTrack.Modules.Wellness.Controllers
 			return Ok(new ApiResponse<SessionDto>(session));
 		}
 		[HttpPost]
-		public async Task<ActionResult<ApiResponse<SessionDto>>> Create([FromBody] SessionDto sessiondto)
+		public async Task<ActionResult<ApiResponse<SessionDto>>> Create([FromBody] CreateSessionDto createsessiondto)
 		{
-			var session = await _sessionService.CreateAsync(sessiondto, CurrentUserId);
-			return CreatedAtAction(nameof(GetById), new { id = session.Id }, new ApiResponse<SessionDto>(session, "Session created successfully"));
+			var session = await _sessionService.CreateAsync(createsessiondto, CurrentUserId);
+			return CreatedAtAction(nameof(GetById), new { id = session.Id }, new ApiResponse<SessionDto>(session));
 		}
 		// PATCH /api/v1/sessions/{id}/status
 		[HttpPatch("{id}/status")]
-		public async Task<ActionResult<ApiResponse<SessionDto>>> Updatestatus(Guid id, [FromBody] SessionDto udpateSessionStatusDto) {
+		public async Task<ActionResult<ApiResponse<SessionDto>>> Updatestatus(Guid id, [FromBody] UpdateSessionStatusDto udpateSessionStatusDto) {
 			var session = await _sessionService.UpdateStatusAsync(id, udpateSessionStatusDto.Status);
 			return Ok(new ApiResponse<SessionDto>(session, "Session status updated"));
 
@@ -97,7 +101,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 		// POST /api/v1/sessions/{id}/attendance
 		[HttpPost("{id}/attendance")]
-		public async Task<ActionResult<ApiResponse<AttendanceDto>>> MarkAttendance(Guid id, [FromBody] AttendanceDto attendancedto)
+		public async Task<ActionResult<ApiResponse<AttendanceDto>>> MarkAttendance(Guid id, [FromBody] MarkAttendanceDto attendancedto)
 		{
 			var record = await _sessionService.MarkAttendanceAsync(id, attendancedto);
 			return Ok(new ApiResponse<AttendanceDto>(record, "Attendance recorded"));
@@ -111,7 +115,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 			return Ok(new ApiResponse<IEnumerable<SessionResourceDto>>(resources));
 		}
 		[HttpPost("{id}/resources")]
-		public async Task<ActionResult<ApiResponse<SessionResourceDto>>> AddResource(Guid id, [FromBody] SessionResourceDto createResourceDto)
+		public async Task<ActionResult<ApiResponse<SessionResourceDto>>> AddResource(Guid id, [FromBody] CreateSessionResourceDto createResourceDto)
 		{
 			// The error happens here because the Service wants a different type.
 			// You might need to use AutoMapper or manually create the object:
@@ -126,7 +130,10 @@ namespace WellTrack.Modules.Wellness.Controllers
 			var feedback = await _sessionService.GetFeedbackAsync(id);
 			return Ok(new ApiResponse<IEnumerable<object>>(feedback));
 		}
-
+		public class UpdateSessionStatusDto
+		{
+			public string Status { get; set; } = string.Empty;
+		}
 
 	}
 }

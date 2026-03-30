@@ -12,16 +12,16 @@ namespace WellTrack.Modules.Wellness.Application.Services
 		Task<IEnumerable<SessionDto>> GetByCoachIdAsync(Guid coachId);
 		Task<IEnumerable<SessionDto>> GetUpcomingByCoachIdAsync(Guid coachId);
 		Task<SessionDto?> GetByIdAsync(Guid id);
-		Task<SessionDto> CreateAsync(SessionDto dto, Guid coachId);
+		Task<SessionDto> CreateAsync(CreateSessionDto dto, Guid coachId);
 		Task<SessionDto> UpdateStatusAsync(Guid id, string status);
 
 		// Attendance
 		Task<IEnumerable<AttendanceDto>> GetAttendanceAsync(Guid sessionId);
-		Task<AttendanceDto> MarkAttendanceAsync(Guid sessionId, AttendanceDto dto);
+		Task<AttendanceDto> MarkAttendanceAsync(Guid sessionId, MarkAttendanceDto dto);
 
 		// Resources
 		Task<IEnumerable<SessionResourceDto>> GetResourcesAsync(Guid sessionId);
-		Task<SessionResourceDto> AddResourceAsync(Guid sessionId, SessionResourceDto dto, Guid coachId);
+		Task<SessionResourceDto> AddResourceAsync(Guid sessionId, CreateSessionResourceDto dto, Guid coachId);
 
 		// Participants
 		Task<IEnumerable<object>> GetParticipantsAsync(Guid sessionId);

@@ -1,18 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.SharedKernel.Enum;
 
 namespace WellTrack.Modules.Wellness.Application.DTOs
 {
-	public class AddDto
+	public class UpdateSessionDto
 	{
 		public string Title { get; set; } = string.Empty;
+		public DateTime Date { get; set; }
+		public int Duration { get; set; }
+		public string Location { get; set; } = string.Empty;
 		public string Description { get; set; } = string.Empty;
-
-		public Guid HRID { get; set; }
-		public DateTime StartDate { get; set; }
-		public DateTime EndDate { get; set; }
-		
+		public string Status { get; set; } = string.Empty;
 	}
 }

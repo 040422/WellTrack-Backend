@@ -7,6 +7,7 @@ using WellTrack.Modules.Wellness.Infrastructure.EF;
 using Microsoft.EntityFrameworkCore;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Enum;
+using WellTrack.Modules.Wellness.Application.DTOs;
 
 namespace WellTrack.Modules.Wellness.Repositories
 {
@@ -72,10 +73,14 @@ namespace WellTrack.Modules.Wellness.Repositories
 			return await _dbContext.Programs.ToListAsync();
 		}
 
+		
+
 		public async Task<programs?> GetByIdAsync(Guid id)
 		{
 			return await _dbContext.Programs.FirstOrDefaultAsync(p => p.Id == id);
 		}
+
+		
 
 		public async Task UpdateAsync(programs entity)
 		{

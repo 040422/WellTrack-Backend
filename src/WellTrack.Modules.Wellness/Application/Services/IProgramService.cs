@@ -12,11 +12,13 @@ namespace WellTrack.Modules.Wellness.Application.Service {
 	{
 		Task<IEnumerable<ProgramDto>> GetAllProgramsAsync();
 		Task<ProgramDto> GetProgramByIdAsync(Guid id);
-		Task<ProgramDto> AddAsync(AddDto addDto);
+		Task<ProgramDto> CreateProgramAsync(CreatePragramDto addDto);
 
-		Task<ProgramDto> UpdateAsync(Guid id, UpdateDto updateDto);
+		Task<ProgramDto> UpdateProgramAsync(Guid id, UpdateProgramDto updateDto);
 
-		Task DeleteAsync(Guid id);
+		Task DeleteProgramAsync(Guid id);
+		
+
 
 	}
 

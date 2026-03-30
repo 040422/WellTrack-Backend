@@ -39,7 +39,9 @@ namespace WellTrack.Modules.Wellness.Application.Services
 			return _mapper.Map<ProgramDto>(program);
 		}
 
-		public async Task<ProgramDto> AddAsync(AddDto addDto)
+
+
+		public async Task<ProgramDto> CreateProgramAsync(CreatePragramDto addDto)
 		{
 			// Changed 'programs' to 'Program' (Assuming the entity is named Program)
 			var programEntity = _mapper.Map<programs>(addDto);
@@ -47,8 +49,7 @@ namespace WellTrack.Modules.Wellness.Application.Services
 			return _mapper.Map<ProgramDto>(programEntity);
 		}
 
-		// FIX: Added '?' to ProgramDto because this method returns null if not found
-		public async Task<ProgramDto> UpdateAsync(Guid id, UpdateDto updateDto)
+		public async Task<ProgramDto> UpdateProgramAsync(Guid id, UpdateProgramDto updateDto)
 		{
 			var existingProgram = await _programRepository.GetByIdAsync(id);
 
@@ -62,7 +63,7 @@ namespace WellTrack.Modules.Wellness.Application.Services
 			return _mapper.Map<ProgramDto>(existingProgram);
 		}
 
-		public async Task DeleteAsync(Guid id)
+		public async Task DeleteProgramAsync(Guid id)
 		{
 			var existingProgram = await _programRepository.GetByIdAsync(id);
 
@@ -72,5 +73,7 @@ namespace WellTrack.Modules.Wellness.Application.Services
 			}
 			await _programRepository.DeleteAsync(existingProgram);
 		}
+
+		
 	}
 }

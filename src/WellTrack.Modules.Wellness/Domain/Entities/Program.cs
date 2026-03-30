@@ -6,7 +6,7 @@ using WellTrack.SharedKernel.Entities;
 using WellTrack.SharedKernel.Enum;
 
 namespace WellTrack.Modules.Wellness.Domain.Entities
-{
+{	
 	public class programs: AuditableEntity
 	{
 		[Key]
