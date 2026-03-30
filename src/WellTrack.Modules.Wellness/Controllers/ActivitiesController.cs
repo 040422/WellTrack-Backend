@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Modules.Wellness.Application.DTOs;
 using WellTrack.Modules.Wellness.Application.Services;
@@ -11,6 +12,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/activities")]
+	[Authorize(Roles = "Admin,HR")]
 	public class ActivitiesController : ControllerBase
 	{
 		private readonly IActivityService _activityService;
@@ -47,6 +49,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 
 		[HttpPost]
+		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<IEnumerable<ActivityDto>>> create([FromBody] CreateActivityDto createactivityDto)
 		{
 			//if (!IsHROrAdmin) return Forbid();
@@ -55,6 +58,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 
 		}
 		[HttpPatch("{id}/assign-coach")]
+		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<ActivityDto>>> AssignCoach(Guid id, [FromBody] AssignCoachDto assigncoachdto)
 		{
 			//if (!IsHROrAdmin) return Forbid();

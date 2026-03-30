@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Modules.Wellness.Application.DTOs;
 using WellTrack.Modules.Wellness.Application.Service;
@@ -25,7 +26,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 			_mapper = mapper;
 		}
 
-	
+
 
 
 		[HttpGet]
@@ -53,9 +54,10 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 
 		[HttpPost]
-		// Standard POST api/v1/programs
+		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<ProgramDto>>> Add([FromBody] CreatePragramDto addDto)
 		{
+
 			var program = await _programService.CreateProgramAsync(addDto);
 
 			// Correctly returns 201 Created with the location header
@@ -67,6 +69,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 
 		[HttpPut("{id:guid}")]
+		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<ProgramDto?>>> Update([FromRoute] Guid id, [FromBody] UpdateProgramDto updateDto)
 		{
 			var updatedProgram = await _programService.UpdateProgramAsync(id, updateDto);
@@ -80,6 +83,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 
 		[HttpDelete("{id:guid}")]
+		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<string?>>> Delete([FromRoute] Guid id)
 		{
 			await _programService.DeleteProgramAsync(id);
@@ -87,6 +91,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 		}
 
 		[HttpPatch("{id:guid}/deactivate")]
+		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<object>>> Deactivate([FromRoute] Guid id)
 		{
 			// Renamed from 'Deactive' to 'Deactivate' (Verb)
@@ -94,6 +99,8 @@ namespace WellTrack.Modules.Wellness.Controllers
 			var result = new { programId = id, deactivated = true };
 			return Ok(new ApiResponse<object>(result, "Program deactivated successfully"));
 		}
+
 		
+
 	}
 }

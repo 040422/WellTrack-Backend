@@ -9,11 +9,13 @@ using System.IdentityModel.Tokens.Jwt;
 using WellTrack.Modules.Wellness.Application.DTOs;
 using WellTrack.SharedKernel.Wrappers;
 using System.Runtime.InteropServices;
+using Microsoft.AspNetCore.Authorization;
 
 namespace WellTrack.Modules.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/Sessions")]
+
 	public class SessionController:ControllerBase
 	{
 	private readonly ISessionService _sessionService;
@@ -23,18 +25,19 @@ namespace WellTrack.Modules.Wellness.Controllers
 			
 		}
 		private Guid CurrentUserId => Guid.Parse(
-		User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-		?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-		?? User.FindFirstValue("sub")
-		?? "44444444-4444-4444-4444-444444444444");
+			User.FindFirstValue(JwtRegisteredClaimNames.Sub)
+			?? User.FindFirstValue(ClaimTypes.NameIdentifier)
+			?? User.FindFirstValue("sub")
+			?? Guid.Empty.ToString());
 
 
 		// GET /api/v1/sessions/all — HR/Admin sees all sessions
 		[HttpGet("all")]
+		[Authorize(Roles = "Admin,HR")]
 
 		public async Task<ActionResult<ApiResponse<IEnumerable<SessionDto>>>> GetAll(){
 
-			//if (!IsHROrAdmin) return Forbid();
+			
 			var session = await _sessionService.GetAllAsync();
 			return Ok(new ApiResponse<IEnumerable<SessionDto>>(session));
 

@@ -17,6 +17,7 @@ namespace WellTrack.Modules.Wellness.Application.Service {
 		Task<ProgramDto> UpdateProgramAsync(Guid id, UpdateProgramDto updateDto);
 
 		Task DeleteProgramAsync(Guid id);
+		
 
 
 	}
