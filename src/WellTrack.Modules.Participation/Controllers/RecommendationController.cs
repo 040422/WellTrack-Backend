@@ -24,13 +24,7 @@ namespace WellTrack.Modules.Participation.Controllers
 			_service = service;
 		}
 
-		// --- Identity Helpers ---
-		//private Guid CurrentUserId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? Guid.Empty.ToString());
-		//private string CurrentUserName => User.FindFirstValue(ClaimTypes.Name) ?? "HR Manager";
-		//private bool IsHROrAdmin => User.IsInRole("HR") || User.IsInRole("Admin");
-
-		// Mocking a specific Coach ID
-		//private Guid CurrentUserId => Guid.Parse("44444444-4444-4444-4444-444444444444");
+		
 		private Guid CurrentUserId => Guid.Parse(
 			User.FindFirstValue(JwtRegisteredClaimNames.Sub)
 			?? User.FindFirstValue(ClaimTypes.NameIdentifier)
@@ -59,8 +53,6 @@ namespace WellTrack.Modules.Participation.Controllers
 		[Authorize(Roles ="Admin,HR")]
 		public async Task<ActionResult<ApiResponse<IEnumerable<RecommendationDto>>>> GetPending()
 		{
-			//if (!IsHROrAdmin) return Forbid();
-
 			var recs = await _service.GetRecommendationsAsync(status: RecommendationStatus.Pending);
 			return Ok(new ApiResponse<IEnumerable<RecommendationDto>>(recs));
 		}
@@ -84,9 +76,7 @@ namespace WellTrack.Modules.Participation.Controllers
 
 		[HttpPatch("{id}/approve")]
 		public async Task<ActionResult<ApiResponse<RecommendationDto>>> Approve(Guid id)
-		{
-			//if (!IsHROrAdmin) return Forbid();
-
+		{ 
 			var result = await _service.ApproveRecommendationAsync(id, CurrentUserName);
 			return Ok(new ApiResponse<RecommendationDto>(result, "Recommendation approved"));
 		}
@@ -95,8 +85,6 @@ namespace WellTrack.Modules.Participation.Controllers
 		[Authorize(Roles = "Admin,HR")]
 		public async Task<ActionResult<ApiResponse<RecommendationDto>>> Reject(Guid id)
 		{
-			if (!IsHROrAdmin) return Forbid();
-
 			var result = await _service.RejectRecommendationAsync(id, CurrentUserName);
 			return Ok(new ApiResponse<RecommendationDto>(result, "Recommendation rejected"));
 		}
