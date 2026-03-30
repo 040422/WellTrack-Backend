@@ -1,9 +1,8 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Modules.Identity.Application.DTOs;
 using WellTrack.Modules.Identity.Application.Services;
+using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Modules.Identity.Controllers;
@@ -14,24 +13,20 @@ namespace WellTrack.Modules.Identity.Controllers;
 public class UsersController : ControllerBase
 {
 	private readonly IUserService userService;
+	private readonly ICurrentUserService currentUserService;
 
-
-	private Guid CurrentUserId => Guid.Parse(
-		User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-		?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-		?? User.FindFirstValue("sub")
-		?? Guid.Empty.ToString());
-
-	public UsersController(IUserService userService)
+	public UsersController(IUserService userService,ICurrentUserService currentUserService)
 	{
 		this.userService = userService;
+		this.currentUserService = currentUserService;
 	}
 
 	
 	[HttpPatch("me")]
 	public async Task<ActionResult<ApiResponse<UserDto>>> UpdateMe([FromBody] UpdateProfileDto dto)
 	{
-		var user = await userService.UpdateProfileAsync(CurrentUserId, dto);
+
+		var user = await userService.UpdateProfileAsync(Guid.Parse(currentUserService.UserId), dto);
 		return Ok(new ApiResponse<UserDto>(user, "Profile updated successfully"));
 	}
 
@@ -39,7 +34,7 @@ public class UsersController : ControllerBase
 	[HttpGet("me")]
 	public async Task<ActionResult<ApiResponse<UserDto>>> GetMe()
 	{
-		var user = await userService.GetUserByIdAsync(CurrentUserId);
+		var user = await userService.GetUserByIdAsync(Guid.Parse(currentUserService.UserId));
 		return Ok(new ApiResponse<UserDto>(user));
 	}
 
@@ -48,7 +43,7 @@ public class UsersController : ControllerBase
 	[HttpPost("me/change-password")]
 	public async Task<ActionResult<ApiResponse<object>>> ChangePassword([FromBody] ChangePasswordDto dto)
 	{
-		await userService.ChangePasswordAsync(CurrentUserId, dto);
+		await userService.ChangePasswordAsync(Guid.Parse(currentUserService.UserId), dto);
 
 		return Ok(new ApiResponse<object>("Password changed successfully"));
 	}

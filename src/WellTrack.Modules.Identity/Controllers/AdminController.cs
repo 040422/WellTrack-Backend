@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using WellTrack.Modules.Identity.Application.Services;
 using WellTrack.Modules.Identity.Application.DTOs;
 using WellTrack.Modules.Participation.Application.Services;
 // using WellTrack.Modules.Engagement.Application.Services; // Real Service Namespace
 using WellTrack.SharedKernel.Wrappers;
+using WellTrack.SharedKernel.Interfaces;
 
 namespace WellTrack.Modules.Identity.Controllers;
 
@@ -18,28 +17,29 @@ public class AdminController : ControllerBase
 	private readonly IUserService userService;
 	private readonly ILogAuditService logAuditService;
 	private readonly IParticipationService participationService;
-	private readonly IGoalTrackingService _goalService;
+	private readonly IGoalTrackingService goalService;
+	private readonly ICurrentUserService currentUserService;
+
 	// private readonly IEngagementService _engagementService; // REAL SERVICE INJECTION
 
-	public AdminController(
-		IUserService userService,
-		ILogAuditService auditService,
-		IParticipationService participationService,
-		IGoalTrackingService goalService)
+	public AdminController(IUserService userService,ILogAuditService auditService,IParticipationService participationService,IGoalTrackingService goalService,ICurrentUserService currentUserService)
 	{
-		userService = userService;
-		logAuditService = auditService;
-		participationService = participationService;
-		_goalService = goalService;
+		this.userService = userService;
+		this.logAuditService = auditService;
+		this.participationService = participationService;
+		this.goalService = goalService;
+		this.currentUserService = currentUserService;
 		// _engagementService = engagementService; // UNCOMMENT WHEN READY
-	}
-	private Guid CurrentUserId => Guid.Parse(
-		User.FindFirstValue(JwtRegisteredClaimNames.Sub)
-		?? User.FindFirstValue(ClaimTypes.NameIdentifier)
-		?? User.FindFirstValue("sub")
-		?? Guid.Empty.ToString());
 
-	// --- ADMIN STATS ---
+
+	}
+	//private Guid CurrentUserId => Guid.Parse(
+	//	User.FindFirstValue(JwtRegisteredClaimNames.Sub)
+	//	?? User.FindFirstValue(ClaimTypes.NameIdentifier)
+	//	?? User.FindFirstValue("sub")
+	//	?? Guid.Empty.ToString());
+
+	
 	[HttpGet("admin/stats")]
 	[Authorize(Roles = "Admin")]
 	public async Task<ActionResult<ApiResponse<object>>> GetAdminStats()
@@ -93,9 +93,9 @@ public class AdminController : ControllerBase
 	[HttpGet("employee/stats")]
 	public async Task<ActionResult<ApiResponse<object>>> GetEmployeeStats()
 	{
-		var userId = CurrentUserId;
+		var userId = Guid.Parse(currentUserService.UserId);
 		var participations = (await participationService.GetByEmployeeIdAsync(userId)).ToList();
-		var goals = (await _goalService.GetGoalsByEmployeeIdAsync(userId)).ToList();
+		var goals = (await goalService.GetGoalsByEmployeeIdAsync(userId)).ToList();
 
 		// --- MOCK ENGAGEMENT DATA ---
 		// Real logic: var engagements = await _engagementService.GetEngagementsByEmployeeAsync(userId, ct);
@@ -120,7 +120,7 @@ public class AdminController : ControllerBase
 	[HttpGet("employee/participation-trends")]
 	public async Task<ActionResult<ApiResponse<object>>> GetEmployeeParticipationTrends()
 	{
-		var userId = CurrentUserId;
+		var userId = Guid.Parse(currentUserService.UserId);
 		var all = (await participationService.GetByEmployeeIdAsync(userId)).ToList();
 
 		var anchor = all.Any() ? all.Max(p => p.Date) : DateTime.UtcNow;

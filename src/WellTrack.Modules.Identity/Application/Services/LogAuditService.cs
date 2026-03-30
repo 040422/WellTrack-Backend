@@ -35,7 +35,6 @@ namespace WellTrack.Modules.Identity.Application.Services
 
 			var dtos = mapper.Map<List<AuditLogDto>>(pagedEntities.Items);
 
-			// 3. Return the result wrapped in the DTO type
 			return new PagedResult<AuditLogDto>
 			{
 				Items = dtos,
