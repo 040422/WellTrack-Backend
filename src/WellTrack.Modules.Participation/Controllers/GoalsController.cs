@@ -16,12 +16,13 @@ namespace WellTrack.Modules.Participation.Controllers
 		
 		private readonly IGoalTrackingService _goalService;
 
+
 		public GoalsController(IGoalTrackingService goalTrackingService)
 		{
 			this._goalService = goalTrackingService;
 		}
 		// TEMPORARY: A hardcoded ID to use while testing without Auth
-		private Guid CurrentUserId => Guid.Parse("00000000-0000-0000-0000-000000000001");
+		private Guid CurrentUserId => Guid.Parse("D3BF5D76-8A54-47DA-943A-DE3E06682AE5");
 
 		/* // This is the real version for later:
 		private Guid CurrentUserId => Guid.Parse(
