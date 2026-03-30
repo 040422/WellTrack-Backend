@@ -16,6 +16,7 @@ namespace WellTrack.Modules.Participation.Controllers
 		
 		private readonly IGoalTrackingService _goalService;
 
+
 		public GoalsController(IGoalTrackingService goalTrackingService)
 		{
 			this._goalService = goalTrackingService;
