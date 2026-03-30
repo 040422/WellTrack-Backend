@@ -21,6 +21,7 @@ namespace WellTrack.Modules.Reporting.Controllers
 	{
 		private readonly IReportingService _reportingService;
 
+
 		private bool IsHROrAdmin => User.FindFirstValue(ClaimTypes.Role) is "HR" or "Admin"
 		|| User.FindFirstValue("role") is "HR" or "Admin";
 

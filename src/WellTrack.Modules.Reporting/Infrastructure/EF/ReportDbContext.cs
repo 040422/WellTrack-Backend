@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WellTrack.Modules.Reporting.Domain.Entities;
-
 namespace WellTrack.Modules.Reporting.Infrastructure.EF
 {
 	public class ReportingDbContext : DbContext
@@ -18,8 +17,7 @@ namespace WellTrack.Modules.Reporting.Infrastructure.EF
 
 			modelBuilder.Entity<Report>(entity =>
 			{
-				// Organizing under a "Reporting" schema to stay consistent with your "Wellness" and "Participation" schemas
-				entity.ToTable("Reports", "Reporting");
+				// Organizing under a "Reporting" schema to stay consistent with your "Wellness" and "Participation" schemasentity.ToTable("Reports", "Reporting");
 
 				entity.HasKey(e => e.Id);
 				// Setting default value for CreatedAt to ensure it's always populated
@@ -34,13 +32,11 @@ namespace WellTrack.Modules.Reporting.Infrastructure.EF
 				entity.Property(e => e.Metrics)
 					.IsRequired()
 					.HasMaxLength(2000); // Metrics JSON or descriptions can be long
-
-				entity.Property(e => e.GeneratedBy)
+	entity.Property(e => e.GeneratedBy)
 					.IsRequired();
 			});
 
-			// Seed initial report data
-			SeedData(modelBuilder);
+			// Seed initial report dataSeedData(modelBuilder);
 		}
 
 		private void SeedData(ModelBuilder modelBuilder)
