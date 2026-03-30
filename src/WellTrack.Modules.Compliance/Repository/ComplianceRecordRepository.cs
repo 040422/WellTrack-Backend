@@ -22,19 +22,37 @@ namespace WellTrack.Modules.Compliance.Repository
 			return await _dbContext.ComplianceRecords.OrderByDescending(r => r.CreatedDate).ToListAsync();
 		}
 
-		public Task<ComplianceRecord?> GetByIdAsync(Guid id)
+		public async Task<ComplianceRecord?> GetByIdAsync(Guid id)
 		{
-			throw new NotImplementedException();
+			return await _dbContext.ComplianceRecords.FirstOrDefaultAsync(r => r.Id == id);
 		}
 
-		public Task<ComplianceRecord> AddAsync(ComplianceRecord entity)
+		public async Task<ComplianceRecord> AddAsync(ComplianceRecord entity)
 		{
-			throw new NotImplementedException();
+			entity.Id = Guid.NewGuid();
+			entity.CreatedAt = DateTime.UtcNow;
+			entity.CreatedDate = DateTime.UtcNow;
+			entity.Date = DateTime.UtcNow;
+
+			await _dbContext.ComplianceRecords.AddAsync(entity);
+			await _dbContext.SaveChangesAsync();
+
+			return entity;
 		}
 
-		public Task<int> CountAsync(Expression<Func<ComplianceRecord, bool>>? predicate = null)
+		public async Task UpdateAsync(ComplianceRecord entity)
 		{
-			throw new NotImplementedException();
+			entity.UpdatedAt = DateTime.UtcNow; // Set the metadata timestamp
+			_dbContext.ComplianceRecords.Update(entity);
+			await _dbContext.SaveChangesAsync();
+		}
+
+		public async Task<int> CountAsync(Expression<Func<ComplianceRecord, bool>>? predicate = null)
+		{
+			return predicate == null
+			? await _dbContext.ComplianceRecords.CountAsync()
+			: await _dbContext.ComplianceRecords.CountAsync(predicate);
+
 		}
 
 		public Task DeleteAsync(ComplianceRecord entity)
@@ -62,9 +80,6 @@ namespace WellTrack.Modules.Compliance.Repository
 			throw new NotImplementedException();
 		}
 
-		public Task UpdateAsync(ComplianceRecord entity)
-		{
-			throw new NotImplementedException();
-		}
+		
 	}
 }

@@ -8,7 +8,10 @@ using Microsoft.OpenApi;
 using Microsoft.OpenApi.Models;
 using WellTrack.Api.Middleware;
 using WellTrack.Api.Services;
+using WellTrack.Modules.Compliance.Application.Services;
 using WellTrack.Modules.Compliance.Infrastructure.EF;
+using WellTrack.Modules.Compliance.Repositories;
+using WellTrack.Modules.Compliance.Repository;
 using WellTrack.Modules.Engagement.Infrastructure.EF;
 using WellTrack.Modules.Identity.Application.Services;
 using WellTrack.Modules.Identity.Infrastructure.EF;
@@ -168,17 +171,17 @@ builder.Services.AddParticipationModule();
 
 //Module Compliance
 //services Scopes
-//#1
-//#2
-//#3
+builder.Services.AddScoped<IAuditService, AuditService>();
+builder.Services.AddScoped<IPolicyService, PolicyService>();
+builder.Services.AddScoped<IComplianceService, ComplianceService>();
 //#4
 //#5
 //#6
 //#7
 //Repository Scopes
-//#1
-//#2
-//#3
+builder.Services.AddScoped<IAuditRepository, AuditRepository>();
+builder.Services.AddScoped<IPolicyRepository, PolicyRepository>();
+builder.Services.AddScoped<IComplianceRecordRepository, ComplianceRecordRepository>();
 //#4
 //#5
 //#6

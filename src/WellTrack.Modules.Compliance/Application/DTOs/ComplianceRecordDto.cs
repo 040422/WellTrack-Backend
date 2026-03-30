@@ -23,4 +23,25 @@ namespace WellTrack.Modules.Compliance.Application.DTOs
 		public DateTime CreatedDate { get; set; }
 		public DateTime CreatedAt { get; set; }
 	}
+
+	public class CreateComplianceRecordDto
+	{
+		public Guid ProgramID { get; set; }
+		public Guid? ActivityID { get; set; }
+		public Guid PolicyID { get; set; }
+		public string IssueType { get; set; } = string.Empty;
+		public string Severity { get; set; } = "Medium";
+		public string Notes { get; set; } = string.Empty;
+	}
+
+	public class AssignRecordDto
+	{
+		public string AssignedTo { get; set; } = string.Empty;  // "HR" or "Coach"
+		public string? AssignedToId { get; set; }
+	}
+
+	public class ResolveRecordDto
+	{
+		public string ResolutionNotes { get; set; } = string.Empty;
+	}
 }

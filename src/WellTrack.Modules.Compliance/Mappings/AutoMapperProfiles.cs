@@ -31,6 +31,26 @@ namespace WellTrack.Modules.Compliance.Mappings
 			CreateMap<Policy, PolicyDto>().ReverseMap();
 			CreateMap<UpdatePolicyDto, Policy>()
 				.ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
+
+
+			// -------- this is compliance record mapping --------
+
+			// Entity -> DTO (Used for Get/GetAll/Create Response)
+			CreateMap<ComplianceRecord, ComplianceRecordDto>()
+				.ForMember(dest => dest.Severity, opt => opt.MapFrom(src => src.Severity))
+				.ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status));
+
+			// DTO -> Entity (Used for Create)
+			CreateMap<CreateComplianceRecordDto, ComplianceRecord>()
+				.ForMember(dest => dest.Severity, opt => opt.MapFrom(src =>
+					Enum.Parse<ComplianceSeverity>(src.Severity, true)))
+				.ForMember(dest => dest.Status, opt => opt.MapFrom(src => ComplianceRecordStatus.Reported))
+				.ForMember(dest => dest.CreatedDate, opt => opt.MapFrom(src => DateTime.UtcNow));
+
+			// Add Assign and Resolve mappings here as well
+			CreateMap<AssignRecordDto, ComplianceRecord>();
+			CreateMap<ResolveRecordDto, ComplianceRecord>();
+
 		}
 	}
 }

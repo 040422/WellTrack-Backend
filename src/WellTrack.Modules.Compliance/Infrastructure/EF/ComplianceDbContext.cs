@@ -17,7 +17,7 @@ public class ComplianceDbContext : DbContext
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
 		base.OnModelCreating(modelBuilder);
-
+		
 		modelBuilder.Entity<Policy>(entity =>
 		{
 			entity.ToTable("Policies", "Compliance");

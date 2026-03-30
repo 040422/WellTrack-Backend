@@ -38,31 +38,7 @@ namespace WellTrack.Modules.Compliance.Application.Services
 			return _mapper.Map<List<AuditDto>>(audits);
 		}
 
-		public async Task<AuditDto?> GetByIdAsync(Guid id)
-		{
-			var audit = await _repo.GetByIdAsync(id);
-			return audit == null ? null : _mapper.Map<AuditDto>(audit);
-		}
-
-		public async Task<AuditDto?> UpdateAuditAsync(Guid id, UpdateAuditDto dto)
-		{
-			var existingAudit = await _repo.GetByIdAsync(id);
-			if (existingAudit == null)
-			{
-				return null;
-			}
-			 _mapper.Map(dto, existingAudit);
-			await _repo.UpdateAsync(existingAudit); 
-			return _mapper.Map<AuditDto>(existingAudit);
-		}
-
-		public async Task<bool> DeleteAuditAsync(Guid id)
-		{
-			var audit = await _repo.GetByIdAsync(id);
-			if (audit == null) return false;
-			await _repo.DeleteAsync(audit);
-			return true;
-		}
+		
 
 		public async Task<AuditDto?> SubmitAuditAsync(Guid id)
 		{

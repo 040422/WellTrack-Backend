@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Modules.Compliance.Application.DTOs;
@@ -23,61 +24,53 @@ namespace WellTrack.Modules.Compliance.Controllers
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<IEnumerable<PolicyDto>>> GetAll()
+		public async Task<ActionResult<ApiResponse<IEnumerable<PolicyDto>>>> GetAll()
 		{
 			var policies = await _policyService.GetAllPoliciesAsync();
-			return Ok(policies);
+			return Ok(new ApiResponse<IEnumerable<PolicyDto>>(policies));
 		}
 
 		[HttpGet("{id}")]
-		public async Task<ActionResult<PolicyDto>> GetById(Guid id)
+		public async Task<ActionResult<ApiResponse<PolicyDto>>> GetById(Guid id)
 		{
 			var policy = await _policyService.GetPolicyByIdAsync(id);
 			if (policy == null)
 			{
-				return NotFound($"Policy with ID {id} was not found.");
+				return NotFound(new ApiResponse<PolicyDto>(null, $"Policy with ID {id} was not found."));
 			}
 
-			return Ok(policy);
+			return Ok(new ApiResponse<PolicyDto>(policy));
 		}
 
 		[HttpPost]
-		public async Task<ActionResult<PolicyDto>> Create([FromBody] CreatePolicyDto dto)
+		public async Task<ActionResult<ApiResponse<PolicyDto>>> Create([FromBody] CreatePolicyDto dto)
 		{
 			var policy = await _policyService.CreatePolicyAsync(dto);
-			return Ok(new
-			{
-				data = policy,
-				message = "Policy created successfully."
-			});
+			return Ok(new ApiResponse<PolicyDto>(policy, "Policy created successfully."));
 		}
 
-		[HttpPut]
-		public async Task<ActionResult<PolicyDto>> Update(Guid id, [FromBody] UpdatePolicyDto dto)
+		[HttpPut("{id}")]
+		public async Task<ActionResult<ApiResponse<PolicyDto>>> Update(Guid id, [FromBody] UpdatePolicyDto dto)
 		{
-			var policy = _policyService.UpdatePolicyAsync(id, dto);
+			var policy = await _policyService.UpdatePolicyAsync(id, dto);
 			if (policy == null)
 			{
-				return NotFound($"Policy with ID {id} not found.");
+				return NotFound(new ApiResponse<PolicyDto>(null, $"Policy with ID {id} not found."));
 			}
 
-			return Ok(new
-			{
-				data = policy,
-				message = "Policy updated successfully"
-			});
+			return Ok(new ApiResponse<PolicyDto>(policy, "Policy updated successfully"));
 		}
 
-		[HttpPut("{id}/status")]
-		public async Task<ActionResult> SetStatus(Guid id, [FromBody] PolicyStatus status)
+		[HttpPatch("{id}/status")]
+		public async Task<ActionResult<ApiResponse<object>>> SetStatus(Guid id, [FromBody] PolicyStatus status)
 		{
 			var success = await _policyService.SetPolicyStatusAsync(id, status);
 			if (!success)
 			{
-				return NotFound($"Policy with ID {id} not found.");
+				return NotFound(new ApiResponse<object>(null, $"Policy with ID {id} not found."));
 			}
 
-			return Ok(new { message = $"Policy status updated to {status}." });
+			return Ok(new ApiResponse<object>(null, $"Policy status updated to {status}."));
 		}
 
 	}
