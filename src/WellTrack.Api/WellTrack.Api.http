@@ -1,6 +1,0 @@
-@WellTrack.Api_HostAddress = http://localhost:5285
-
-GET {{WellTrack.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

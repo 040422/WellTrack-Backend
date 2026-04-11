@@ -3,15 +3,18 @@
     <File Path=".gitignore" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/WellTrack.Api/WellTrack.Api.csproj" />
-    <Project Path="src/WellTrack.Modules.Compliance/WellTrack.Modules.Compliance.csproj" />
-    <Project Path="src/WellTrack.Modules.Engagement/WellTrack.Modules.Engagement.csproj" />
-    <Project Path="src/WellTrack.Modules.Identity/WellTrack.Modules.Identity.csproj" />
-    <Project Path="src/WellTrack.Modules.Notification/WellTrack.Modules.Notification.csproj" />
-    <Project Path="src/WellTrack.Modules.Participation/WellTrack.Modules.Participation.csproj" />
-    <Project Path="src/WellTrack.Modules.Reporting/WellTrack.Modules.Reporting.csproj" />
-    <Project Path="src/WellTrack.Modules.Wellness/WellTrack.Modules.Wellness.csproj" />
     <Project Path="src/WellTrack.SharedKernel/WellTrack.SharedKernel.csproj" />
+    <Project Path="WellTrack.Gateway/WellTrack.Gateway.csproj" />
+    <Project Path="WellTrack.Services.Compliance/WellTrack.Services.Compliance.csproj" />
+    <Project Path="WellTrack.Services.Engagement/WellTrack.Services.Engagement.csproj" />
+    <Project Path="WellTrack.Services.Identity/WellTrack.Services.Identity.csproj" Id="2b881652-ee57-4412-a560-f133455f7787" />
+    <Project Path="WellTrack.Services.Notification/WellTrack.Services.Notification.csproj" />
+    <Project Path="WellTrack.Services.Participation/WellTrack.Services.Participation.csproj" />
+    <Project Path="WellTrack.Services.Reporting/WellTrack.Services.Reporting.csproj" />
+    <Project Path="WellTrack.Services.Wellness/WellTrack.Services.Wellness.csproj" />
+  </Folder>
+  <Folder Name="/src/script/">
+    <File Path="CreateLocalDatabases.sql" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/WellTrack.Compliance.Tests/WellTrack.Compliance.Tests.csproj" />

@@ -1,0 +1,53 @@
+using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Modules.Notification.Domain.Entities;
+using WellTrack.Modules.Notification.Infrastructure.EF;
+using WellTrack.Modules.Notification.Repositories;
+
+namespace WellTrack.Modules.Notification.Repositories;
+
+public class NotificationRepository : INotificationRepository
+{
+    private readonly NotificationDbContext _context;
+
+    public NotificationRepository(NotificationDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task<NotificationEntity> AddAsync(NotificationEntity entity)
+    {
+        await _context.Notifications.AddAsync(entity);
+        await _context.SaveChangesAsync();
+        return entity;
+    }
+
+    public async Task<int> CountAsync(Expression<Func<NotificationEntity, bool>>? predicate = null)
+        => predicate == null
+            ? await _context.Notifications.CountAsync()
+            : await _context.Notifications.CountAsync(predicate);
+
+    public async Task DeleteAsync(NotificationEntity entity)
+    {
+        _context.Notifications.Remove(entity);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<bool> ExistsAsync(Expression<Func<NotificationEntity, bool>> predicate)
+        => await _context.Notifications.AnyAsync(predicate);
+
+    public async Task<IEnumerable<NotificationEntity>> FindAsync(Expression<Func<NotificationEntity, bool>> predicate)
+        => await _context.Notifications.Where(predicate).ToListAsync();
+
+    public async Task<IEnumerable<NotificationEntity>> GetAllAsync()
+        => await _context.Notifications.ToListAsync();
+
+    public async Task<NotificationEntity?> GetByIdAsync(Guid id)
+        => await _context.Notifications.FirstOrDefaultAsync(x => x.Id == id);
+
+    public async Task UpdateAsync(NotificationEntity entity)
+    {
+        _context.Notifications.Update(entity);
+        await _context.SaveChangesAsync();
+    }
+}

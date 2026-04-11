@@ -4,6 +4,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Prevent MSB3021/MSB3027 file-lock errors when multiple services run simultaneously.
+         Produces a stable output path so dependent projects skip the copy when DLL is unchanged. -->
+    <UseCommonOutputDirectory>false</UseCommonOutputDirectory>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
   </PropertyGroup>
 
   <ItemGroup>
