@@ -1,16 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Notification.Application.DTOs;
-using WellTrack.Modules.Notification.Application.Services;
-using WellTrack.Modules.Participation.Application.DTOs;
-using WellTrack.Modules.Participation.Application.Services;
+using WellTrack.Services.Participation.Application.Services;
+using WellTrack.Services.Participation.Application.DTOs;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Participation.Controllers
+namespace WellTrack.Services.Participation.Controllers
 {
 	[ApiController]
 	[Route("api/v1/participation")]
@@ -18,32 +15,20 @@ namespace WellTrack.Modules.Participation.Controllers
 	public class ParticipationController : ControllerBase
 	{
 		private readonly IParticipationService _services;
-		private readonly ICurrentUserService currentUserService;
-		private readonly INotificationService notificationService;
+		private readonly ICurrentUserService _currentUserService;
 
-		public ParticipationController(IParticipationService services,ICurrentUserService currentUserService,INotificationService notificationService)
+		public ParticipationController(IParticipationService services, ICurrentUserService currentUserService)
 		{
 			_services = services;
-			this.currentUserService = currentUserService;
-			this.notificationService = notificationService;
+			_currentUserService = currentUserService;
 		}
 
-
 		[HttpPost("join-activity")]
-		public async Task<ActionResult<ApiResponse<object>>> JoinActivity([FromBody] JoinActivityRequest req){
-			var employeeId = currentUserService.UserId;
-
+		public async Task<ActionResult<ApiResponse<object>>> JoinActivity([FromBody] JoinActivityRequest req)
+		{
+			var employeeId = _currentUserService.UserId;
 			var participationId = await _services.JoinActivityAsync(employeeId, req);
-
-			await notificationService.CreateNotificationAsync(new CreateNotificationDto
-			{
-				UserID = employeeId,
-				ProgramID = req.ProgramId,
-				Message = "You have joined a new activity.",
-				Category = "Activity"
-			});
-
-			return Ok(new ApiResponse<object>(new{ participationId },"Activity joined successfully"));
+			return Ok(new ApiResponse<object>(new { participationId }, "Activity joined successfully"));
 		}
 
 		[HttpGet]
@@ -52,13 +37,9 @@ namespace WellTrack.Modules.Participation.Controllers
 			IEnumerable<ParticipationDto> participations;
 
 			if (employeeId.HasValue)
-			{
 				participations = await _services.GetByEmployeeIdAsync(employeeId.Value);
-			}
 			else
-			{
 				participations = await _services.GetAllAsync();
-			}
 
 			return Ok(new ApiResponse<IEnumerable<ParticipationDto>>(participations));
 		}
@@ -66,11 +47,10 @@ namespace WellTrack.Modules.Participation.Controllers
 		[HttpGet("my")]
 		public async Task<ActionResult<ApiResponse<IEnumerable<ParticipationDto>>>> GetMine()
 		{
-			var participations = await _services.GetByEmployeeIdAsync(currentUserService.UserId);
+			var participations = await _services.GetByEmployeeIdAsync(_currentUserService.UserId);
 			return Ok(new ApiResponse<IEnumerable<ParticipationDto>>(participations));
 		}
 
-		
 		[HttpPost]
 		public async Task<ActionResult<ApiResponse<ParticipationDto>>> Create([FromBody] CreateParticipationDto createParticipationDto)
 		{

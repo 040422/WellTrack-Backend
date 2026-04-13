@@ -1,16 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Compliance.Application.DTOs;
-using WellTrack.Modules.Compliance.Domain.Entities;
-using WellTrack.Modules.Compliance.Repositories;
+using WellTrack.Services.Compliance.Application.DTOs;
+using WellTrack.Services.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Repositories;
 using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Exceptions;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Compliance.Application.Services
+namespace WellTrack.Services.Compliance.Application.Services
 {
 	public class AuditService : IAuditService
 	{

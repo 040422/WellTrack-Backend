@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
-using WellTrack.Modules.Compliance.Application.DTOs;
-using WellTrack.Modules.Compliance.Domain.Entities;
-using WellTrack.Modules.Compliance.Repository;
+using WellTrack.Services.Compliance.Application.DTOs;
+using WellTrack.Services.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Repository;
 
-namespace WellTrack.Modules.Compliance.Application.Services
+namespace WellTrack.Services.Compliance.Application.Services
 {
 	public class ComplianceService : IComplianceService
 	{

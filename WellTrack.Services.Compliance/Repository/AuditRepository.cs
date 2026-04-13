@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Compliance.Domain.Entities;
-using WellTrack.Modules.Compliance.Infrastructure.EF;
-using WellTrack.Modules.Compliance.Repositories;
+using WellTrack.Services.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Infrastructure.EF;
+using WellTrack.Services.Compliance.Repositories;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Compliance.Repository
+namespace WellTrack.Services.Compliance.Repository
 {
 	public class AuditRepository : IAuditRepository
 	{

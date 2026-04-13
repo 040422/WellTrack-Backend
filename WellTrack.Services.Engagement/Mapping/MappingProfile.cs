@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
-using WellTrack.Modules.Engagement.Application.DTOs;
-using WellTrack.Modules.Engagement.Domain.Entities;
+using WellTrack.Services.Engagement.Application.DTOs;
+using WellTrack.Services.Engagement.Domain.Entities;
 
-namespace WellTrack.Modules.Engagement.Mapping
+namespace WellTrack.Services.Engagement.Mapping
 {
 	public class MappingProfile: Profile
 	{

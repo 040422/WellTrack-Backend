@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Compliance.Domain.Entities;
-using WellTrack.Modules.Compliance.Infrastructure.EF;
+using WellTrack.Services.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Infrastructure.EF;
 
-namespace WellTrack.Modules.Compliance.Repository
+namespace WellTrack.Services.Compliance.Repository
 {
 	public class PolicyRepository : IPolicyRepository
 	{

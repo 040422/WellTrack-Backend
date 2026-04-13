@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Engagement.Domain.Entities
+namespace WellTrack.Services.Engagement.Domain.Entities
 {
 	public class EngagementEntity : BaseEntity
 	{

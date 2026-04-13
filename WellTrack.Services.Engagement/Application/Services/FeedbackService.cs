@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using AutoMapper;
-using WellTrack.Modules.Engagement.Application.DTOs;
-using WellTrack.Modules.Engagement.Domain.Entities;
-using WellTrack.Modules.Engagement.Repositories;
+using WellTrack.Services.Engagement.Application.DTOs;
+using WellTrack.Services.Engagement.Domain.Entities;
+using WellTrack.Services.Engagement.Repositories;
 using WellTrack.SharedKernel.Exceptions;
 
-namespace WellTrack.Modules.Engagement.Application.Services
+namespace WellTrack.Services.Engagement.Application.Services
 {
 	public class FeedbackService : IFeedbackService
 	{

@@ -1,10 +1,10 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Notification.Domain.Entities;
-using WellTrack.Modules.Notification.Infrastructure.EF;
-using WellTrack.Modules.Notification.Repositories;
+using WellTrack.Services.Notification.Domain.Entities;
+using WellTrack.Services.Notification.Infrastructure.EF;
+using WellTrack.Services.Notification.Repositories;
 
-namespace WellTrack.Modules.Notification.Repositories;
+namespace WellTrack.Services.Notification.Repositories;
 
 public class NotificationRepository : INotificationRepository
 {

@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text;
-using WellTrack.Modules.Wellness.Domain.Entities;
-using WellTrack.Modules.Wellness.Infrastructure.EF;
+using WellTrack.Services.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Infrastructure.EF;
 using Microsoft.EntityFrameworkCore;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Enum;
-using WellTrack.Modules.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Application.DTOs;
 
-namespace WellTrack.Modules.Wellness.Repositories
+namespace WellTrack.Services.Wellness.Repositories
 {
 	public class ProgramRepository : IProgramRepository
 	{

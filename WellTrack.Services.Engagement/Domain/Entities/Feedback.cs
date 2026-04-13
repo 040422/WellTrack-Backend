@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Engagement.Domain.Entities
+namespace WellTrack.Services.Engagement.Domain.Entities
 {
 	public class Feedback : AuditableEntity
 	{

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Notification.Domain.Entities;
+using WellTrack.Services.Notification.Domain.Entities;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Notification.Infrastructure.EF;
+namespace WellTrack.Services.Notification.Infrastructure.EF;
 
 public class NotificationDbContext : DbContext
 {

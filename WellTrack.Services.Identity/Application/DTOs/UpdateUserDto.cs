@@ -1,6 +1,6 @@
-﻿using WellTrack.SharedKernel.Enum;
+using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Identity.Application.DTOs
+namespace WellTrack.Services.Identity.Application.DTOs
 {
 	public class UpdateUserDto
 	{

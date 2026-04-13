@@ -1,18 +1,18 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.Runtime.Intrinsics.X86;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Wellness.Application.Services;
+using WellTrack.Services.Wellness.Application.Services;
 using System.IdentityModel.Tokens.Jwt;
-using WellTrack.Modules.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Application.DTOs;
 using WellTrack.SharedKernel.Wrappers;
 using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Authorization;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Wellness.Controllers
+namespace WellTrack.Services.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/Sessions")]
@@ -30,7 +30,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 
 
 
-		// GET /api/v1/sessions/all â€” HR/Admin sees all sessions
+		// GET /api/v1/sessions/all — HR/Admin sees all sessions
 		[HttpGet("all")]
 		[Authorize(Roles = "Admin,HR")]
 
@@ -42,7 +42,7 @@ namespace WellTrack.Modules.Wellness.Controllers
 
 		}
 
-		// GET /api/v1/sessions â€” Coach sees their own
+		// GET /api/v1/sessions — Coach sees their own
 		[HttpGet]
 
 		public async Task<ActionResult<ApiResponse<IEnumerable<SessionDto>>>> GetCoachsession(){

@@ -1,8 +1,7 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WellTrack.Modules.Reporting.Application;
-using WellTrack.Modules.Reporting.Application.Services;
+using Microsoft.Extensions.DependencyInjection;
+using WellTrack.Services.Reporting.Application.Services;
 
-namespace WellTrack.Modules.Reporting.Extensions;
+namespace WellTrack.Services.Reporting.Extensions;
 
 public static class ReportingExtensions
 {

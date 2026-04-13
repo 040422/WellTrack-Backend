@@ -1,9 +1,9 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Identity.Domain.Entities;
-using WellTrack.Modules.Identity.Infrastructure.EF;
+using WellTrack.Services.Identity.Domain.Entities;
+using WellTrack.Services.Identity.Infrastructure.EF;
 
-namespace WellTrack.Modules.Identity.Repositories
+namespace WellTrack.Services.Identity.Repositories
 {
 	public class UserRepository : IUserRepository
 	{

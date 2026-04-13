@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Participation.Domain;
-using WellTrack.Modules.Participation.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Services.Participation.Domain;
+using WellTrack.Services.Participation.Domain.Entities;
 
-namespace WellTrack.Modules.Participation.Infrastructure.EF;
+namespace WellTrack.Services.Participation.Infrastructure.EF;
 
 public class ParticipationDbContext : DbContext
 {

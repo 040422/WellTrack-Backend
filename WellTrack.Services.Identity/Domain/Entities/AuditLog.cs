@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Identity.Domain.Entities
+namespace WellTrack.Services.Identity.Domain.Entities
 {
 	public class AuditLog : BaseEntity
 	{

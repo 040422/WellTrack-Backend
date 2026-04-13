@@ -1,7 +1,7 @@
 using WellTrack.SharedKernel.Entities;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Notification.Domain.Entities;
+namespace WellTrack.Services.Notification.Domain.Entities;
 
 public class NotificationEntity : BaseEntity
 {

@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Reporting.Domain.Entities;
-namespace WellTrack.Modules.Reporting.Infrastructure.EF
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Services.Reporting.Domain.Entities;
+namespace WellTrack.Services.Reporting.Infrastructure.EF
 {
 	public class ReportingDbContext : DbContext
 	{

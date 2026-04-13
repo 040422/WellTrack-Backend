@@ -1,8 +1,8 @@
 using AutoMapper;
-using WellTrack.Modules.Notification.Application.DTOs;
-using WellTrack.Modules.Notification.Domain.Entities;
+using WellTrack.Services.Notification.Application.DTOs;
+using WellTrack.Services.Notification.Domain.Entities;
 
-namespace WellTrack.Modules.Notification.Mappings;
+namespace WellTrack.Services.Notification.Mappings;
 
 public class NotificationMappingProfile : Profile
 {

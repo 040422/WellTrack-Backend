@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace WellTrack.Modules.Participation.Application.DTOs
+namespace WellTrack.Services.Participation.Application.DTOs
 {
 	public class UpdateGoalDto
 	{

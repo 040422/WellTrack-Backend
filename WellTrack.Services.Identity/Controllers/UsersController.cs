@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Identity.Application.DTOs;
-using WellTrack.Modules.Identity.Application.Services;
+using WellTrack.Services.Identity.Application.DTOs;
+using WellTrack.Services.Identity.Application.Services;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Identity.Controllers;
+namespace WellTrack.Services.Identity.Controllers;
 
 [ApiController]
 [Route("api/v1/users")]

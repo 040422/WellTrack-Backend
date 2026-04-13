@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Participation.Domain.Entities
+namespace WellTrack.Services.Participation.Domain.Entities
 {
 	public enum RecommendationStatus { Pending, Approved, Rejected }
 

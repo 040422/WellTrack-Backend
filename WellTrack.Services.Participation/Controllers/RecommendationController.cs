@@ -1,17 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Participation.Application.DTOs;
-using WellTrack.Modules.Participation.Application.Services;
-using WellTrack.Modules.Participation.Domain.Entities;
+using WellTrack.Services.Participation.Application.Services;
+using WellTrack.Services.Participation.Domain.Entities;
 using WellTrack.SharedKernel.Wrappers;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Authorization;
 using WellTrack.SharedKernel.Interfaces;
+using WellTrack.Services.Participation.Application.DTOs;
 
-namespace WellTrack.Modules.Participation.Controllers
+namespace WellTrack.Services.Participation.Controllers
 {
 	[ApiController]
 	[Route("api/v1/recommendations")]

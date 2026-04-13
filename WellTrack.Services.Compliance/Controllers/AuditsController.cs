@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Compliance.Application.DTOs;
-using WellTrack.Modules.Compliance.Application.Services;
+using WellTrack.Services.Compliance.Application.DTOs;
+using WellTrack.Services.Compliance.Application.Services;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Compliance.Controllers
+namespace WellTrack.Services.Compliance.Controllers
 {
 	[ApiController]
 	[Route("api/v1/audits")]

@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
-using WellTrack.Modules.Wellness.Application.DTOs;
-using WellTrack.Modules.Wellness.Domain.Entities;
-using WellTrack.Modules.Wellness.Repositories;
+using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Repositories;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Wellness.Application.Services
+namespace WellTrack.Services.Wellness.Application.Services
 {
 	public class ActivityService : IActivityService
 	{

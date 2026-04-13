@@ -1,8 +1,8 @@
-﻿using AutoMapper;
-using WellTrack.Modules.Identity.Application.DTOs;
-using WellTrack.Modules.Identity.Domain.Entities;
+using AutoMapper;
+using WellTrack.Services.Identity.Application.DTOs;
+using WellTrack.Services.Identity.Domain.Entities;
 
-namespace WellTrack.Modules.Identity.Mappings
+namespace WellTrack.Services.Identity.Mappings
 {
 	public class IdentityMappingProfile:Profile
 	{

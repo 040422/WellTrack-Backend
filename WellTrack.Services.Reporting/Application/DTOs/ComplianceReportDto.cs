@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace WellTrack.Modules.Reporting.Application.DTOs
+namespace WellTrack.Services.Reporting.Application.DTOs
 {
 	public class ComplianceReportDto
 	{

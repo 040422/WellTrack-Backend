@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace WellTrack.Modules.Engagement.Application.DTOs
+namespace WellTrack.Services.Engagement.Application.DTOs
 {
 	public class FeedbackStatsDto
 	{

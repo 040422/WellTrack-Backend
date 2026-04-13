@@ -1,16 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Reporting.Application.DTOs;
-using WellTrack.Modules.Reporting.Application.Services;
+using WellTrack.Services.Reporting.Application.DTOs;
+using WellTrack.Services.Reporting.Application.Services;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Reporting.Controllers
+namespace WellTrack.Services.Reporting.Controllers
 {
 
 

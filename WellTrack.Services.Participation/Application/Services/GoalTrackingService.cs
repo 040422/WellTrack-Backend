@@ -1,113 +1,112 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using AutoMapper;
-using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Participation.Application.DTOs;
-using WellTrack.Modules.Participation.Domain.Entities;
-using WellTrack.Modules.Participation.Repository;
+
+using WellTrack.Services.Participation.Application.DTOs;
+using WellTrack.Services.Participation.Application.Interfaces;
+using WellTrack.Services.Participation.Domain.Entities;
+using WellTrack.Services.Participation.Repository;
 using WellTrack.SharedKernel.Exceptions;
 
-namespace WellTrack.Modules.Participation.Application.Services
+namespace WellTrack.Services.Participation.Application.Services
 {
 	public class GoalTrackingService : IGoalTrackingService
 	{
 		private readonly IGoalRepository _goalRepository;
 		private readonly IMapper _mapper;
+		private readonly IHttpClientFactory _httpClientFactory;
+		private readonly IHttpContextAccessor _httpContextAccessor;
+		private readonly ILogger<GoalTrackingService> _logger;
 
-		public GoalTrackingService(	IGoalRepository goalRepository , IMapper mapper )
+		public GoalTrackingService(
+			IGoalRepository goalRepository,
+			IMapper mapper,
+			IHttpClientFactory httpClientFactory,
+			IHttpContextAccessor httpContextAccessor,
+			ILogger<GoalTrackingService> logger)
 		{
-			this._goalRepository = goalRepository;
-			this._mapper = mapper;
+			_goalRepository      = goalRepository;
+			_mapper              = mapper;
+			_httpClientFactory   = httpClientFactory;
+			_httpContextAccessor = httpContextAccessor;
+			_logger              = logger;
 		}
-		//CREATE GOAL
-		//BUSINESS LOGIC:
+
+		private HttpClient NotificationClient()
+		{
+			var client = _httpClientFactory.CreateClient("NotificationClient");
+			var auth   = _httpContextAccessor.HttpContext?.Request.Headers.Authorization.ToString();
+			if (!string.IsNullOrWhiteSpace(auth))
+				client.DefaultRequestHeaders.Authorization = AuthenticationHeaderValue.Parse(auth);
+			return client;
+		}
+
 		public async Task<GoalDto> CreateGoalAsync(CreateGoalDto createGoalDto)
 		{
-
-			// map dto to domain model
 			var goal = _mapper.Map<Goal>(createGoalDto);
-			goal.CurrentValue = 0; // initialize current value
+			goal.CurrentValue = 0;
 			await _goalRepository.AddAsync(goal);
-			// map domain model back to dto
-			return _mapper.Map<GoalDto>(goal);
 
+			try
+			{
+				await NotificationClient().PostAsJsonAsync("/api/v1/notifications", new
+				{
+					UserID   = createGoalDto.EmployeeID,
+					Message  = $"New goal created: \"{createGoalDto.Description}\". Target: {createGoalDto.TargetValue}.",
+					Category = "Goal"
+				});
+			}
+			catch (Exception ex)
+			{
+				_logger.LogWarning(ex, "Failed to send notification for goal creation - user {UserId}", createGoalDto.EmployeeID);
+			}
+
+			return _mapper.Map<GoalDto>(goal);
 		}
 
-
-		//GET GOAL BY EMPLOYEE ID
-		//GET
 		public async Task<IEnumerable<GoalDto>> GetGoalsByEmployeeIdAsync(Guid employeeId)
 		{
 			var goals = await _goalRepository.FindAsync(x => x.EmployeeID == employeeId);
 			return _mapper.Map<IEnumerable<GoalDto>>(goals);
 		}
 
-
-		//EDIT GOAL BY ID 
-		//EDIT ALLOWED ONLY IF GOAL IS NOT COMPLETED
-		[HttpPut("{id}")]
 		public async Task<GoalDto> UpdateGoalAsync(Guid id, UpdateGoalDto updateGoalDto)
 		{
-			var goal = await _goalRepository.GetByIdAsync(id);
-			if (goal == null)
-			{
-				throw new NotFoundException(nameof(Goal), id);
-			}
+			var goal = await _goalRepository.GetByIdAsync(id)
+				?? throw new NotFoundException(nameof(Goal), id);
+
 			_mapper.Map(updateGoalDto, goal);
 			if (goal.CurrentValue >= goal.TargetValue)
-			{
 				goal.Status = SharedKernel.Enum.StatusType.Completed;
-			}
+
 			await _goalRepository.UpdateAsync(goal);
 			return _mapper.Map<GoalDto>(goal);
-
 		}
 
-
-		//UPDATE GOAL PROGRESS only BY ID
-		//update
 		public async Task UpdateGoalProgressAsync(Guid goalId, decimal progressValue)
 		{
-			var goal = await _goalRepository.GetByIdAsync(goalId);
-			if (goal == null)
-			{
-				throw new NotFoundException(nameof(Goal), goalId);
-			}
-			// SET the current value (not add to it)
-			goal.CurrentValue = progressValue;
+			var goal = await _goalRepository.GetByIdAsync(goalId)
+				?? throw new NotFoundException(nameof(Goal), goalId);
 
-			if (goal.CurrentValue >= goal.TargetValue)
-			{
-				goal.Status = SharedKernel.Enum.StatusType.Completed;
-			}
-			else
-			{
-				goal.Status = SharedKernel.Enum.StatusType.Active;
-			}
+			goal.CurrentValue = progressValue;
+			goal.Status = goal.CurrentValue >= goal.TargetValue
+				? SharedKernel.Enum.StatusType.Completed
+				: SharedKernel.Enum.StatusType.Active;
 
 			await _goalRepository.UpdateAsync(goal);
-
 		}
 
-		//DELETE GOAL BY ID
-		//DELETE
 		public async Task DeleteGoalAsync(Guid goalId, Guid employeeId)
 		{
-			var goal = await _goalRepository.GetByIdAsync(goalId);
-
-			if (goal == null)
-			{
-				throw new NotFoundException(nameof(Goal), goalId);
-			}
+			var goal = await _goalRepository.GetByIdAsync(goalId)
+				?? throw new NotFoundException(nameof(Goal), goalId);
 
 			if (goal.Status == SharedKernel.Enum.StatusType.Completed)
-			{
 				throw new InvalidOperationException("Completed goals cannot be deleted");
-			}
 
 			await _goalRepository.DeleteAsync(goal);
 		}
-
 	}
 }

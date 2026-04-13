@@ -1,14 +1,14 @@
 using AutoMapper;
 using MailKit.Net.Smtp;
 using MimeKit;
-using WellTrack.Modules.Notification.Application.DTOs;
-using WellTrack.Modules.Notification.Domain.Entities;
-using WellTrack.Modules.Notification.Repositories;
+using WellTrack.Services.Notification.Application.DTOs;
+using WellTrack.Services.Notification.Domain.Entities;
+using WellTrack.Services.Notification.Repositories;
 using WellTrack.Services.Notification.Infrastructure.Identity;
 using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Exceptions;
 
-namespace WellTrack.Modules.Notification.Application.Services;
+namespace WellTrack.Services.Notification.Application.Services;
 
 public class NotificationService : INotificationService
 {

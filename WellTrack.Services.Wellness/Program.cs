@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using WellTrack.Modules.Wellness.Extensions;
-using WellTrack.Modules.Wellness.Infrastructure.EF;
-using WellTrack.Modules.Wellness.mappings;
+using WellTrack.Services.Wellness.Extensions;
+using WellTrack.Services.Wellness.Infrastructure.EF;
+using WellTrack.Services.Wellness.mappings;
 using WellTrack.Services.Wellness.Extensions;
 using WellTrack.Services.Wellness.Middleware;
 using WellTrack.Services.Wellness.Services;

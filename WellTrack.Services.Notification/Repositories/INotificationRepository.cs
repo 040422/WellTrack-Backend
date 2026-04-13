@@ -1,7 +1,7 @@
-using WellTrack.Modules.Notification.Domain.Entities;
+using WellTrack.Services.Notification.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Notification.Repositories;
+namespace WellTrack.Services.Notification.Repositories;
 
 public interface INotificationRepository : IRepository<NotificationEntity>
 {

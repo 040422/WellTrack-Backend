@@ -1,6 +1,6 @@
-﻿using WellTrack.Modules.Reporting.Application.DTOs;
+using WellTrack.Services.Reporting.Application.DTOs;
 
-namespace WellTrack.Modules.Reporting.Application.Services
+namespace WellTrack.Services.Reporting.Application.Services
 {
 	public interface IReportingService
 	{

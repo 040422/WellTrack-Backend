@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Participation.Application.DTOs;
+using WellTrack.Services.Participation.Application.DTOs;
 
-namespace WellTrack.Modules.Participation.Application.Services
+namespace WellTrack.Services.Participation.Application.Interfaces
 {
 	public interface IGoalTrackingService
 	{

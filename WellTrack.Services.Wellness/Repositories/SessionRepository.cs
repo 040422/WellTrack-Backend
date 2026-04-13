@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using WellTrack.Modules.Wellness.Domain.Entities;
-using WellTrack.Modules.Wellness.Infrastructure.EF;
+using WellTrack.Services.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Infrastructure.EF;
 
-namespace WellTrack.Modules.Wellness.Repositories
+namespace WellTrack.Services.Wellness.Repositories
 {
 	public class SessionRepository : ISessionRepository
 	{

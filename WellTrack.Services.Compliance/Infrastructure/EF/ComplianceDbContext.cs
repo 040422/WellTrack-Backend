@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Compliance.Domain;
-using WellTrack.Modules.Compliance.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Services.Compliance.Domain;
+using WellTrack.Services.Compliance.Domain.Entities;
 using WellTrack.SharedKernel.Enum;
 
 
-namespace WellTrack.Modules.Compliance.Infrastructure.EF;
+namespace WellTrack.Services.Compliance.Infrastructure.EF;
 
 public class ComplianceDbContext : DbContext
 {

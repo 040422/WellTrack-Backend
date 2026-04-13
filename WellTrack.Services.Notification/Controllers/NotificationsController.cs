@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Notification.Application.DTOs;
-using WellTrack.Modules.Notification.Application.Services;
+using WellTrack.Services.Notification.Application.DTOs;
+using WellTrack.Services.Notification.Application.Services;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Notification.Controllers;
+namespace WellTrack.Services.Notification.Controllers;
 
 [ApiController]
 [Route("api/v1/notifications")]
@@ -75,6 +75,6 @@ public class NotificationsController : ControllerBase
         [FromBody] EmailDto emailDto)
     {
         await _notificationService.SendEmailNotificationAsync(userId, emailDto.subject, emailDto.body);
-        return Ok(new ApiResponse<object>(null, "Email sent"));
+        return Ok(new ApiResponse<object>("Email sent"));
     }
 }

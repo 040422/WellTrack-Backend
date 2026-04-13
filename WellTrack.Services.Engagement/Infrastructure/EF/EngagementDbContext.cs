@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Engagement.Domain;
-using WellTrack.Modules.Engagement.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Services.Engagement.Domain;
+using WellTrack.Services.Engagement.Domain.Entities;
 
-namespace WellTrack.Modules.Engagement.Infrastructure.EF;
+namespace WellTrack.Services.Engagement.Infrastructure.EF;
 
 public class EngagementDbContext : DbContext
 {

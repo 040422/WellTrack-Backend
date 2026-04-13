@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using WellTrack.Modules.Compliance.Extensions;
-using WellTrack.Modules.Compliance.Infrastructure.EF;
-using WellTrack.Modules.Compliance.Mappings;
+using WellTrack.Services.Compliance.Extensions;
+using WellTrack.Services.Compliance.Infrastructure.EF;
+using WellTrack.Services.Compliance.Mappings;
 using WellTrack.Services.Compliance.Extensions;
 using WellTrack.Services.Compliance.Middleware;
 using WellTrack.Services.Compliance.Services;

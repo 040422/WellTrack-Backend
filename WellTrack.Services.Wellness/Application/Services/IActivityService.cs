@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Wellness.Application.DTOs;
-using WellTrack.Modules.Wellness.Domain.Entities;
-namespace WellTrack.Modules.Wellness.Application.Services
+using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Domain.Entities;
+namespace WellTrack.Services.Wellness.Application.Services
 
 {
 	public interface IActivityService

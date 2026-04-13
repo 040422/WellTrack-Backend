@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using AutoMapper;
-using WellTrack.Modules.Wellness.Application.DTOs;
-using WellTrack.Modules.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Domain.Entities;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Wellness.mappings
+namespace WellTrack.Services.Wellness.mappings
 {
 	public class WellnessMappingProfile : Profile
 	{

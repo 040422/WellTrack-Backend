@@ -1,4 +1,4 @@
-namespace WellTrack.Modules.Notification.Application.DTOs;
+namespace WellTrack.Services.Notification.Application.DTOs;
 
 public class NotificationDto
 {

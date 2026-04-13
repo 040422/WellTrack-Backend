@@ -1,6 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WellTrack.Modules.Identity.Application.Services;
-using WellTrack.Modules.Identity.Repositories;
+using Microsoft.Extensions.DependencyInjection;
+using WellTrack.Services.Identity.Application.Services;
+using WellTrack.Services.Identity.Repositories;
 
 namespace WellTrack.Services.Identity.Extensions;
 

@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Wellness.Domain.Entities;
-using WellTrack.Modules.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Application.DTOs;
 
-namespace WellTrack.Modules.Wellness.Application.DTOs
+namespace WellTrack.Services.Wellness.Application.DTOs
 {
 	public class SessionDto
 	{

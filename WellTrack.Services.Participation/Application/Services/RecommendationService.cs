@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
-using WellTrack.Modules.Participation.Application.DTOs;
-using WellTrack.Modules.Participation.Domain.Entities;
-using WellTrack.Modules.Participation.Repository;
+using WellTrack.Services.Participation.Domain.Entities;
+using WellTrack.Services.Participation.Repository;
+using WellTrack.Services.Participation.Application.DTOs;
 
-namespace WellTrack.Modules.Participation.Application.Services
+namespace WellTrack.Services.Participation.Application.Services
 {
 	public class RecommendationService : IRecommendationService
 	{

@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Participation.Domain.Entities;
+using WellTrack.Services.Participation.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Participation.Repository
+namespace WellTrack.Services.Participation.Repository
 {
 	public interface IRecommendationRepository : IRepository<Recommendation>
 	{

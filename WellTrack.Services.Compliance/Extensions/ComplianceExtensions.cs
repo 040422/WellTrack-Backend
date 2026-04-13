@@ -1,9 +1,9 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WellTrack.Modules.Compliance.Application.Services;
-using WellTrack.Modules.Compliance.Repositories;
-using WellTrack.Modules.Compliance.Repository;
+using Microsoft.Extensions.DependencyInjection;
+using WellTrack.Services.Compliance.Application.Services;
+using WellTrack.Services.Compliance.Repositories;
+using WellTrack.Services.Compliance.Repository;
 
-namespace WellTrack.Modules.Compliance.Extensions;
+namespace WellTrack.Services.Compliance.Extensions;
 
 public static class ComplianceExtensions
 {

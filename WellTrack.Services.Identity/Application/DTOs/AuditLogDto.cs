@@ -1,5 +1,5 @@
-﻿
-namespace WellTrack.Modules.Identity.Application.DTOs
+
+namespace WellTrack.Services.Identity.Application.DTOs
 {
 	public class AuditLogDto
 	{

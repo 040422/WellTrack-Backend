@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace WellTrack.Modules.Wellness.Application.DTOs
+namespace WellTrack.Services.Wellness.Application.DTOs
 {
 	public class AddParticipantDto
 	{

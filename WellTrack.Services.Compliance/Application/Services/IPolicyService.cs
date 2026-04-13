@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Compliance.Application.DTOs;
-using WellTrack.Modules.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Application.DTOs;
+using WellTrack.Services.Compliance.Domain.Entities;
 
-namespace WellTrack.Modules.Compliance.Application.Services
+namespace WellTrack.Services.Compliance.Application.Services
 {
 	public interface IPolicyService
 	{

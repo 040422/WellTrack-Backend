@@ -1,44 +1,36 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using WellTrack.Modules.Notification.Extensions;
-using WellTrack.Modules.Notification.Infrastructure.EF;
-using WellTrack.Modules.Notification.Mappings;
 using WellTrack.Services.Notification.Extensions;
+using WellTrack.Services.Notification.Infrastructure.EF;
+using WellTrack.Services.Notification.Mappings;
 using WellTrack.Services.Notification.Middleware;
 using WellTrack.Services.Notification.Services;
 using WellTrack.SharedKernel.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ── Configuration ─────────────────────────────────────────────────────────
 builder.Configuration
     .AddJsonFile("appsettings.json")
     .AddJsonFile("appsettings.Local.json", optional: true)
     .AddEnvironmentVariables();
 
-// ── Database ──────────────────────────────────────────────────────────────
 builder.Services.AddDbContext<NotificationDbContext>(opts =>
     opts.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"),
         sql => sql.MigrationsAssembly("WellTrack.Services.Notification")
     ));
 
-// ── Auth ──────────────────────────────────────────────────────────────────
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
-// ── Named HTTP client — Identity service ─────────────────────────────────
 builder.Services.AddHttpClient("IdentityClient",
     c => c.BaseAddress = new Uri(builder.Configuration["ServiceUrls:Identity"]!));
 
-// ── Business Logic ────────────────────────────────────────────────────────
 builder.Services.AddNotificationModule();
 
-// ── Infrastructure ────────────────────────────────────────────────────────
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddAutoMapper(cfg => { }, typeof(NotificationMappingProfile).Assembly);
 
-// ── API ───────────────────────────────────────────────────────────────────
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -61,7 +53,6 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
-// ── Auto-migrate on startup (dev only) ───────────────────────────────────
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
@@ -72,7 +63,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// ── Middleware pipeline ───────────────────────────────────────────────────
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Engagement.Application.DTOs;
-using WellTrack.Modules.Engagement.Domain.Entities;
+using WellTrack.Services.Engagement.Application.DTOs;
+using WellTrack.Services.Engagement.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Engagement.Repositories
+namespace WellTrack.Services.Engagement.Repositories
 {
 	public interface IFeedbackRepository:IRepository<Feedback>
 	{

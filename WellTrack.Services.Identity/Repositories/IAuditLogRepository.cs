@@ -1,8 +1,8 @@
-﻿using WellTrack.Modules.Identity.Domain.Entities;
+using WellTrack.Services.Identity.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Identity.Repositories;
+namespace WellTrack.Services.Identity.Repositories;
 
 public interface IAuditLogRepository : IRepository<AuditLog>
 {

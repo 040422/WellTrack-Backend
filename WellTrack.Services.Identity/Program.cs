@@ -6,7 +6,7 @@ using Microsoft.OpenApi.Models;
 using WellTrack.Services.Identity.Extensions;
 using WellTrack.Services.Identity.Middleware;
 using WellTrack.Services.Identity.Services;
-using WellTrack.Modules.Identity.Mappings;
+using WellTrack.Services.Identity.Mappings;
 using WellTrack.SharedKernel.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,7 +18,7 @@ builder.Configuration
 	.AddEnvironmentVariables();
 
 // ── Database ──────────────────────────────────────────────────────────────
-builder.Services.AddDbContext<WellTrack.Modules.Identity.Infrastructure.EF.IdentityDbContext>(opts =>
+builder.Services.AddDbContext<WellTrack.Services.Identity.Infrastructure.EF.IdentityDbContext>(opts =>
 	opts.UseSqlServer(
 		builder.Configuration.GetConnectionString("DefaultConnection"),
 		sql => sql.MigrationsAssembly("WellTrack.Services.Identity")
@@ -70,7 +70,7 @@ if (app.Environment.IsDevelopment())
 {
 	using var scope = app.Services.CreateScope();
 	var db = scope.ServiceProvider
-		.GetRequiredService<WellTrack.Modules.Identity.Infrastructure.EF.IdentityDbContext>();
+		.GetRequiredService<WellTrack.Services.Identity.Infrastructure.EF.IdentityDbContext>();
 	db.Database.Migrate();
 
 	app.UseSwagger();

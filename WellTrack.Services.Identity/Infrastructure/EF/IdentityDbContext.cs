@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Identity.Domain;
-using WellTrack.Modules.Identity.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Services.Identity.Domain;
+using WellTrack.Services.Identity.Domain.Entities;
 
-namespace WellTrack.Modules.Identity.Infrastructure.EF;
+namespace WellTrack.Services.Identity.Infrastructure.EF;
 
 public class IdentityDbContext : DbContext
 {

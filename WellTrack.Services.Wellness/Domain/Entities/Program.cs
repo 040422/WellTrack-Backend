@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Wellness.Domain.Entities
+namespace WellTrack.Services.Wellness.Domain.Entities
 {	
 	public class programs: AuditableEntity
 	{

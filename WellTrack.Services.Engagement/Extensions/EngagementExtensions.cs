@@ -1,8 +1,8 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WellTrack.Modules.Engagement.Application.Services;
-using WellTrack.Modules.Engagement.Repositories;
+using Microsoft.Extensions.DependencyInjection;
+using WellTrack.Services.Engagement.Application.Services;
+using WellTrack.Services.Engagement.Repositories;
 
-namespace WellTrack.Modules.Engagement.Extensions;
+namespace WellTrack.Services.Engagement.Extensions;
 
 public static class EngagementExtensions
 {

@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WellTrack.Api.Extensions;
-using WellTrack.Modules.Notification.Application.Services;
-using WellTrack.Modules.Participation.Infrastructure.EF;
-using WellTrack.Modules.Participation.mappings;
+using WellTrack.Services.Participation.Infrastructure.EF;
+using WellTrack.Services.Participation.mappings;
 using WellTrack.Services.Participation.Extensions;
 using WellTrack.Services.Participation.Middleware;
 using WellTrack.Services.Participation.Services;
@@ -34,8 +33,6 @@ builder.Services.AddHttpClient("NotificationClient",
 // ── Business Logic ────────────────────────────────────────────────────────
 builder.Services.AddParticipationModules();
 
-// ── Notification — real HTTP implementation ───────────────────────────────
-builder.Services.AddScoped<INotificationService, NotificationHttpService>();
 
 // ── Infrastructure ────────────────────────────────────────────────────────
 builder.Services.AddHttpContextAccessor();

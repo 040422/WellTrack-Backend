@@ -2,11 +2,10 @@ using System.Globalization;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-using WellTrack.Modules.Reporting.Application.DTOs;
-using WellTrack.Modules.Reporting.Application.Services;
+using WellTrack.Services.Reporting.Application.DTOs;
 using WellTrack.Services.Reporting.Infrastructure.HttpClients;
 
-namespace WellTrack.Modules.Reporting.Application;
+namespace WellTrack.Services.Reporting.Application.Services;
 
 public class ReportingService : IReportingService
 {

@@ -1,7 +1,7 @@
-﻿using WellTrack.Modules.Identity.Domain.Entities;
+using WellTrack.Services.Identity.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Identity.Repositories
+namespace WellTrack.Services.Identity.Repositories
 {
 	public interface IUserRepository:IRepository<User>
 	{

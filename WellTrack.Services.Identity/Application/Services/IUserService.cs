@@ -1,7 +1,7 @@
-﻿using WellTrack.Modules.Identity.Application.DTOs;
+using WellTrack.Services.Identity.Application.DTOs;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Identity.Application.Services
+namespace WellTrack.Services.Identity.Application.Services
 {
 	public interface IUserService
 	{

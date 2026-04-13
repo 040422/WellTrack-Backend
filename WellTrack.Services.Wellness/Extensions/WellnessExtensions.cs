@@ -1,9 +1,9 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WellTrack.Modules.Wellness.Application.Service;
-using WellTrack.Modules.Wellness.Application.Services;
-using WellTrack.Modules.Wellness.Repositories;
+using Microsoft.Extensions.DependencyInjection;
+using WellTrack.Services.Wellness.Application.Service;
+using WellTrack.Services.Wellness.Application.Services;
+using WellTrack.Services.Wellness.Repositories;
 
-namespace WellTrack.Modules.Wellness.Extensions;
+namespace WellTrack.Services.Wellness.Extensions;
 
 public static class WellnessExtensions
 {

@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
-using WellTrack.Modules.Compliance.Application.DTOs;
-using WellTrack.Modules.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Application.DTOs;
+using WellTrack.Services.Compliance.Domain.Entities;
 
-namespace WellTrack.Modules.Compliance.Mappings
+namespace WellTrack.Services.Compliance.Mappings
 {
 	public class AutoMapperProfiles : Profile
 	{

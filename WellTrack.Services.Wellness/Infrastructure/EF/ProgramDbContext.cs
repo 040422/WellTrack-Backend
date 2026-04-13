@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Wellness.Domain;
-using WellTrack.Modules.Wellness.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using WellTrack.Services.Wellness.Domain;
+using WellTrack.Services.Wellness.Domain.Entities;
 
-namespace WellTrack.Modules.Wellness.Infrastructure.EF;
+namespace WellTrack.Services.Wellness.Infrastructure.EF;
 
 public class ProgramDbContext : DbContext
 {

@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Compliance.Domain.Entities
+namespace WellTrack.Services.Compliance.Domain.Entities
 {
 	public enum ComplianceSeverity { Low = 1, Medium = 2, High = 3, Critical = 4 }
 

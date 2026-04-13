@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Engagement.Application.DTOs;
+using WellTrack.Services.Engagement.Application.DTOs;
 
-namespace WellTrack.Modules.Engagement.Application.Services
+namespace WellTrack.Services.Engagement.Application.Services
 {
 	public interface IFeedbackService
 	{

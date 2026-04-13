@@ -1,10 +1,10 @@
-﻿using AutoMapper;
-using WellTrack.Modules.Identity.Application.DTOs;
-using WellTrack.Modules.Identity.Domain.Entities;
-using WellTrack.Modules.Identity.Repositories;
+using AutoMapper;
+using WellTrack.Services.Identity.Application.DTOs;
+using WellTrack.Services.Identity.Domain.Entities;
+using WellTrack.Services.Identity.Repositories;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Identity.Application.Services
+namespace WellTrack.Services.Identity.Application.Services
 {
 	public class LogAuditService : ILogAuditService
 	{

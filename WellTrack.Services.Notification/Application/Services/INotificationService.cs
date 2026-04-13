@@ -1,6 +1,6 @@
-using WellTrack.Modules.Notification.Application.DTOs;
+using WellTrack.Services.Notification.Application.DTOs;
 
-namespace WellTrack.Modules.Notification.Application.Services;
+namespace WellTrack.Services.Notification.Application.Services;
 
 public interface INotificationService
 {

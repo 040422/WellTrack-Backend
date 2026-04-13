@@ -1,7 +1,8 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using WellTrack.Modules.Participation.Application;
-using WellTrack.Modules.Participation.Application.Services;
-using WellTrack.Modules.Participation.Repository;
+using Microsoft.Extensions.DependencyInjection;
+using WellTrack.Services.Participation.Application;
+using WellTrack.Services.Participation.Application.Interfaces;
+using WellTrack.Services.Participation.Application.Services;
+using WellTrack.Services.Participation.Repository;
 
 namespace WellTrack.Api.Extensions;
 

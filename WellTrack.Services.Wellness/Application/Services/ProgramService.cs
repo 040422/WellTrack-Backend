@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks; // Added missing Task namespace
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Wellness.Application.DTOs;
-using WellTrack.Modules.Wellness.Application.Service;
-using WellTrack.Modules.Wellness.Domain.Entities;
-using WellTrack.Modules.Wellness.Repositories;
+using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Application.Service;
+using WellTrack.Services.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Repositories;
 using WellTrack.SharedKernel.Exceptions;
 
-namespace WellTrack.Modules.Wellness.Application.Services
+namespace WellTrack.Services.Wellness.Application.Services
 {
 	public class ProgramService : IProgramService
 	{

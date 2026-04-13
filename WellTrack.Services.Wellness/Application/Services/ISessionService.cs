@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Application.DTOs;
 
 
-namespace WellTrack.Modules.Wellness.Application.Services
+namespace WellTrack.Services.Wellness.Application.Services
 {
 	public interface ISessionService
 	{

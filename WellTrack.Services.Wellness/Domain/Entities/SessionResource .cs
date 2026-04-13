@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Wellness.Domain.Entities
+namespace WellTrack.Services.Wellness.Domain.Entities
 {
 	public class SessionResource : AuditableEntity
 	{

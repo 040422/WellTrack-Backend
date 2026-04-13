@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Compliance.Application.DTOs;
+using WellTrack.Services.Compliance.Application.DTOs;
 
-namespace WellTrack.Modules.Compliance.Application.Services
+namespace WellTrack.Services.Compliance.Application.Services
 {
 	public interface IAuditService
 	{

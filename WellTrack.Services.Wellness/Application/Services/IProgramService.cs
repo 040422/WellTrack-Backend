@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Application.DTOs;
 using Microsoft.EntityFrameworkCore;
 
 
-namespace WellTrack.Modules.Wellness.Application.Service {
+namespace WellTrack.Services.Wellness.Application.Service {
 	
 
 	public interface IProgramService

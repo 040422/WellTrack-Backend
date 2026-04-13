@@ -1,32 +1,49 @@
-﻿using System;
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using AutoMapper;
-using Microsoft.AspNetCore.Http.HttpResults;
-using WellTrack.Modules.Participation.Application.DTOs;
-using WellTrack.Modules.Participation.Domain.Entities;
-using WellTrack.Modules.Participation.Repository;
+using WellTrack.Services.Participation.Application.DTOs;
+using WellTrack.Services.Participation.Domain.Entities;
+using WellTrack.Services.Participation.Repository;
 
-namespace WellTrack.Modules.Participation.Application.Services
+namespace WellTrack.Services.Participation.Application.Services
 {
 	public class ParticipationService : IParticipationService
 	{
 		private readonly IParticipationRepository _participationRepository;
 		private readonly IMapper _mapper;
+		private readonly IHttpClientFactory _httpClientFactory;
+		private readonly IHttpContextAccessor _httpContextAccessor;
+		private readonly ILogger<ParticipationService> _logger;
 
-		public ParticipationService(IParticipationRepository participationRepository ,IMapper mapper)
+		public ParticipationService(
+			IParticipationRepository participationRepository,
+			IMapper mapper,
+			IHttpClientFactory httpClientFactory,
+			IHttpContextAccessor httpContextAccessor,
+			ILogger<ParticipationService> logger)
 		{
 			_participationRepository = participationRepository;
-			_mapper = mapper;
+			_mapper              = mapper;
+			_httpClientFactory   = httpClientFactory;
+			_httpContextAccessor = httpContextAccessor;
+			_logger              = logger;
 		}
+
+		private HttpClient NotificationClient()
+		{
+			var client = _httpClientFactory.CreateClient("NotificationClient");
+			var auth   = _httpContextAccessor.HttpContext?.Request.Headers.Authorization.ToString();
+			if (!string.IsNullOrWhiteSpace(auth))
+				client.DefaultRequestHeaders.Authorization = AuthenticationHeaderValue.Parse(auth);
+			return client;
+		}
+
 		public async Task<ParticipationDto> CreateParticipationAsync(CreateParticipationDto dto)
 		{
-			// map the CreateParticipationDto to ParticipationEntity
 			var participation = _mapper.Map<ParticipationEntity>(dto);
-			// add the new participation to the repository
 			await _participationRepository.AddAsync(participation);
-			// map the created participation back to ParticipationDto and return it
 			return _mapper.Map<ParticipationDto>(participation);
 		}
 
@@ -34,27 +51,36 @@ namespace WellTrack.Modules.Participation.Application.Services
 		{
 			var participants = await _participationRepository.GetAllAsync();
 			return _mapper.Map<IEnumerable<ParticipationDto>>(participants);
-
-
 		}
 
 		public async Task<IEnumerable<ParticipationDto>> GetByEmployeeIdAsync(Guid employeeId)
 		{
-			var participations = await _participationRepository.GetByEmployeeIdAsync( employeeId);
+			var participations = await _participationRepository.GetByEmployeeIdAsync(employeeId);
 			return _mapper.Map<IEnumerable<ParticipationDto>>(participations);
 		}
 
 		public async Task<Guid> JoinActivityAsync(Guid employeeId, JoinActivityRequest req)
 		{
-			var exists = await _participationRepository.ExistsAsync(p => p.EmployeeID == employeeId && p.ActivityID == req.ActivityId);
-			
 			var entity = _mapper.Map<ParticipationEntity>(req);
-
 			entity.EmployeeID = employeeId;
-
 			await _participationRepository.AddAsync(entity);
-			return (entity.Id);
 
+			try
+			{
+				await NotificationClient().PostAsJsonAsync("/api/v1/notifications", new
+				{
+					UserID    = employeeId,
+					ProgramID = req.ProgramId,
+					Message   = "You have joined a new activity.",
+					Category  = "Activity"
+				});
+			}
+			catch (Exception ex)
+			{
+				_logger.LogWarning(ex, "Failed to send notification for join-activity - user {UserId}", employeeId);
+			}
+
+			return entity.Id;
 		}
 	}
 }

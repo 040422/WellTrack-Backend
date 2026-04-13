@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using WellTrack.Modules.Reporting.Extensions;
-using WellTrack.Modules.Reporting.Infrastructure.EF;
+using WellTrack.Services.Reporting.Extensions;
+using WellTrack.Services.Reporting.Infrastructure.EF;
 using WellTrack.Services.Reporting.Extensions;
 using WellTrack.Services.Reporting.Middleware;
 using WellTrack.Services.Reporting.Services;

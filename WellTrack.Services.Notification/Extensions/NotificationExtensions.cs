@@ -1,8 +1,8 @@
-using WellTrack.Modules.Notification.Application.Services;
-using WellTrack.Modules.Notification.Repositories;
+using WellTrack.Services.Notification.Application.Services;
+using WellTrack.Services.Notification.Repositories;
 using WellTrack.Services.Notification.Infrastructure.Identity;
 
-namespace WellTrack.Modules.Notification.Extensions;
+namespace WellTrack.Services.Notification.Extensions;
 
 public static class NotificationExtensions
 {

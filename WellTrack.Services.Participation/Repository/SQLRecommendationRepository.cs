@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-using WellTrack.Modules.Participation.Domain.Entities;
-using WellTrack.Modules.Participation.Infrastructure.EF;
+using WellTrack.Services.Participation.Domain.Entities;
+using WellTrack.Services.Participation.Infrastructure.EF;
 
-namespace WellTrack.Modules.Participation.Repository
+namespace WellTrack.Services.Participation.Repository
 {
 	public class SQLRecommendationRepository : IRecommendationRepository
 	{

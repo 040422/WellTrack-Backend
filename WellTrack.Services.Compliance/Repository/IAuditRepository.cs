@@ -1,8 +1,8 @@
-﻿using WellTrack.Modules.Compliance.Domain;
-using WellTrack.Modules.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Domain;
+using WellTrack.Services.Compliance.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Compliance.Repositories;
+namespace WellTrack.Services.Compliance.Repositories;
 
 public interface IAuditRepository : IRepository<Audit>
 {

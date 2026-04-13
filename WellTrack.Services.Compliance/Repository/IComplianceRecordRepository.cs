@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Compliance.Repository
+namespace WellTrack.Services.Compliance.Repository
 {
 	public interface IComplianceRecordRepository : IRepository<ComplianceRecord>
 	{

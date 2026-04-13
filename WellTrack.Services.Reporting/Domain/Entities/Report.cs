@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 
-namespace WellTrack.Modules.Reporting.Domain.Entities
+namespace WellTrack.Services.Reporting.Domain.Entities
 {
 	public class Report : BaseEntity
 	{

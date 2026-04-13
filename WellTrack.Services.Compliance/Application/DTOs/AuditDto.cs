@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using WellTrack.Modules.Compliance.Domain.Entities;
+using WellTrack.Services.Compliance.Domain.Entities;
 
-namespace WellTrack.Modules.Compliance.Application.DTOs
+namespace WellTrack.Services.Compliance.Application.DTOs
 {
 	public class AuditDto
 	{

@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Wellness.Application.DTOs;
-using WellTrack.Modules.Wellness.Application.Service;
-using WellTrack.Modules.Wellness.Application.Services;
+using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Application.Service;
+using WellTrack.Services.Wellness.Application.Services;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Wellness.Controllers
+namespace WellTrack.Services.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/programs")]

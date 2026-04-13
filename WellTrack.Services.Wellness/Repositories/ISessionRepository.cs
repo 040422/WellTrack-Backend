@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
-using WellTrack.Modules.Wellness.Application.DTOs;
-using WellTrack.Modules.Wellness.Domain.Entities;
+using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.Services.Wellness.Domain.Entities;
 using WellTrack.SharedKernel.Interfaces;
 
-namespace WellTrack.Modules.Wellness.Repositories
+namespace WellTrack.Services.Wellness.Repositories
 {
 	public interface ISessionRepository : IRepository<Session>
 	{

@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Wellness.Application.DTOs
+namespace WellTrack.Services.Wellness.Application.DTOs
 {
 	public class ProgramDto
 	{

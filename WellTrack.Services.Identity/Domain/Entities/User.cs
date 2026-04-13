@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.SharedKernel.Entities;
 using WellTrack.SharedKernel.Enum;
 
-namespace WellTrack.Modules.Identity.Domain.Entities
+namespace WellTrack.Services.Identity.Domain.Entities
 {
 	public class User : AuditableEntity
 	{

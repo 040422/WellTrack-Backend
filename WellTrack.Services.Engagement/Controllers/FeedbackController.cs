@@ -1,15 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
-using WellTrack.Modules.Engagement.Application.DTOs;
-using WellTrack.Modules.Engagement.Application.Services;
+using WellTrack.Services.Engagement.Application.DTOs;
+using WellTrack.Services.Engagement.Application.Services;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
-namespace WellTrack.Modules.Engagement.Controllers
+namespace WellTrack.Services.Engagement.Controllers
 {
 	[ApiController]
 	[Route("api/v1/feedback")]
