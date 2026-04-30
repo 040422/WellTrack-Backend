@@ -33,7 +33,7 @@ namespace WellTrack.Services.Participation.Application.Services
 			_httpContextAccessor = httpContextAccessor;
 			_logger              = logger;
 		}
-
+		
 		private HttpClient NotificationClient()
 		{
 			var client = _httpClientFactory.CreateClient("NotificationClient");
