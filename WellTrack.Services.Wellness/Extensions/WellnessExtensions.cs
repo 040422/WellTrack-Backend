@@ -11,10 +11,10 @@ public static class WellnessExtensions
 	{
 		services.AddScoped<IProgramService, ProgramService>();
 		services.AddScoped<IActivityService, ActivityService>();
-		services.AddScoped<ISessionService, SessionService>();
 		services.AddScoped<IProgramRepository, ProgramRepository>();
 		services.AddScoped<IActivityRepository, ActivityRepository>();
-		services.AddScoped<ISessionRepository, SessionRepository>();
+		services.AddHttpClient();
+		services.AddScoped<INotificationPublisher, Services.NotificationPublisher>();
 		return services;
 	}
 }
