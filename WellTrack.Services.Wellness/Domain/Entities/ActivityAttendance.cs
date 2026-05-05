@@ -1,13 +1,11 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
 using WellTrack.SharedKernel.Entities;
 
 namespace WellTrack.Services.Wellness.Domain.Entities
 {
-	public class SessionAttendance : AuditableEntity
+	public class ActivityAttendance : AuditableEntity
 	{
-		public Guid SessionID { get; set; }
+		public Guid ActivityID { get; set; }
 		public Guid EmployeeID { get; set; }
 		public string EmployeeName { get; set; } = string.Empty;
 		public bool IsPresent { get; set; }
