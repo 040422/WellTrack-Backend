@@ -34,14 +34,4 @@ namespace WellTrack.Services.Compliance.Application.DTOs
 		public string Notes { get; set; } = string.Empty;
 	}
 
-	public class AssignRecordDto
-	{
-		public string AssignedTo { get; set; } = string.Empty;  // "HR" or "Coach"
-		public string? AssignedToId { get; set; }
-	}
-
-	public class ResolveRecordDto
-	{
-		public string ResolutionNotes { get; set; } = string.Empty;
-	}
 }

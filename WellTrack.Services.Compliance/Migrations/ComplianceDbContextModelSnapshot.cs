@@ -192,9 +192,9 @@ namespace WellTrack.Services.Compliance.Migrations
                             Notes = "Attendance not recorded for March 8 HIIT session.",
                             PolicyID = new Guid("cc000001-0000-0000-0000-000000000003"),
                             ProgramID = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            Result = "Resolved",
+                            Result = "Closed",
                             Severity = "Low",
-                            Status = "Resolved",
+                            Status = "Closed",
                             Type = "Observation"
                         },
                         new
@@ -208,9 +208,9 @@ namespace WellTrack.Services.Compliance.Migrations
                             Notes = "Participants not briefed on safety guidelines before activity.",
                             PolicyID = new Guid("cc000001-0000-0000-0000-000000000004"),
                             ProgramID = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            Result = "Assigned",
+                            Result = "InProgress",
                             Severity = "High",
-                            Status = "Assigned",
+                            Status = "InProgress",
                             Type = "Violation"
                         });
                 });

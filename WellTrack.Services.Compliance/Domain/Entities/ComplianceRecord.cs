@@ -11,12 +11,9 @@ namespace WellTrack.Services.Compliance.Domain.Entities
 
 	public enum ComplianceRecordStatus
 	{
-		Reported = 1,
-		Assigned = 2,
+		Reported   = 1,
 		InProgress = 3,
-		Resolved = 4,
-		Verified = 5,
-		Closed = 6
+		Closed     = 6
 	}
 	public class ComplianceRecord : AuditableEntity
 	{

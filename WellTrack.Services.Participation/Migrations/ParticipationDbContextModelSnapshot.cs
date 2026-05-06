@@ -79,6 +79,9 @@ namespace WellTrack.Services.Participation.Migrations
                     b.Property<Guid?>("ActivityID")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ActivityTitle")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -146,153 +149,6 @@ namespace WellTrack.Services.Participation.Migrations
                             ProgramID = new Guid("2a174612-af40-4334-aef0-d82e6630accf"),
                             Status = 1,
                             UpdatedAt = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc)
-                        });
-                });
-
-            modelBuilder.Entity("WellTrack.Services.Participation.Domain.Entities.Recommendation", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<Guid>("CoachID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("CoachName")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("CreatedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<DateTime?>("ReviewedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ReviewedBy")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("TargetActivityID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("TargetActivityName")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<Guid?>("TargetProgramID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("TargetProgramName")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UpdatedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Recommendations", "Wellness");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("b1000000-0000-0000-0000-000000000001"),
-                            Category = "Fitness",
-                            CoachID = new Guid("44444444-4444-4444-4444-444444444444"),
-                            CoachName = "Coach Alex",
-                            CreatedAt = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedDate = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Start each morning with a 10-minute full-body stretch to improve flexibility and reduce injury risk.",
-                            ReviewedAt = new DateTime(2026, 3, 11, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ReviewedBy = "HR Manager",
-                            Status = "Approved",
-                            Title = "Daily 10-Minute Stretching Routine",
-                            UpdatedAt = new DateTime(2026, 3, 11, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = new Guid("b1000000-0000-0000-0000-000000000002"),
-                            Category = "Mental Health",
-                            CoachID = new Guid("44444444-4444-4444-4444-444444444444"),
-                            CoachName = "Coach Alex",
-                            CreatedAt = new DateTime(2026, 3, 12, 0, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedDate = new DateTime(2026, 3, 12, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Practice 4-7-8 breathing technique twice daily: inhale 4 counts, hold 7, exhale 8. Reduces cortisol and improves focus.",
-                            ReviewedAt = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ReviewedBy = "HR Manager",
-                            Status = "Approved",
-                            Title = "Mindful Breathing Practice",
-                            UpdatedAt = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = new Guid("b1000000-0000-0000-0000-000000000003"),
-                            Category = "Nutrition",
-                            CoachID = new Guid("44444444-4444-4444-4444-444444444444"),
-                            CoachName = "Coach Alex",
-                            CreatedAt = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedDate = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Maintain optimal hydration by drinking at least 8 glasses of water per day. Set hourly reminders to stay on track.",
-                            Status = "Pending",
-                            Title = "Hydration Goal: 8 Glasses Daily",
-                            UpdatedAt = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = new Guid("b1000000-0000-0000-0000-000000000004"),
-                            Category = "Sleep",
-                            CoachID = new Guid("44444444-4444-4444-4444-444444444444"),
-                            CoachName = "Coach Alex",
-                            CreatedAt = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedDate = new DateTime(2026, 3, 13, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Avoid screens 1 hour before bed. Replace with reading, light stretching, or journaling to improve sleep quality.",
-                            ReviewedAt = new DateTime(2026, 3, 14, 0, 0, 0, 0, DateTimeKind.Utc),
-                            ReviewedBy = "HR Manager",
-                            Status = "Rejected",
-                            Title = "Screen-Free Wind-Down Routine",
-                            UpdatedAt = new DateTime(2026, 3, 14, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = new Guid("b1000000-0000-0000-0000-000000000005"),
-                            Category = "Fitness",
-                            CoachID = new Guid("44444444-4444-4444-4444-444444444444"),
-                            CoachName = "Coach Alex",
-                            CreatedAt = new DateTime(2026, 3, 14, 0, 0, 0, 0, DateTimeKind.Utc),
-                            CreatedDate = new DateTime(2026, 3, 14, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Complete at least 150 minutes of moderate cardio per week. Track progress using the wellness app.",
-                            Status = "Pending",
-                            Title = "Weekly Cardio Challenge",
-                            UpdatedAt = new DateTime(2026, 3, 14, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 #pragma warning restore 612, 618

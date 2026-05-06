@@ -62,7 +62,8 @@ namespace WellTrack.Services.Participation.Application.Services
 		public async Task<Guid> JoinActivityAsync(Guid employeeId, JoinActivityRequest req)
 		{
 			var entity = _mapper.Map<ParticipationEntity>(req);
-			entity.EmployeeID = employeeId;
+			entity.EmployeeID    = employeeId;
+			entity.ActivityTitle = req.ActivityTitle;
 			await _participationRepository.AddAsync(entity);
 
 			try

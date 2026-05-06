@@ -10,6 +10,7 @@ namespace WellTrack.Services.Participation.Application.DTOs
 		public Guid ProgramID { get; set; }
 		public Guid EmployeeID { get; set; }
 		public Guid? ActivityID { get; set; }
+		public string? ActivityTitle { get; set; }
 		public DateTime Date { get; set; }
 		public string Status { get; set; } = string.Empty;
 		public string? Notes { get; set; }

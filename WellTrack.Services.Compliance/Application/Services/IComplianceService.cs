@@ -11,12 +11,7 @@ namespace WellTrack.Services.Compliance.Application.Services
 		Task<ComplianceRecordDto?> GetRecordByIdAsync(Guid id);
 		Task<ComplianceRecordDto> CreateRecordAsync(CreateComplianceRecordDto dto);
 		Task<object> GetDashboardStatsAsync();
-		Task<ComplianceRecordDto> AssignRecordAsync(Guid id, AssignRecordDto dto);
-		Task<ComplianceRecordDto> MarkInProgressAsync(Guid id);
-		Task<ComplianceRecordDto> ResolveRecordAsync(Guid id, ResolveRecordDto dto);
-		Task<ComplianceRecordDto> VerifyRecordAsync(Guid id);
+		Task<ComplianceRecordDto> StartRecordAsync(Guid id);
 		Task<ComplianceRecordDto> CloseRecordAsync(Guid id);
-
-
 	}
 }

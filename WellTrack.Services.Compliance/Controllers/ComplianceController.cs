@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -41,7 +40,7 @@ namespace WellTrack.Services.Compliance.Controllers
 		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Create([FromBody] CreateComplianceRecordDto dto)
 		{
 			var record = await _complianceService.CreateRecordAsync(dto);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Compliance record reported successfully"));
+			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Issue reported successfully"));
 		}
 
 		[HttpGet("stats")]
@@ -51,39 +50,18 @@ namespace WellTrack.Services.Compliance.Controllers
 			return Ok(new ApiResponse<object>(stats));
 		}
 
-		[HttpPatch("{id}/assign")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Assign(Guid id, [FromBody] AssignRecordDto dto)
+		[HttpPatch("{id}/start")]
+		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Start(Guid id)
 		{
-			var record = await _complianceService.AssignRecordAsync(id, dto);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, $"Compliance record assigned to {dto.AssignedTo} successfully"));
-		}
-
-		[HttpPatch("{id}/mark-inprogress")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> MarkInProgress(Guid id)
-		{
-			var record = await _complianceService.MarkInProgressAsync(id);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record marked as in progress"));
-		}
-
-		[HttpPatch("{id}/resolve")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Resolve(Guid id, [FromBody] ResolveRecordDto dto)
-		{
-			var record = await _complianceService.ResolveRecordAsync(id, dto);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record resolved successfully"));
-		}
-
-		[HttpPatch("{id}/verify")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Verify(Guid id)
-		{
-			var record = await _complianceService.VerifyRecordAsync(id);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record verified successfully"));
+			var record = await _complianceService.StartRecordAsync(id);
+			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record started"));
 		}
 
 		[HttpPatch("{id}/close")]
 		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Close(Guid id)
 		{
 			var record = await _complianceService.CloseRecordAsync(id);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record closed successfully"));
+			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record closed"));
 		}
 	}
 }

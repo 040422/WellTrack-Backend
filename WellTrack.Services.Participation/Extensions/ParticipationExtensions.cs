@@ -13,12 +13,10 @@ public static class ParticipationExtensions
 		// Services
 		services.AddScoped<IParticipationService, ParticipationService>();
 		services.AddScoped<IGoalTrackingService, GoalTrackingService>();
-		services.AddScoped<IRecommendationService, RecommendationService>();
 
 		// Repositories
 		services.AddScoped<IParticipationRepository, SQLParticipationRepository>();
 		services.AddScoped<IGoalRepository, SQLGoalRepository>();
-		services.AddScoped<IRecommendationRepository, SQLRecommendationRepository>();
 
 		return services;
 	}

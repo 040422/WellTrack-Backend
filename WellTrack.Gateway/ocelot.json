@@ -122,21 +122,6 @@
       "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
     },
     {
-      "UpstreamPathTemplate": "/api/v1/recommendations/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "PATCH", "DELETE" ],
-      "DownstreamPathTemplate": "/api/v1/recommendations/{everything}",
-      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
-      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-    },
-    {
-      "UpstreamPathTemplate": "/api/v1/recommendations",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "PATCH", "DELETE" ],
-      "DownstreamPathTemplate": "/api/v1/recommendations",
-      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
-      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-    },
-
-    {
       "UpstreamPathTemplate": "/api/v1/engagement/{everything}",
       "UpstreamHttpMethod": [ "GET", "POST", "PUT", "PATCH", "DELETE" ],
       "DownstreamPathTemplate": "/api/v1/engagement/{everything}",
