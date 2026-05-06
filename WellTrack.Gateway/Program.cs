@@ -3,9 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Ocelot.DependencyInjection;
 using Ocelot.Middleware;
-
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Configuration
     .AddJsonFile("appsettings.json")
     .AddJsonFile("appsettings.Local.json", optional: true)
@@ -57,7 +55,6 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddOcelot(builder.Configuration);
-
 var app = builder.Build();
 
 // CORS must come first

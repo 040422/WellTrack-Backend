@@ -45,6 +45,20 @@ namespace WellTrack.Services.Participation.Application.Services
 
 		public async Task<GoalDto> CreateGoalAsync(CreateGoalDto createGoalDto)
 		{
+			var today = DateTime.UtcNow.Date;
+
+			if (createGoalDto.StartDate.Date < today)
+				throw new ValidationException(new Dictionary<string, string[]>
+				{
+					{ "startDate", new[] { "Start date cannot be in the past." } }
+				});
+
+			if (createGoalDto.EndDate.Date <= createGoalDto.StartDate.Date)
+				throw new ValidationException(new Dictionary<string, string[]>
+				{
+					{ "endDate", new[] { "End date must be after the start date." } }
+				});
+
 			var goal = _mapper.Map<Goal>(createGoalDto);
 			goal.CurrentValue = 0;
 			await _goalRepository.AddAsync(goal);
@@ -104,7 +118,10 @@ namespace WellTrack.Services.Participation.Application.Services
 				?? throw new NotFoundException(nameof(Goal), goalId);
 
 			if (goal.Status == SharedKernel.Enum.StatusType.Completed)
-				throw new InvalidOperationException("Completed goals cannot be deleted");
+				throw new ValidationException(new Dictionary<string, string[]>
+				{
+					{ "status", new[] { "Completed goals cannot be deleted." } }
+				});
 
 			await _goalRepository.DeleteAsync(goal);
 		}
