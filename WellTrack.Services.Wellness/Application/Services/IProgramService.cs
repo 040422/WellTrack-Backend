@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Text;
 using WellTrack.Services.Wellness.Application.DTOs;
 using Microsoft.EntityFrameworkCore;
+using WellTrack.SharedKernel.Wrappers;
 
 
 namespace WellTrack.Services.Wellness.Application.Service {
-	
+
 
 	public interface IProgramService
 	{
@@ -17,7 +18,9 @@ namespace WellTrack.Services.Wellness.Application.Service {
 		Task<ProgramDto> UpdateProgramAsync(Guid id, UpdateProgramDto updateDto);
 
 		Task DeleteProgramAsync(Guid id);
-		
+
+		Task<PagedResult<ProgramDto>> GetPagedProgramsAsync(int page, int pageSize, string? search = null, string? status = null);
+
 
 
 	}

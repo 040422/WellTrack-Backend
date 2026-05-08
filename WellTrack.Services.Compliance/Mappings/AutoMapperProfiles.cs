@@ -12,7 +12,11 @@ namespace WellTrack.Services.Compliance.Mappings
 		public AutoMapperProfiles()
 		{
 			// Direction 1: Entity to Dto (For GET requests)
-			CreateMap<Audit, AuditDto>().ReverseMap();
+			// Map the REAL audit status (AuditStatus enum) to the DTO Status string,
+			// not the legacy StatusType.Status field which always defaults to "Pending".
+			CreateMap<Audit, AuditDto>()
+				.ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.AuditStatus.ToString()))
+				.ReverseMap();
 
 			// Direction 2: CreateDto to Entity (For POST requests)
 			CreateMap<CreateAuditDto, Audit>()

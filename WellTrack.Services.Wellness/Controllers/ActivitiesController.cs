@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Services.Wellness.Application.DTOs;
 using WellTrack.Services.Wellness.Application.Services;
+using WellTrack.Services.Wellness.Services;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
@@ -16,20 +17,30 @@ namespace WellTrack.Services.Wellness.Controllers
 	{
 		private readonly IActivityService _activityService;
 		private readonly ICurrentUserService _currentUser;
+		private readonly EngagementTrigger _engagement;
 
-		public ActivitiesController(IActivityService activityService, ICurrentUserService currentUser)
+		public ActivitiesController(
+			IActivityService activityService,
+			ICurrentUserService currentUser,
+			EngagementTrigger engagement)
 		{
 			_activityService = activityService;
-			_currentUser = currentUser;
+			_currentUser     = currentUser;
+			_engagement      = engagement;
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<ApiResponse<IEnumerable<ActivityDto>>>> GetAll([FromQuery] Guid? programId = null)
+		public async Task<ActionResult<ApiResponse<PagedResult<ActivityDto>>>> GetAll(
+			[FromQuery] Guid? programId = null,
+			[FromQuery] int page = 1,
+			[FromQuery] int pageSize = 9,
+			[FromQuery] string? search = null,
+			[FromQuery] string? mode = null,
+			[FromQuery] string? status = null,
+			[FromQuery] string? view = null)
 		{
-			var data = programId.HasValue
-				? await _activityService.GetActivitiesByProgramIdAsync(programId.Value)
-				: await _activityService.GetAllActivitiesAsync();
-			return Ok(new ApiResponse<IEnumerable<ActivityDto>>(data, "Activities retrieved successfully."));
+			var data = await _activityService.GetPagedActivitiesAsync(page, pageSize, programId, search, mode, status, view);
+			return Ok(new ApiResponse<PagedResult<ActivityDto>>(data, "Activities retrieved successfully."));
 		}
 
 		[HttpGet("{id}")]
@@ -92,7 +103,13 @@ namespace WellTrack.Services.Wellness.Controllers
 		[HttpPost("{id}/join")]
 		public async Task<ActionResult<ApiResponse<AttendanceDto>>> Join(Guid id)
 		{
-			var record = await _activityService.JoinActivityAsync(id, _currentUser.UserId, _currentUser.Name ?? "Employee");
+			var record   = await _activityService.JoinActivityAsync(id, _currentUser.UserId, _currentUser.Name ?? "Employee");
+			var activity = await _activityService.GetByIdAsync(id);
+			if (activity != null)
+				_engagement.TriggerForAttendees(
+					new[] { _currentUser.UserId },
+					activity.ProgramID,
+					Request.Headers.Authorization.ToString());
 			return Ok(new ApiResponse<AttendanceDto>(record, "Joined activity"));
 		}
 
@@ -108,7 +125,13 @@ namespace WellTrack.Services.Wellness.Controllers
 		[HttpPost("{id}/watch")]
 		public async Task<ActionResult<ApiResponse<AttendanceDto>>> MarkWatched(Guid id)
 		{
-			var record = await _activityService.MarkWatchedAsync(id, _currentUser.UserId, _currentUser.Name ?? "Employee");
+			var record   = await _activityService.MarkWatchedAsync(id, _currentUser.UserId, _currentUser.Name ?? "Employee");
+			var activity = await _activityService.GetByIdAsync(id);
+			if (activity != null)
+				_engagement.TriggerForAttendees(
+					new[] { _currentUser.UserId },
+					activity.ProgramID,
+					Request.Headers.Authorization.ToString());
 			return Ok(new ApiResponse<AttendanceDto>(record, "Marked as completed"));
 		}
 
@@ -134,6 +157,17 @@ namespace WellTrack.Services.Wellness.Controllers
 		public async Task<ActionResult<ApiResponse<ActivityDto>>> FinalizeAttendance(Guid id, [FromBody] FinalizeAttendanceDto dto)
 		{
 			var activity = await _activityService.FinalizeAttendanceAsync(id, dto);
+
+			// Fire engagement recalculation for every employee marked Present.
+			// Fire-and-forget — never blocks or fails the response.
+			var presentIds = dto.Entries
+				.Where(e => e.IsPresent)
+				.Select(e => e.EmployeeID);
+			_engagement.TriggerForAttendees(
+				presentIds,
+				activity.ProgramID,
+				Request.Headers.Authorization.ToString());
+
 			return Ok(new ApiResponse<ActivityDto>(activity, "Attendance finalized"));
 		}
 

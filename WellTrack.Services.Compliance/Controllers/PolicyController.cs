@@ -24,13 +24,16 @@ namespace WellTrack.Services.Compliance.Controllers
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<ApiResponse<IEnumerable<PolicyDto>>>> GetAll()
+		[Authorize(Roles = "Admin,ComplianceOfficer,HR")]
+		public async Task<ActionResult<ApiResponse<PagedResult<PolicyDto>>>> GetAll(
+			[FromQuery] int page = 1, [FromQuery] int pageSize = 10)
 		{
-			var policies = await _policyService.GetAllPoliciesAsync();
-			return Ok(new ApiResponse<IEnumerable<PolicyDto>>(policies));
+			var data = await _policyService.GetPagedPoliciesAsync(page, pageSize);
+			return Ok(new ApiResponse<PagedResult<PolicyDto>>(data, "Policies retrieved."));
 		}
 
 		[HttpGet("{id}")]
+		[Authorize(Roles = "Admin,ComplianceOfficer,HR")]
 		public async Task<ActionResult<ApiResponse<PolicyDto>>> GetById(Guid id)
 		{
 			var policy = await _policyService.GetPolicyByIdAsync(id);
@@ -43,6 +46,7 @@ namespace WellTrack.Services.Compliance.Controllers
 		}
 
 		[HttpPost]
+		[Authorize(Roles = "Admin")]
 		public async Task<ActionResult<ApiResponse<PolicyDto>>> Create([FromBody] CreatePolicyDto dto)
 		{
 			var policy = await _policyService.CreatePolicyAsync(dto);
@@ -50,6 +54,7 @@ namespace WellTrack.Services.Compliance.Controllers
 		}
 
 		[HttpPut("{id}")]
+		[Authorize(Roles = "Admin")]
 		public async Task<ActionResult<ApiResponse<PolicyDto>>> Update(Guid id, [FromBody] UpdatePolicyDto dto)
 		{
 			var policy = await _policyService.UpdatePolicyAsync(id, dto);
@@ -61,16 +66,17 @@ namespace WellTrack.Services.Compliance.Controllers
 			return Ok(new ApiResponse<PolicyDto>(policy, "Policy updated successfully"));
 		}
 
-		[HttpPatch("{id}/status")]
-		public async Task<ActionResult<ApiResponse<object>>> SetStatus(Guid id, [FromBody] PolicyStatus status)
+		[HttpDelete("{id}")]
+		[Authorize(Roles = "Admin")]
+		public async Task<ActionResult<ApiResponse<object>>> Delete(Guid id)
 		{
-			var success = await _policyService.SetPolicyStatusAsync(id, status);
+			var success = await _policyService.DeletePolicyAsync(id);
 			if (!success)
 			{
 				return NotFound(new ApiResponse<object>(null, $"Policy with ID {id} not found."));
 			}
 
-			return Ok(new ApiResponse<object>(null, $"Policy status updated to {status}."));
+			return Ok(new ApiResponse<object>(null, "Policy deleted successfully."));
 		}
 
 	}

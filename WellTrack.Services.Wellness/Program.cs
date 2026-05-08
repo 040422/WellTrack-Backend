@@ -26,6 +26,10 @@ builder.Services.AddDbContext<ProgramDbContext>(opts =>
 // ── Auth ──────────────────────────────────────────────────────────────────
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
+// ── HTTP clients (used by EngagementTrigger) ──────────────────────────────
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<WellTrack.Services.Wellness.Services.EngagementTrigger>();
+
 // ── Business Logic ────────────────────────────────────────────────────────
 builder.Services.AddWellnessModule();
 

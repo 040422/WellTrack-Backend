@@ -34,10 +34,11 @@ namespace WellTrack.Services.Engagement.Controllers
 		/// <summary>All feedback across every employee and program.</summary>
 		[HttpGet]
 		[Authorize(Roles = "HR,Admin")]
-		public async Task<ActionResult<ApiResponse<IEnumerable<FeedbackDto>>>> GetAll()
+		public async Task<ActionResult<ApiResponse<PagedResult<FeedbackDto>>>> GetAll(
+			[FromQuery] int page = 1, [FromQuery] int pageSize = 20)
 		{
-			var result = await _feedbackService.GetAllAsync();
-			return Ok(new ApiResponse<IEnumerable<FeedbackDto>>(result));
+			var result = await _feedbackService.GetPagedAllAsync(page, pageSize);
+			return Ok(new ApiResponse<PagedResult<FeedbackDto>>(result));
 		}
 
 		/// <summary>Most recent N feedback entries — useful for HR dashboard feeds.</summary>
@@ -74,10 +75,11 @@ namespace WellTrack.Services.Engagement.Controllers
 
 		/// <summary>The logged-in employee's own feedback history.</summary>
 		[HttpGet("my")]
-		public async Task<ActionResult<ApiResponse<IEnumerable<FeedbackDto>>>> GetMine()
+		public async Task<ActionResult<ApiResponse<PagedResult<FeedbackDto>>>> GetMine(
+			[FromQuery] int page = 1, [FromQuery] int pageSize = 6)
 		{
-			var result = await _feedbackService.GetByEmployeeIdAsync(_currentUserService.UserId);
-			return Ok(new ApiResponse<IEnumerable<FeedbackDto>>(result));
+			var result = await _feedbackService.GetPagedMineAsync(_currentUserService.UserId, page, pageSize);
+			return Ok(new ApiResponse<PagedResult<FeedbackDto>>(result, "Feedback retrieved."));
 		}
 
 		/// <summary>Get a single feedback entry by ID.</summary>

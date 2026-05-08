@@ -16,10 +16,12 @@ namespace WellTrack.Services.Engagement.Mapping
 			CreateMap<Feedback, FeedbackDto>();
 
 			CreateMap<CreateFeedbackDto, Feedback>()
-				.ForMember(dest => dest.Id,        opt => opt.Ignore())
-				.ForMember(dest => dest.Date,      opt => opt.MapFrom(_ => DateTime.UtcNow))
-				.ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-				.ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+				.ForMember(dest => dest.Id,            opt => opt.Ignore())
+				.ForMember(dest => dest.Date,          opt => opt.MapFrom(_ => DateTime.UtcNow))
+				.ForMember(dest => dest.CreatedAt,     opt => opt.Ignore())
+				.ForMember(dest => dest.UpdatedAt,     opt => opt.Ignore())
+				.ForMember(dest => dest.ActivityID,    opt => opt.MapFrom(src => src.ActivityId))
+				.ForMember(dest => dest.ActivityTitle, opt => opt.MapFrom(src => src.ActivityTitle));
 
 			CreateMap<UpdateFeedbackDto, Feedback>()
 				.ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))

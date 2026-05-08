@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.Services.Engagement.Application.DTOs;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Engagement.Application.Services
 {
@@ -20,5 +21,9 @@ namespace WellTrack.Services.Engagement.Application.Services
 
 		// --- Analytics ---
 		Task<FeedbackStatsDto> GetStatsByProgramAsync(Guid programId);
+
+		// --- Paged ---
+		Task<PagedResult<FeedbackDto>> GetPagedMineAsync(Guid employeeId, int page, int pageSize);
+		Task<PagedResult<FeedbackDto>> GetPagedAllAsync(int page, int pageSize);
 	}
 }

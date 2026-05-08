@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.Services.Compliance.Application.DTOs;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Compliance.Application.Services
 {
@@ -13,5 +14,6 @@ namespace WellTrack.Services.Compliance.Application.Services
 		Task<AuditDto?> ApproveAuditAsync(Guid id);
 		Task<AuditDto?> RejectAuditAsync(Guid id, RejectAuditDto dto);
 		Task<AuditDto?> CloseAuditAsync(Guid id, CloseAuditDto dto);
+		Task<PagedResult<AuditDto>> GetPagedAuditsAsync(int page, int pageSize);
 	}
 }

@@ -7,7 +7,9 @@ using WellTrack.Services.Wellness.Application.DTOs;
 using WellTrack.Services.Wellness.Application.Service;
 using WellTrack.Services.Wellness.Domain.Entities;
 using WellTrack.Services.Wellness.Repositories;
+using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Exceptions;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Wellness.Application.Services
 {
@@ -74,6 +76,45 @@ namespace WellTrack.Services.Wellness.Application.Services
 			await _programRepository.DeleteAsync(existingProgram);
 		}
 
-		
+		public async Task<PagedResult<ProgramDto>> GetPagedProgramsAsync(int page, int pageSize, string? search = null, string? status = null)
+		{
+			var dtos = (await GetAllProgramsAsync()).ToList();
+
+			var filtered = dtos.AsEnumerable();
+
+			if (!string.IsNullOrEmpty(search))
+			{
+				var s = search.ToLowerInvariant();
+				filtered = filtered.Where(p =>
+					p.Title.ToLowerInvariant().Contains(s) ||
+					(p.Description ?? "").ToLowerInvariant().Contains(s));
+			}
+
+			if (!string.IsNullOrEmpty(status))
+			{
+				filtered = status.ToLower() switch
+				{
+					"active"    => filtered.Where(p => p.Status == StatusType.Active),
+					"pending"   => filtered.Where(p => p.Status == StatusType.Pending),
+					"completed" => filtered.Where(p => p.Status == StatusType.Completed),
+					"inactive"  => filtered.Where(p => p.Status == StatusType.Inactive),
+					"cancelled" => filtered.Where(p => p.Status == StatusType.Cancelled),
+					_           => filtered
+				};
+			}
+
+			var list  = filtered.ToList();
+			var total = list.Count;
+			var items = list.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+			return new PagedResult<ProgramDto>
+			{
+				Items      = items,
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
+		}
+
 	}
 }

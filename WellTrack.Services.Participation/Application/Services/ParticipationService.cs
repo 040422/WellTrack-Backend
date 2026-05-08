@@ -6,6 +6,7 @@ using AutoMapper;
 using WellTrack.Services.Participation.Application.DTOs;
 using WellTrack.Services.Participation.Domain.Entities;
 using WellTrack.Services.Participation.Repository;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Participation.Application.Services
 {
@@ -82,6 +83,23 @@ namespace WellTrack.Services.Participation.Application.Services
 			}
 
 			return entity.Id;
+		}
+
+		public async Task<PagedResult<ParticipationDto>> GetPagedMineAsync(Guid employeeId, int page, int pageSize, string? status = null)
+		{
+			var all = (await GetByEmployeeIdAsync(employeeId)).ToList();
+			var filtered = string.IsNullOrEmpty(status) || status == "All"
+				? all
+				: all.Where(p => p.Status == status).ToList();
+			var total = filtered.Count;
+			var items = filtered.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<ParticipationDto>
+			{
+				Items      = items,
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
 		}
 	}
 }

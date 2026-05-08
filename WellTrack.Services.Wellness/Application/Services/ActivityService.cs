@@ -8,6 +8,7 @@ using WellTrack.Services.Wellness.Domain.Entities;
 using WellTrack.Services.Wellness.Repositories;
 using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Interfaces;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Wellness.Application.Services
 {
@@ -363,6 +364,69 @@ namespace WellTrack.Services.Wellness.Application.Services
 			resource.UploadedBy = uploaderId;
 			await _activityRepo.AddResourceAsync(resource);
 			return _mapper.Map<ActivityResourceDto>(resource);
+		}
+
+		public async Task<PagedResult<ActivityDto>> GetPagedActivitiesAsync(
+			int page, int pageSize,
+			Guid? programId = null,
+			string? search   = null,
+			string? mode     = null,
+			string? status   = null,
+			string? view     = null)
+		{
+			var all = programId.HasValue
+				? (await GetActivitiesByProgramIdAsync(programId.Value)).ToList()
+				: (await GetAllActivitiesAsync()).ToList();
+
+			var filtered = all.AsEnumerable();
+
+			if (!string.IsNullOrEmpty(search))
+			{
+				var s = search.ToLowerInvariant();
+				filtered = filtered.Where(a =>
+					a.Title.ToLowerInvariant().Contains(s) ||
+					(a.Description ?? "").ToLowerInvariant().Contains(s) ||
+					(a.ProgramName ?? "").ToLowerInvariant().Contains(s));
+			}
+
+			if (!string.IsNullOrEmpty(mode))
+				filtered = filtered.Where(a => a.Mode == mode);
+
+			if (!string.IsNullOrEmpty(status))
+			{
+				filtered = status switch
+				{
+					"active"    => filtered.Where(a => a.Status == StatusType.Active),
+					"pending"   => filtered.Where(a => a.Status == StatusType.Pending),
+					"completed" => filtered.Where(a => a.Status == StatusType.Completed),
+					"cancelled" => filtered.Where(a => a.Status == StatusType.Cancelled),
+					_           => filtered
+				};
+			}
+
+			if (!string.IsNullOrEmpty(view))
+			{
+				var today = DateTime.UtcNow.Date;
+				filtered = view switch
+				{
+					"today"     => filtered.Where(a => a.Date.Date == today),
+					"upcoming"  => filtered.Where(a => a.Date.Date > today && a.Status != StatusType.Completed && a.Status != StatusType.Cancelled),
+					"completed" => filtered.Where(a => a.Status == StatusType.Completed),
+					_           => filtered
+				};
+			}
+
+			var list  = filtered.ToList();
+			var total = list.Count;
+			var items = list.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+			return new PagedResult<ActivityDto>
+			{
+				Items      = items,
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
 		}
 
 		private static void ValidateModeFields(string mode, string? location, string? videoUrl)

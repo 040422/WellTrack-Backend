@@ -32,10 +32,17 @@ namespace WellTrack.Services.Participation.Controllers
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<ApiResponse<IEnumerable<GoalDto>>>> GetGoalsByEmpId([FromQuery] Guid? employeeId)
+		public async Task<ActionResult<ApiResponse<PagedResult<GoalDto>>>> GetGoalsByEmpId(
+			[FromQuery] Guid? employeeId,
+			[FromQuery] int page = 1,
+			[FromQuery] int pageSize = 9,
+			[FromQuery] string? status = null)
 		{
-			var goals = await _goalService.GetGoalsByEmployeeIdAsync(_currentUserService.UserId);
-			return Ok(new ApiResponse<IEnumerable<GoalDto>>(goals));
+			// If an explicit employeeId is supplied (e.g. by the Engagement service calling
+			// on behalf of a specific employee), use it. Otherwise fall back to the logged-in user.
+			var targetId = employeeId ?? _currentUserService.UserId;
+			var data = await _goalService.GetPagedGoalsAsync(targetId, page, pageSize, status);
+			return Ok(new ApiResponse<PagedResult<GoalDto>>(data));
 		}
 
 		[HttpPut("{id}")]

@@ -20,6 +20,13 @@ namespace WellTrack.Services.Compliance.Domain.Entities
 		public Guid ProgramID { get; set; }
 		public Guid? ActivityID { get; set; }
 		public Guid PolicyID { get; set; }
+		// Name snapshots captured at record-creation time. They preserve
+		// historical meaning if the related Program / Activity / Policy is
+		// later deleted or renamed.  Programs and Activities live in the
+		// Wellness service, so we cannot resolve them via DB join.
+		public string? ProgramNameSnapshot  { get; set; }
+		public string? ActivityNameSnapshot { get; set; }
+		public string? PolicyNameSnapshot   { get; set; }
 		public string IssueType { get; set; } = string.Empty;
 		public ComplianceSeverity Severity { get; set; } = ComplianceSeverity.Medium;
 		public string Notes { get; set; } = string.Empty;

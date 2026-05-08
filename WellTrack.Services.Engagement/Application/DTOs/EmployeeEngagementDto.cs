@@ -21,6 +21,9 @@ namespace WellTrack.Services.Engagement.Application.DTOs
 		/// </summary>
 		public List<string> ImprovementTips { get; set; } = new();
 
-		public DateTime LastCalculatedAt { get; set; }
+		public DateTime  LastCalculatedAt { get; set; }
+
+		/// <summary>Score before the most recent recalculation — null on first calc.</summary>
+		public decimal?  PreviousScore    { get; set; }
 	}
 }

@@ -66,6 +66,10 @@ namespace WellTrack.Services.Engagement.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GETUTCDATE()");
 
+                    b.Property<decimal?>("PreviousScore")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<Guid>("ProgramID")
                         .HasColumnType("uniqueidentifier");
 
@@ -82,38 +86,6 @@ namespace WellTrack.Services.Engagement.Migrations
                         .IsUnique();
 
                     b.ToTable("Engagements", "Engagement");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("e1000000-0000-0000-0000-000000000001"),
-                            ActivityScore = 20.00m,
-                            AttendanceScore = 25.00m,
-                            ConsistencyScore = 7.00m,
-                            CreatedAt = new DateTime(2026, 3, 12, 10, 0, 0, 0, DateTimeKind.Utc),
-                            EmployeeID = new Guid("11111111-1111-1111-1111-111111111111"),
-                            EngagementLevel = "High",
-                            FeedbackScore = 10.00m,
-                            GoalScore = 20.00m,
-                            LastCalculatedAt = new DateTime(2026, 3, 12, 10, 0, 0, 0, DateTimeKind.Utc),
-                            ProgramID = new Guid("99999999-9999-9999-9999-999999999999"),
-                            TotalScore = 82.00m
-                        },
-                        new
-                        {
-                            Id = new Guid("e1000000-0000-0000-0000-000000000002"),
-                            ActivityScore = 15.00m,
-                            AttendanceScore = 18.00m,
-                            ConsistencyScore = 0.00m,
-                            CreatedAt = new DateTime(2026, 3, 12, 10, 0, 0, 0, DateTimeKind.Utc),
-                            EmployeeID = new Guid("22222222-2222-2222-2222-222222222222"),
-                            EngagementLevel = "Medium",
-                            FeedbackScore = 10.00m,
-                            GoalScore = 12.50m,
-                            LastCalculatedAt = new DateTime(2026, 3, 12, 10, 0, 0, 0, DateTimeKind.Utc),
-                            ProgramID = new Guid("88888888-8888-8888-8888-888888888888"),
-                            TotalScore = 55.50m
-                        });
                 });
 
             modelBuilder.Entity("WellTrack.Services.Engagement.Domain.Entities.Feedback", b =>
@@ -121,6 +93,12 @@ namespace WellTrack.Services.Engagement.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ActivityID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ActivityTitle")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Comments")
                         .HasMaxLength(1000)
@@ -155,28 +133,6 @@ namespace WellTrack.Services.Engagement.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Feedbacks", "Engagement");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("f1000000-0000-0000-0000-000000000001"),
-                            Comments = "Really enjoyed the yoga session. Very calming!",
-                            CreatedAt = new DateTime(2026, 3, 6, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Date = new DateTime(2026, 3, 6, 9, 0, 0, 0, DateTimeKind.Utc),
-                            EmployeeID = new Guid("11111111-1111-1111-1111-111111111111"),
-                            ProgramID = new Guid("99999999-9999-9999-9999-999999999999"),
-                            Rating = 5
-                        },
-                        new
-                        {
-                            Id = new Guid("f1000000-0000-0000-0000-000000000002"),
-                            Comments = "Good content, but the pace was a bit fast.",
-                            CreatedAt = new DateTime(2026, 3, 11, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Date = new DateTime(2026, 3, 11, 12, 0, 0, 0, DateTimeKind.Utc),
-                            EmployeeID = new Guid("22222222-2222-2222-2222-222222222222"),
-                            ProgramID = new Guid("88888888-8888-8888-8888-888888888888"),
-                            Rating = 4
-                        });
                 });
 #pragma warning restore 612, 618
         }

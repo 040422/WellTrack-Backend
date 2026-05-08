@@ -7,6 +7,7 @@ using WellTrack.Services.Engagement.Application.DTOs;
 using WellTrack.Services.Engagement.Domain.Entities;
 using WellTrack.Services.Engagement.Repositories;
 using WellTrack.SharedKernel.Exceptions;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Engagement.Application.Services
 {
@@ -22,8 +23,18 @@ namespace WellTrack.Services.Engagement.Application.Services
 		}
 		public async Task<FeedbackDto> CreateFeedbackAsync(CreateFeedbackDto dto, Guid employeeId)
 		{
-			if (await _repository.ExistsAsync(f => f.EmployeeID == employeeId && f.ProgramID == dto.ProgramId))
-				throw new System.ComponentModel.DataAnnotations.ValidationException("Feedback already submitted for this program.");
+			// Activity-level uniqueness (preferred): one feedback per employee per activity.
+			// Program-level fallback: one per employee per program (legacy / manual submissions).
+			if (dto.ActivityId.HasValue)
+			{
+				if (await _repository.ExistsAsync(f => f.EmployeeID == employeeId && f.ActivityID == dto.ActivityId))
+					throw new System.ComponentModel.DataAnnotations.ValidationException("Feedback already submitted for this activity.");
+			}
+			else
+			{
+				if (await _repository.ExistsAsync(f => f.EmployeeID == employeeId && f.ProgramID == dto.ProgramId && f.ActivityID == null))
+					throw new System.ComponentModel.DataAnnotations.ValidationException("Feedback already submitted for this program.");
+			}
 
 			var feedback = _mapper.Map<Feedback>(dto);
 			feedback.Id = Guid.NewGuid();
@@ -98,6 +109,22 @@ namespace WellTrack.Services.Engagement.Application.Services
 			await _repository.UpdateAsync(feedback);
 
 			return _mapper.Map<FeedbackDto>(feedback);
+		}
+
+		public async Task<PagedResult<FeedbackDto>> GetPagedMineAsync(Guid employeeId, int page, int pageSize)
+		{
+			var all   = (await GetByEmployeeIdAsync(employeeId)).ToList();
+			var total = all.Count;
+			var items = all.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<FeedbackDto> { Items = items, TotalCount = total, Page = page, PageSize = pageSize };
+		}
+
+		public async Task<PagedResult<FeedbackDto>> GetPagedAllAsync(int page, int pageSize)
+		{
+			var all   = (await GetAllAsync()).ToList();
+			var total = all.Count;
+			var items = all.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<FeedbackDto> { Items = items, TotalCount = total, Page = page, PageSize = pageSize };
 		}
 	}
 }

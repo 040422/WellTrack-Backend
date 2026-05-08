@@ -9,6 +9,7 @@ using WellTrack.Services.Participation.Application.Interfaces;
 using WellTrack.Services.Participation.Domain.Entities;
 using WellTrack.Services.Participation.Repository;
 using WellTrack.SharedKernel.Exceptions;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Participation.Application.Services
 {
@@ -124,6 +125,23 @@ namespace WellTrack.Services.Participation.Application.Services
 				});
 
 			await _goalRepository.DeleteAsync(goal);
+		}
+
+		public async Task<PagedResult<GoalDto>> GetPagedGoalsAsync(Guid employeeId, int page, int pageSize, string? status = null)
+		{
+			var all = (await GetGoalsByEmployeeIdAsync(employeeId)).ToList();
+			var filtered = string.IsNullOrEmpty(status) || status == "All"
+				? all
+				: all.Where(g => g.Status == status).ToList();
+			var total = filtered.Count;
+			var items = filtered.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<GoalDto>
+			{
+				Items      = items,
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
 		}
 	}
 }

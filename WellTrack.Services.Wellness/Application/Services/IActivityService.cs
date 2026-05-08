@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using WellTrack.Services.Wellness.Application.DTOs;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Wellness.Application.Services
 {
@@ -26,5 +27,7 @@ namespace WellTrack.Services.Wellness.Application.Services
 
 		Task<IEnumerable<ActivityResourceDto>> GetResourcesAsync(Guid activityId);
 		Task<ActivityResourceDto> AddResourceAsync(Guid activityId, CreateActivityResourceDto dto, Guid uploaderId);
+
+		Task<PagedResult<ActivityDto>> GetPagedActivitiesAsync(int page, int pageSize, Guid? programId = null, string? search = null, string? mode = null, string? status = null, string? view = null);
 	}
 }

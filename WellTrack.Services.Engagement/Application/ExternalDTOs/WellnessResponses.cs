@@ -11,17 +11,6 @@ namespace WellTrack.Services.Engagement.Application.ExternalDTOs
 		public T? Data { get; set; }
 	}
 
-	internal class SessionResponse
-	{
-		public Guid Id { get; set; }
-		public Guid ProgramID { get; set; }
-
-		/// <summary>Matches Wellness SessionStatus: "Scheduled","InProgress","Completed","Cancelled"</summary>
-		public string Status { get; set; } = string.Empty;
-
-		public DateTime Date { get; set; }
-	}
-
 	internal class AttendanceResponse
 	{
 		public Guid EmployeeID { get; set; }
@@ -30,10 +19,20 @@ namespace WellTrack.Services.Engagement.Application.ExternalDTOs
 		public DateTime? LeaveTime { get; set; }
 	}
 
+	/// <summary>
+	/// Mirrors the Wellness service's ActivityDto. Wellness has no separate
+	/// "Sessions" entity — every session IS an activity, so attendance and
+	/// consistency scoring both go through the activities endpoint.
+	/// </summary>
 	internal class ActivityResponse
 	{
 		public Guid Id { get; set; }
 		public Guid ProgramID { get; set; }
-		public string Status { get; set; } = string.Empty;
+		/// <summary>
+		/// StatusType enum serialised as integer by the Wellness service (no JsonStringEnumConverter).
+		/// 1=Active, 2=Inactive, 3=Pending, 4=Completed, 5=Cancelled, 6=Archived
+		/// </summary>
+		public int Status { get; set; }
+		public DateTime Date { get; set; }
 	}
 }

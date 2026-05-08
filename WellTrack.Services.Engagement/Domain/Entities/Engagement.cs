@@ -34,5 +34,12 @@ namespace WellTrack.Services.Engagement.Domain.Entities
 		public decimal ConsistencyScore { get; set; }
 
 		public DateTime LastCalculatedAt { get; set; } = DateTime.UtcNow;
+
+		/// <summary>
+		/// Score captured before the most recent recalculation.
+		/// Null on the very first calculation — no baseline yet.
+		/// Used for trend arrows, Most Improved leaderboard and At-Risk detection.
+		/// </summary>
+		public decimal? PreviousScore { get; set; }
 	}
 }

@@ -101,6 +101,9 @@ namespace WellTrack.Services.Compliance.Migrations
                     b.Property<Guid?>("ActivityID")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ActivityNameSnapshot")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("AssignedTo")
                         .HasColumnType("nvarchar(max)");
 
@@ -132,8 +135,14 @@ namespace WellTrack.Services.Compliance.Migrations
                     b.Property<Guid>("PolicyID")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("PolicyNameSnapshot")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("ProgramID")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ProgramNameSnapshot")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ResolutionNotes")
                         .HasColumnType("nvarchar(max)");

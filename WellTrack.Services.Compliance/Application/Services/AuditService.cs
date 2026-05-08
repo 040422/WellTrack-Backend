@@ -9,6 +9,7 @@ using WellTrack.Services.Compliance.Repositories;
 using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Exceptions;
 using WellTrack.SharedKernel.Interfaces;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Compliance.Application.Services
 {
@@ -91,10 +92,12 @@ namespace WellTrack.Services.Compliance.Application.Services
 				throw new InvalidOperationException("Only submitted audits can be rejected.");
 			}
 
-			audit.AuditStatus = AuditStatus.Rejected;
-			audit.Status = StatusType.Inactive;
-			audit.RejectionReason = audit.RejectionReason;
-			audit.UpdatedAt = DateTime.UtcNow;
+			// Reject auto-closes the audit. The rejection reason is preserved
+			// so the UI can show why it was closed.
+			audit.AuditStatus    = AuditStatus.Closed;
+			audit.Status         = StatusType.Inactive;
+			audit.RejectionReason = dto.Reason;
+			audit.UpdatedAt      = DateTime.UtcNow;
 
 			await _repo.UpdateAsync(audit);
 			return _mapper.Map<AuditDto>(audit);
@@ -122,6 +125,20 @@ namespace WellTrack.Services.Compliance.Application.Services
 
 			await _repo.UpdateAsync(audit);
 			return _mapper.Map<AuditDto>(audit);
+		}
+
+		public async Task<PagedResult<AuditDto>> GetPagedAuditsAsync(int page, int pageSize)
+		{
+			var all   = (await _repo.GetAllAsync()).ToList();
+			var total = all.Count;
+			var items = all.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<AuditDto>
+			{
+				Items      = _mapper.Map<List<AuditDto>>(items),
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
 		}
 	}
 }
