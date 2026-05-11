@@ -88,10 +88,10 @@ namespace WellTrack.Services.Engagement.Application.Services
 			try
 			{
 				var client = WellnessClient(jwt);
-				var res    = await client.GetAsync($"/api/v1/activities?programId={programId}");
+				var res    = await client.GetAsync($"/api/v1/activities?programId={programId}&pageSize=1000");
 				if (!res.IsSuccessStatusCode) return 0;
 
-				var activities        = await ParseAsync<IEnumerable<ActivityResponse>>(res);
+				var activities        = await ParsePagedAsync<ActivityResponse>(res);
 				var programActivities = activities?.ToList() ?? new();
 				if (programActivities.Count == 0) return 0;
 
@@ -120,10 +120,10 @@ namespace WellTrack.Services.Engagement.Application.Services
 			try
 			{
 				var client     = WellnessClient(jwt);
-				var activitiesRes = await client.GetAsync($"/api/v1/activities?programId={programId}");
+				var activitiesRes = await client.GetAsync($"/api/v1/activities?programId={programId}&pageSize=1000");
 				if (!activitiesRes.IsSuccessStatusCode) return 0;
 
-				var activities    = await ParseAsync<IEnumerable<ActivityResponse>>(activitiesRes);
+				var activities    = await ParsePagedAsync<ActivityResponse>(activitiesRes);
 				var totalActivities = activities?.Count() ?? 0;
 				if (totalActivities == 0) return 0;
 
@@ -161,10 +161,10 @@ namespace WellTrack.Services.Engagement.Application.Services
 			try
 			{
 				var client = ParticipationClient(jwt);
-				var res = await client.GetAsync($"/api/v1/goals?employeeId={employeeId}");
+				var res = await client.GetAsync($"/api/v1/goals?employeeId={employeeId}&pageSize=1000");
 				if (!res.IsSuccessStatusCode) return 0;
 
-				var goals = await ParseAsync<IEnumerable<GoalResponse>>(res);
+				var goals = await ParsePagedAsync<GoalResponse>(res);
 				if (goals == null || !goals.Any()) return 0;
 
 				// Cap each goal at 100% to avoid inflating the score
@@ -202,10 +202,10 @@ namespace WellTrack.Services.Engagement.Application.Services
 			try
 			{
 				var client = WellnessClient(jwt);
-				var res = await client.GetAsync($"/api/v1/activities?programId={programId}");
+				var res = await client.GetAsync($"/api/v1/activities?programId={programId}&pageSize=1000");
 				if (!res.IsSuccessStatusCode) return 0;
 
-				var activities = await ParseAsync<IEnumerable<ActivityResponse>>(res);
+				var activities = await ParsePagedAsync<ActivityResponse>(res);
 				var cutoff = DateTime.UtcNow.AddDays(-30);
 
 				var recentActivities = activities?
@@ -240,10 +240,10 @@ namespace WellTrack.Services.Engagement.Application.Services
 				var client = WellnessClient(jwt);
 
 				// Fetch every activity (no programId filter)
-				var res = await client.GetAsync("/api/v1/activities");
+				var res = await client.GetAsync("/api/v1/activities?pageSize=1000");
 				if (!res.IsSuccessStatusCode) return pairs;
 
-				var activities = await ParseAsync<IEnumerable<ActivityResponse>>(res);
+				var activities = await ParsePagedAsync<ActivityResponse>(res);
 				if (activities == null) return pairs;
 
 				foreach (var activity in activities)
@@ -327,6 +327,14 @@ namespace WellTrack.Services.Engagement.Application.Services
 			var json    = await response.Content.ReadAsStringAsync();
 			var wrapper = JsonSerializer.Deserialize<ExternalApiResponse<T>>(json, _json);
 			return wrapper is { Succeeded: true } ? wrapper.Data : default;
+		}
+
+		// Used for endpoints that return ApiResponse<PagedResult<T>> (activities, goals).
+		private static async Task<IEnumerable<TItem>?> ParsePagedAsync<TItem>(HttpResponseMessage response)
+		{
+			var json    = await response.Content.ReadAsStringAsync();
+			var wrapper = JsonSerializer.Deserialize<ExternalApiResponse<ExternalPagedResult<TItem>>>(json, _json);
+			return wrapper is { Succeeded: true } ? wrapper.Data?.Items : default;
 		}
 	}
 }
