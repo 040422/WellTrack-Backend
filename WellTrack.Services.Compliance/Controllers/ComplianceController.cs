@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,14 +21,18 @@ namespace WellTrack.Services.Compliance.Controllers
 			_complianceService = complianceService;
 		}
 
+		// View — Admin (oversight), HR (resolver), ComplianceOfficer (reporter)
 		[HttpGet]
-		public async Task<ActionResult<ApiResponse<IEnumerable<ComplianceRecordDto>>>> GetAll()
+		[Authorize(Roles = "Admin,HR,ComplianceOfficer")]
+		public async Task<ActionResult<ApiResponse<PagedResult<ComplianceRecordDto>>>> GetAll(
+			[FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? status = null)
 		{
-			var records = await _complianceService.GetAllRecordsAsync();
-			return Ok(new ApiResponse<IEnumerable<ComplianceRecordDto>>(records));
+			var data = await _complianceService.GetPagedRecordsAsync(page, pageSize, status);
+			return Ok(new ApiResponse<PagedResult<ComplianceRecordDto>>(data, "Records retrieved."));
 		}
 
 		[HttpGet("{id}")]
+		[Authorize(Roles = "Admin,HR,ComplianceOfficer")]
 		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> GetById(Guid id)
 		{
 			var record = await _complianceService.GetRecordByIdAsync(id);
@@ -37,53 +40,40 @@ namespace WellTrack.Services.Compliance.Controllers
 			return Ok(new ApiResponse<ComplianceRecordDto>(record));
 		}
 
+		// Report — only ComplianceOfficer raises issues
 		[HttpPost]
+		[Authorize(Roles = "ComplianceOfficer")]
 		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Create([FromBody] CreateComplianceRecordDto dto)
 		{
 			var record = await _complianceService.CreateRecordAsync(dto);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Compliance record reported successfully"));
+			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Issue reported successfully"));
 		}
 
 		[HttpGet("stats")]
+		[Authorize(Roles = "Admin,HR,ComplianceOfficer")]
 		public async Task<ActionResult<ApiResponse<object>>> GetStats()
 		{
 			var stats = await _complianceService.GetDashboardStatsAsync();
 			return Ok(new ApiResponse<object>(stats));
 		}
 
-		[HttpPatch("{id}/assign")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Assign(Guid id, [FromBody] AssignRecordDto dto)
+		// Resolve — only HR moves issues through the lifecycle
+		[HttpPatch("{id}/start")]
+		[Authorize(Roles = "HR")]
+		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Start(Guid id)
 		{
-			var record = await _complianceService.AssignRecordAsync(id, dto);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, $"Compliance record assigned to {dto.AssignedTo} successfully"));
-		}
-
-		[HttpPatch("{id}/mark-inprogress")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> MarkInProgress(Guid id)
-		{
-			var record = await _complianceService.MarkInProgressAsync(id);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record marked as in progress"));
-		}
-
-		[HttpPatch("{id}/resolve")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Resolve(Guid id, [FromBody] ResolveRecordDto dto)
-		{
-			var record = await _complianceService.ResolveRecordAsync(id, dto);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record resolved successfully"));
-		}
-
-		[HttpPatch("{id}/verify")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Verify(Guid id)
-		{
-			var record = await _complianceService.VerifyRecordAsync(id);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record verified successfully"));
+			var record = await _complianceService.StartRecordAsync(id);
+			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record started"));
 		}
 
 		[HttpPatch("{id}/close")]
-		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Close(Guid id)
+		[Authorize(Roles = "HR")]
+		public async Task<ActionResult<ApiResponse<ComplianceRecordDto>>> Close(
+			Guid id,
+			[FromBody] CloseComplianceRecordDto? body)
 		{
-			var record = await _complianceService.CloseRecordAsync(id);
-			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record closed successfully"));
+			var record = await _complianceService.CloseRecordAsync(id, body?.ResolutionNotes);
+			return Ok(new ApiResponse<ComplianceRecordDto>(record, "Record closed"));
 		}
 	}
 }

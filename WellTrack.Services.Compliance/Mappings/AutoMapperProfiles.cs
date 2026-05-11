@@ -12,7 +12,11 @@ namespace WellTrack.Services.Compliance.Mappings
 		public AutoMapperProfiles()
 		{
 			// Direction 1: Entity to Dto (For GET requests)
-			CreateMap<Audit, AuditDto>().ReverseMap();
+			// Map the REAL audit status (AuditStatus enum) to the DTO Status string,
+			// not the legacy StatusType.Status field which always defaults to "Pending".
+			CreateMap<Audit, AuditDto>()
+				.ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.AuditStatus.ToString()))
+				.ReverseMap();
 
 			// Direction 2: CreateDto to Entity (For POST requests)
 			CreateMap<CreateAuditDto, Audit>()
@@ -29,6 +33,10 @@ namespace WellTrack.Services.Compliance.Mappings
 
 			// -------- this is policy mapping --------
 			CreateMap<Policy, PolicyDto>().ReverseMap();
+			CreateMap<CreatePolicyDto, Policy>()
+				.ForMember(dest => dest.Status,      opt => opt.MapFrom(_ => PolicyStatus.Active))
+				.ForMember(dest => dest.CreatedDate, opt => opt.MapFrom(_ => DateTime.UtcNow))
+				.ForMember(dest => dest.CreatedAt,   opt => opt.MapFrom(_ => DateTime.UtcNow));
 			CreateMap<UpdatePolicyDto, Policy>()
 				.ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
 
@@ -47,9 +55,6 @@ namespace WellTrack.Services.Compliance.Mappings
 				.ForMember(dest => dest.Status, opt => opt.MapFrom(src => ComplianceRecordStatus.Reported))
 				.ForMember(dest => dest.CreatedDate, opt => opt.MapFrom(src => DateTime.UtcNow));
 
-			// Add Assign and Resolve mappings here as well
-			CreateMap<AssignRecordDto, ComplianceRecord>();
-			CreateMap<ResolveRecordDto, ComplianceRecord>();
 
 		}
 	}

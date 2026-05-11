@@ -27,7 +27,7 @@ builder.Services.AddDbContext<EngagementDbContext>(opts =>
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
 // ── Business Logic ────────────────────────────────────────────────────────
-builder.Services.AddEngagementModule();
+builder.Services.AddEngagementModule(builder.Configuration);
 
 // ── Infrastructure ────────────────────────────────────────────────────────
 builder.Services.AddHttpContextAccessor();

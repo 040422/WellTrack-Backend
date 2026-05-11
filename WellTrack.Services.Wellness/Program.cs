@@ -26,6 +26,10 @@ builder.Services.AddDbContext<ProgramDbContext>(opts =>
 // ── Auth ──────────────────────────────────────────────────────────────────
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
+// ── HTTP clients (used by EngagementTrigger) ──────────────────────────────
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<WellTrack.Services.Wellness.Services.EngagementTrigger>();
+
 // ── Business Logic ────────────────────────────────────────────────────────
 builder.Services.AddWellnessModule();
 
@@ -33,6 +37,16 @@ builder.Services.AddWellnessModule();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddAutoMapper(cfg => { }, typeof(WellnessMappingProfile).Assembly);
+
+// ── CORS ──────────────────────────────────────────────────────────────────
+builder.Services.AddCors(options =>
+{
+	options.AddPolicy("AllowFrontend", policy =>
+		policy.WithOrigins("http://localhost:4200")
+			  .AllowAnyHeader()
+			  .AllowAnyMethod()
+			  .AllowCredentials());
+});
 
 // ── API ───────────────────────────────────────────────────────────────────
 builder.Services.AddControllers();
@@ -77,6 +91,7 @@ if (app.Environment.IsDevelopment())
 
 // ── Middleware pipeline ───────────────────────────────────────────────────
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseCors("AllowFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

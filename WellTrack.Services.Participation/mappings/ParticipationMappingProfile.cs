@@ -24,15 +24,16 @@ namespace WellTrack.Services.Participation.mappings
 
 
 			CreateMap<JoinActivityRequest, ParticipationEntity>()
-		.ForMember(dest => dest.Id, opt => opt.MapFrom(_ => Guid.NewGuid()))
-		.ForMember(dest => dest.Date, opt => opt.MapFrom(_ => DateTime.UtcNow))
-		.ForMember(dest => dest.Status, opt => opt.MapFrom(_ => StatusType.Active))
-		.ForMember(dest => dest.Notes, opt => opt.MapFrom(_ => "Self-joined activity"))
-		.ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))
-		.ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))
-		.ForMember(dest => dest.EmployeeID, opt => opt.Ignore())
-		.ForMember(dest => dest.CreatedBy, opt => opt.Ignore())
-		.ForMember(dest => dest.UpdatedBy, opt => opt.Ignore());
+		.ForMember(dest => dest.Id,            opt => opt.MapFrom(_ => Guid.NewGuid()))
+		.ForMember(dest => dest.Date,          opt => opt.MapFrom(_ => DateTime.UtcNow))
+		.ForMember(dest => dest.Status,        opt => opt.MapFrom(_ => StatusType.Active))
+		.ForMember(dest => dest.Notes,         opt => opt.MapFrom(_ => "Self-joined activity"))
+		.ForMember(dest => dest.ActivityTitle, opt => opt.MapFrom(src => src.ActivityTitle))
+		.ForMember(dest => dest.CreatedAt,     opt => opt.MapFrom(_ => DateTime.UtcNow))
+		.ForMember(dest => dest.UpdatedAt,     opt => opt.MapFrom(_ => DateTime.UtcNow))
+		.ForMember(dest => dest.EmployeeID,    opt => opt.Ignore())
+		.ForMember(dest => dest.CreatedBy,     opt => opt.Ignore())
+		.ForMember(dest => dest.UpdatedBy,     opt => opt.Ignore());
 
 		}
 	}

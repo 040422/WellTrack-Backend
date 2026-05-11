@@ -76,8 +76,8 @@ public class ComplianceDbContext : DbContext
 
 		modelBuilder.Entity<ComplianceRecord>().HasData(
 			new ComplianceRecord { Id = r1, ProgramID = programId, PolicyID = p2, IssueType = "Duration Exceeded", Severity = ComplianceSeverity.Medium, Notes = "Session ran 140 minutes without a break.", Status = ComplianceRecordStatus.Reported, Type = "Violation", Result = "Reported", CreatedDate = seedDate, Date = seedDate, CreatedAt = seedDate },
-			new ComplianceRecord { Id = r2, ProgramID = programId, PolicyID = p3, IssueType = "Missing Attendance Record", Severity = ComplianceSeverity.Low, Notes = "Attendance not recorded for March 8 HIIT session.", Status = ComplianceRecordStatus.Resolved, Type = "Observation", Result = "Resolved", CreatedDate = seedDate.AddDays(2), Date = seedDate.AddDays(2), CreatedAt = seedDate.AddDays(2) },
-			new ComplianceRecord { Id = r3, ProgramID = programId, PolicyID = p4, IssueType = "Safety Protocol Breach", Severity = ComplianceSeverity.High, Notes = "Participants not briefed on safety guidelines before activity.", Status = ComplianceRecordStatus.Assigned, AssignedTo = "HR", Type = "Violation", Result = "Assigned", CreatedDate = seedDate.AddDays(5), Date = seedDate.AddDays(5), CreatedAt = seedDate.AddDays(5) }
+			new ComplianceRecord { Id = r2, ProgramID = programId, PolicyID = p3, IssueType = "Missing Attendance Record", Severity = ComplianceSeverity.Low, Notes = "Attendance not recorded for March 8 HIIT session.", Status = ComplianceRecordStatus.Closed, Type = "Observation", Result = "Closed", CreatedDate = seedDate.AddDays(2), Date = seedDate.AddDays(2), CreatedAt = seedDate.AddDays(2) },
+			new ComplianceRecord { Id = r3, ProgramID = programId, PolicyID = p4, IssueType = "Safety Protocol Breach", Severity = ComplianceSeverity.High, Notes = "Participants not briefed on safety guidelines before activity.", Status = ComplianceRecordStatus.InProgress, AssignedTo = "HR", Type = "Violation", Result = "InProgress", CreatedDate = seedDate.AddDays(5), Date = seedDate.AddDays(5), CreatedAt = seedDate.AddDays(5) }
 		);
 
 		var a1 = Guid.Parse("cc000003-0000-0000-0000-000000000001");

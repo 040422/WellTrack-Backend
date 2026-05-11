@@ -60,6 +60,18 @@ public class ExceptionHandlingMiddleware
 				apiResponse.Message = exception.Message;
 				break;
 
+			case KeyNotFoundException:
+				response.StatusCode = (int)HttpStatusCode.NotFound;
+				apiResponse.Message = exception.Message;
+				break;
+
+			case InvalidOperationException:
+			case ArgumentException:
+				// State-transition failures, capacity full, mode-validation, etc.
+				response.StatusCode = (int)HttpStatusCode.Conflict;
+				apiResponse.Message = exception.Message;
+				break;
+
 			default:
 				response.StatusCode = (int)HttpStatusCode.InternalServerError;
 				apiResponse.Message = "An internal server error occurred";

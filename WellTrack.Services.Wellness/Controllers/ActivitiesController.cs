@@ -1,97 +1,175 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Services.Wellness.Application.DTOs;
 using WellTrack.Services.Wellness.Application.Services;
+using WellTrack.Services.Wellness.Services;
+using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
-
 
 namespace WellTrack.Services.Wellness.Controllers
 {
 	[ApiController]
 	[Route("api/v1/activities")]
-	[Authorize(Roles = "Admin,HR")]
+	[Authorize]
 	public class ActivitiesController : ControllerBase
 	{
 		private readonly IActivityService _activityService;
-		public ActivitiesController(IActivityService activityService)
+		private readonly ICurrentUserService _currentUser;
+		private readonly EngagementTrigger _engagement;
+
+		public ActivitiesController(
+			IActivityService activityService,
+			ICurrentUserService currentUser,
+			EngagementTrigger engagement)
 		{
 			_activityService = activityService;
-
+			_currentUser     = currentUser;
+			_engagement      = engagement;
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<ApiResponse<IEnumerable<ActivityDto>>>> GetAll([FromQuery] Guid? programId = null)
+		public async Task<ActionResult<ApiResponse<PagedResult<ActivityDto>>>> GetAll(
+			[FromQuery] Guid? programId = null,
+			[FromQuery] int page = 1,
+			[FromQuery] int pageSize = 9,
+			[FromQuery] string? search = null,
+			[FromQuery] string? mode = null,
+			[FromQuery] string? status = null,
+			[FromQuery] string? view = null)
 		{
-			IEnumerable<ActivityDto> data;
+			var data = await _activityService.GetPagedActivitiesAsync(page, pageSize, programId, search, mode, status, view);
+			return Ok(new ApiResponse<PagedResult<ActivityDto>>(data, "Activities retrieved successfully."));
+		}
 
-			if (programId.HasValue)
-			{
-
-				data = await _activityService.GetActivitiesByProgramIdAsync(programId.Value);
-			}
-			else
-			{
-				data = await _activityService.GetAllActivitiesAsync();
-			}
-
-			// 2. Check if we actually found anything
-			if (data == null || !data.Any())
-			{
-				return Ok(new ApiResponse<IEnumerable<ActivityDto>>(data, "No activities found."));
-			}
-
-			// 3. Return the successful response
-			return Ok(new ApiResponse<IEnumerable<ActivityDto>>(data, "Activities retrieved successfully."));
+		[HttpGet("{id}")]
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> GetById(Guid id)
+		{
+			var activity = await _activityService.GetByIdAsync(id);
+			if (activity == null) return NotFound(new ApiResponse<ActivityDto>(null!, "Activity not found"));
+			return Ok(new ApiResponse<ActivityDto>(activity));
 		}
 
 		[HttpPost]
 		[Authorize(Roles = "Admin,HR")]
-		public async Task<ActionResult<IEnumerable<ActivityDto>>> create([FromBody] CreateActivityDto createactivityDto)
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> Create([FromBody] CreateActivityDto dto)
 		{
-			//if (!IsHROrAdmin) return Forbid();
-			var activity = await _activityService.createActivityAsync(createactivityDto);
-			return Ok(new ApiResponse<ActivityDto>(activity, "Activity created Successfully"));
-
+			var activity = await _activityService.createActivityAsync(dto);
+			return Ok(new ApiResponse<ActivityDto>(activity, "Activity created successfully"));
 		}
+
+		[HttpPut("{id}")]
+		[Authorize(Roles = "Admin,HR")]
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> Update(Guid id, [FromBody] CreateActivityDto dto)
+		{
+			var activity = await _activityService.UpdateActivityAsync(id, dto);
+			return Ok(new ApiResponse<ActivityDto>(activity, "Activity updated successfully"));
+		}
+
 		[HttpPatch("{id}/assign-coach")]
 		[Authorize(Roles = "Admin,HR")]
-		public async Task<ActionResult<ApiResponse<ActivityDto>>> AssignCoach(Guid id, [FromBody] AssignCoachDto assigncoachdto)
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> AssignCoach(Guid id, [FromBody] AssignCoachDto dto)
 		{
-			//if (!IsHROrAdmin) return Forbid();
-			var activity = await _activityService.AssignCoachAsync(id, assigncoachdto);
+			var activity = await _activityService.AssignCoachAsync(id, dto);
 			return Ok(new ApiResponse<ActivityDto>(activity, "Coach assigned successfully"));
 		}
+
+		[HttpPost("{id}/start")]
+		[Authorize(Roles = "Coach,Admin,HR")]
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> Start(Guid id)
+		{
+			var activity = await _activityService.StartActivityAsync(id);
+			return Ok(new ApiResponse<ActivityDto>(activity, "Activity started"));
+		}
+
 		[HttpPost("{id}/complete")]
-		public ActionResult<ApiResponse<object>> MarkComplete(Guid id)
+		[Authorize(Roles = "Coach,Admin,HR")]
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> MarkComplete(Guid id)
 		{
-			// 1. Create the data we want to send back (an anonymous object)
-			var responseData = new
-			{
-				activityId = id,
-				completed = true
-			};
-
-			// 2. Wrap that data in our standard API Response structure
-			var apiResponse = new ApiResponse<object>(responseData, "Activity marked as completed");
-
-			// 3. Return the response with an HTTP 200 OK status code
-			return Ok(apiResponse);
+			var activity = await _activityService.CompleteActivityAsync(id);
+			return Ok(new ApiResponse<ActivityDto>(activity, "Activity marked as completed"));
 		}
-		[HttpGet("{id}/leaderboard")]
-		public ActionResult<ApiResponse<object>> GetLeaderboard(Guid id)
+
+		[HttpPost("{id}/cancel")]
+		[Authorize(Roles = "Admin,HR")]
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> Cancel(Guid id)
 		{
-			var leaderboard = new[]
-			{
-			new { rank = 1, userId = Guid.Parse("33333333-3333-3333-3333-333333333333"), name = "John Employee", score = 980, activitiesCompleted = 12, streak = 7 },
-			new { rank = 2, userId = Guid.NewGuid(), name = "Sarah Williams", score = 870, activitiesCompleted = 10, streak = 5 },
-			new { rank = 3, userId = Guid.NewGuid(), name = "Mike Johnson", score = 760, activitiesCompleted = 9, streak = 4 },
-			new { rank = 4, userId = Guid.NewGuid(), name = "Emily Davis", score = 650, activitiesCompleted = 8, streak = 3 },
-			new { rank = 5, userId = Guid.NewGuid(), name = "Chris Brown", score = 540, activitiesCompleted = 7, streak = 2 }
-		};
-			return Ok(new ApiResponse<object>(leaderboard));
+			var activity = await _activityService.CancelActivityAsync(id);
+			return Ok(new ApiResponse<ActivityDto>(activity, "Activity cancelled"));
 		}
+
+		// Employee self-enrolls
+		[HttpPost("{id}/join")]
+		public async Task<ActionResult<ApiResponse<AttendanceDto>>> Join(Guid id)
+		{
+			var record   = await _activityService.JoinActivityAsync(id, _currentUser.UserId, _currentUser.Name ?? "Employee");
+			var activity = await _activityService.GetByIdAsync(id);
+			if (activity != null)
+				_engagement.TriggerForAttendees(
+					new[] { _currentUser.UserId },
+					activity.ProgramID,
+					Request.Headers.Authorization.ToString());
+			return Ok(new ApiResponse<AttendanceDto>(record, "Joined activity"));
+		}
+
+		// Employee unenrolls (cancel their join)
+		[HttpDelete("{id}/join")]
+		public async Task<ActionResult<ApiResponse<object>>> Leave(Guid id)
+		{
+			await _activityService.LeaveActivityAsync(id, _currentUser.UserId);
+			return Ok(new ApiResponse<object>(new { activityId = id }, "Left activity"));
+		}
+
+		// Employee marks themselves as watched/attended
+		[HttpPost("{id}/watch")]
+		public async Task<ActionResult<ApiResponse<AttendanceDto>>> MarkWatched(Guid id)
+		{
+			var record   = await _activityService.MarkWatchedAsync(id, _currentUser.UserId, _currentUser.Name ?? "Employee");
+			var activity = await _activityService.GetByIdAsync(id);
+			if (activity != null)
+				_engagement.TriggerForAttendees(
+					new[] { _currentUser.UserId },
+					activity.ProgramID,
+					Request.Headers.Authorization.ToString());
+			return Ok(new ApiResponse<AttendanceDto>(record, "Marked as completed"));
+		}
+
+		[HttpGet("{id}/attendance")]
+		[Authorize(Roles = "Coach,Admin,HR")]
+		public async Task<ActionResult<ApiResponse<IEnumerable<AttendanceDto>>>> GetAttendance(Guid id)
+		{
+			var records = await _activityService.GetAttendanceAsync(id);
+			return Ok(new ApiResponse<IEnumerable<AttendanceDto>>(records));
+		}
+
+		[HttpPost("{id}/attendance")]
+		[Authorize(Roles = "Coach,Admin,HR")]
+		public async Task<ActionResult<ApiResponse<AttendanceDto>>> MarkAttendance(Guid id, [FromBody] MarkAttendanceDto dto)
+		{
+			var record = await _activityService.MarkAttendanceAsync(id, dto);
+			return Ok(new ApiResponse<AttendanceDto>(record, "Attendance recorded"));
+		}
+
+		// Submit the entire roster in one shot. Once finalized, no more edits.
+		[HttpPost("{id}/attendance/finalize")]
+		[Authorize(Roles = "Coach,Admin,HR")]
+		public async Task<ActionResult<ApiResponse<ActivityDto>>> FinalizeAttendance(Guid id, [FromBody] FinalizeAttendanceDto dto)
+		{
+			var activity = await _activityService.FinalizeAttendanceAsync(id, dto);
+
+			// Fire engagement recalculation for every employee marked Present.
+			// Fire-and-forget — never blocks or fails the response.
+			var presentIds = dto.Entries
+				.Where(e => e.IsPresent)
+				.Select(e => e.EmployeeID);
+			_engagement.TriggerForAttendees(
+				presentIds,
+				activity.ProgramID,
+				Request.Headers.Authorization.ToString());
+
+			return Ok(new ApiResponse<ActivityDto>(activity, "Attendance finalized"));
+		}
+
 	}
 }

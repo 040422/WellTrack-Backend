@@ -12,6 +12,7 @@ namespace WellTrack.Services.Participation.Domain.Entities
 		public Guid ProgramID { get; set; }
 		public Guid EmployeeID { get; set; }
 		public Guid? ActivityID { get; set; }
+		public string? ActivityTitle { get; set; }
 		public DateTime Date { get; set; }
 		public StatusType Status { get; set; } = StatusType.Completed;
 		public string? Notes { get; set; }

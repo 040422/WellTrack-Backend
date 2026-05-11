@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
-using Microsoft.AspNetCore.Http.HttpResults;
 using WellTrack.Services.Compliance.Application.DTOs;
 using WellTrack.Services.Compliance.Domain.Entities;
 using WellTrack.Services.Compliance.Repository;
+using WellTrack.SharedKernel.Interfaces;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Compliance.Application.Services
 {
@@ -14,37 +15,33 @@ namespace WellTrack.Services.Compliance.Application.Services
 		private readonly IComplianceRecordRepository _recordRepo;
 		private readonly IPolicyRepository _policyRepo;
 		private readonly IMapper _mapper;
+		private readonly ICurrentUserService _currentUser;
 
-		public ComplianceService(IComplianceRecordRepository recordRepo, IPolicyRepository policyRepo, IMapper mapper)
+		public ComplianceService(
+			IComplianceRecordRepository recordRepo,
+			IPolicyRepository policyRepo,
+			IMapper mapper,
+			ICurrentUserService currentUser)
 		{
-			_recordRepo = recordRepo;
-			_policyRepo = policyRepo;
-			_mapper = mapper;
+			_recordRepo  = recordRepo;
+			_policyRepo  = policyRepo;
+			_mapper      = mapper;
+			_currentUser = currentUser;
 		}
 
 		public async Task<IEnumerable<ComplianceRecordDto>> GetAllRecordsAsync()
 		{
-			var records = await _recordRepo.GetAllAsync();
-			var policies = (await _policyRepo.GetAllAsync())
-				.ToDictionary(p => p.Id);
+			var records  = (await _recordRepo.GetAllAsync()).ToList();
+			var policies = (await _policyRepo.GetAllAsync()).ToDictionary(p => p.Id);
 
-			//Map the Records to DTOs
-			var dtos = _mapper.Map<IEnumerable<ComplianceRecordDto>>(records);
+			var dtos = _mapper.Map<IEnumerable<ComplianceRecordDto>>(records).ToList();
 
-			foreach (var dto in dtos)
+			for (int i = 0; i < dtos.Count; i++)
 			{
-				if (policies.TryGetValue(dto.PolicyID, out var policy))
-				{
-					dto.PolicyName = policy.PolicyName;
-				}
-				else
-				{
-					dto.PolicyName = "Policy Not Found";
-				}
+				ResolveDisplayNames(dtos[i], records[i], policies);
 			}
 
 			return dtos;
-
 		}
 
 		public async Task<ComplianceRecordDto?> GetRecordByIdAsync(Guid id)
@@ -52,166 +49,158 @@ namespace WellTrack.Services.Compliance.Application.Services
 			var record = await _recordRepo.GetByIdAsync(id);
 			if (record == null) return null;
 
-			var dto = _mapper.Map<ComplianceRecordDto>(record);
+			var dto      = _mapper.Map<ComplianceRecordDto>(record);
+			var policy   = await _policyRepo.GetByIdAsync(record.PolicyID);
+			var policies = policy != null
+				? new Dictionary<Guid, Policy> { [policy.Id] = policy }
+				: new Dictionary<Guid, Policy>();
 
-			var policy = await _policyRepo.GetByIdAsync(record.PolicyID);
-			if (policy != null)
-			{
-				dto.PolicyName = policy.PolicyName;
-			}
+			ResolveDisplayNames(dto, record, policies);
 			return dto;
 		}
 
 		public async Task<ComplianceRecordDto> CreateRecordAsync(CreateComplianceRecordDto dto)
 		{
 			var entity = _mapper.Map<ComplianceRecord>(dto);
-			var savedEntity = await _recordRepo.AddAsync(entity);
 
-			return _mapper.Map<ComplianceRecordDto>(savedEntity);
+			// Snapshot policy name from the live DB so we don't trust the client
+			// to provide it (defense in depth — client can still send wrong name).
+			var policy = await _policyRepo.GetByIdAsync(dto.PolicyID);
+			if (policy != null)
+				entity.PolicyNameSnapshot = policy.PolicyName;
 
+			// Program / Activity live in the Wellness service, so we accept
+			// their names from the client and persist as-is.
+			entity.ProgramNameSnapshot  = dto.ProgramName;
+			entity.ActivityNameSnapshot = dto.ActivityName;
+
+			// Stamp the reporter (their JWT user id) so CO sees "issues I reported".
+			entity.CreatedBy = _currentUser.UserId.ToString();
+
+			var saved    = await _recordRepo.AddAsync(entity);
+			var savedDto = _mapper.Map<ComplianceRecordDto>(saved);
+
+			savedDto.PolicyName   = policy?.PolicyName ?? "(deleted policy)";
+			savedDto.ProgramName  = entity.ProgramNameSnapshot  ?? string.Empty;
+			savedDto.ActivityName = entity.ActivityNameSnapshot ?? string.Empty;
+			savedDto.CreatedBy    = entity.CreatedBy;
+			return savedDto;
+		}
+
+		// ── Helpers ────────────────────────────────────────────────────────
+		// Resolution order for each name field:
+		//   1. Live record exists  → use the current name (reflects renames)
+		//   2. Snapshot exists      → use historical name + " (deleted)" suffix
+		//   3. Neither               → "(deleted …)"
+		// Only Policy can be resolved live (same DB); Program / Activity
+		// always come from the snapshot since they live in another service.
+		private static void ResolveDisplayNames(
+			ComplianceRecordDto dto,
+			ComplianceRecord    rec,
+			IReadOnlyDictionary<Guid, Policy> policies)
+		{
+			// Policy
+			if (policies.TryGetValue(dto.PolicyID, out var policy))
+				dto.PolicyName = policy.PolicyName;
+			else if (!string.IsNullOrWhiteSpace(rec.PolicyNameSnapshot))
+				dto.PolicyName = rec.PolicyNameSnapshot + " (deleted)";
+			else
+				dto.PolicyName = "(deleted policy)";
+
+			// Program — only the snapshot is available cross-service
+			dto.ProgramName = !string.IsNullOrWhiteSpace(rec.ProgramNameSnapshot)
+				? rec.ProgramNameSnapshot
+				: string.Empty;
+
+			// Activity — optional, snapshot only
+			dto.ActivityName = !string.IsNullOrWhiteSpace(rec.ActivityNameSnapshot)
+				? rec.ActivityNameSnapshot
+				: string.Empty;
 		}
 
 		public async Task<object> GetDashboardStatsAsync()
 		{
-			//Fetch all raw data from repositories
-			var records = (await _recordRepo.GetAllAsync()).ToList();
+			var records  = (await _recordRepo.GetAllAsync()).ToList();
 			var policies = (await _policyRepo.GetAllAsync()).ToList();
 
-			// Calculate Counts
-			var openCount = records.Count(r =>
-				r.Status == ComplianceRecordStatus.Reported ||
-				r.Status == ComplianceRecordStatus.Assigned ||
-				r.Status == ComplianceRecordStatus.InProgress);
-
-			var resolvedCount = records.Count(r =>
-				r.Status == ComplianceRecordStatus.Resolved ||
-				r.Status == ComplianceRecordStatus.Verified ||
-				r.Status == ComplianceRecordStatus.Closed);
-
+			var openCount     = records.Count(r => r.Status == ComplianceRecordStatus.Reported || r.Status == ComplianceRecordStatus.InProgress);
+			var closedCount   = records.Count(r => r.Status == ComplianceRecordStatus.Closed);
 			var activePolicies = policies.Count(p => p.Status == PolicyStatus.Active);
 
-			// Group by Severity (High, Medium, Low)
 			var bySeverity = records
 				.GroupBy(r => r.Severity.ToString())
 				.Select(g => new { severity = g.Key, count = g.Count() });
 
-			//  Group by Category (Top 5 Issue Types)
 			var byCategory = records
 				.GroupBy(r => r.IssueType)
 				.Select(g => new { category = g.Key, count = g.Count() })
 				.OrderByDescending(x => x.count)
 				.Take(5);
 
-			// Return Anonymous Object (Matches your Controller)
 			return new
 			{
 				totalPolicies = policies.Count,
 				activePolicies,
 				activeViolations = openCount,
-				resolvedViolations = resolvedCount,
+				resolvedViolations = closedCount,
 				totalRecords = records.Count,
 				violationsBySeverity = bySeverity,
 				violationsByCategory = byCategory
 			};
 		}
 
-		public async Task<ComplianceRecordDto> AssignRecordAsync(Guid id, AssignRecordDto dto)
+		public async Task<ComplianceRecordDto> StartRecordAsync(Guid id)
 		{
 			var record = await _recordRepo.GetByIdAsync(id);
-			if (record == null)
-			{
-				throw new KeyNotFoundException($"Compliance record with ID {id} not found.");
-			}
+			if (record == null) throw new KeyNotFoundException($"Compliance record {id} not found.");
+			if (record.Status != ComplianceRecordStatus.Reported)
+				throw new InvalidOperationException("Only Reported records can be started.");
 
-			// Use AutoMapper to copy 'AssignedTo' and 'AssignedToId' from DTO to Entity
-			_mapper.Map(dto, record);
-
-			record.Status = ComplianceRecordStatus.Assigned;
-			await _recordRepo.UpdateAsync(record);
-
-			// Return the updated DTO to the controller
-			return _mapper.Map<ComplianceRecordDto>(record);
-		}
-
-		public async Task<ComplianceRecordDto> MarkInProgressAsync(Guid id)
-		{
-			var record = await _recordRepo.GetByIdAsync(id);
-			if (record == null) throw new KeyNotFoundException($"Compliance record with ID {id} not found.");
-
-			if (record.Status == ComplianceRecordStatus.Resolved ||
-				record.Status == ComplianceRecordStatus.Verified ||
-				record.Status == ComplianceRecordStatus.Closed)
-					{
-						throw new InvalidOperationException("Record is already resolved or closed.");
-					}
-
-			record.Status = ComplianceRecordStatus.InProgress;
-			record.Result = "In Progress";
-
-			await _recordRepo.UpdateAsync(record);
-			return _mapper.Map<ComplianceRecordDto>(record);
-		}
-
-		public async Task<ComplianceRecordDto> ResolveRecordAsync(Guid id, ResolveRecordDto dto)
-		{
-			var record = await _recordRepo.GetByIdAsync(id);
-			if (record == null) throw new KeyNotFoundException("Record not found.");
-
-			// Guard Clause: Don't resolve if already finalized
-			if (record.Status == ComplianceRecordStatus.Resolved ||
-				record.Status == ComplianceRecordStatus.Verified ||
-				record.Status == ComplianceRecordStatus.Closed)
-			{
-				throw new InvalidOperationException("This record is already in a resolved or finalized state.");
-			}
-
-			// Use AutoMapper to overlay the ResolutionNotes from the DTO
-			_mapper.Map(dto, record);
-
-			record.Status = ComplianceRecordStatus.Resolved;
-			record.Date = DateTime.UtcNow; 
+			record.Status    = ComplianceRecordStatus.InProgress;
 			record.UpdatedAt = DateTime.UtcNow;
-			record.Result = "Resolved";
 
 			await _recordRepo.UpdateAsync(record);
 			return _mapper.Map<ComplianceRecordDto>(record);
 		}
 
-		public async Task<ComplianceRecordDto> VerifyRecordAsync(Guid id)
+		public async Task<ComplianceRecordDto> CloseRecordAsync(Guid id, string? resolutionNotes = null)
 		{
 			var record = await _recordRepo.GetByIdAsync(id);
-			if (record == null) throw new KeyNotFoundException("Record not found.");
+			if (record == null) throw new KeyNotFoundException($"Compliance record {id} not found.");
+			if (record.Status != ComplianceRecordStatus.InProgress)
+				throw new InvalidOperationException("Only InProgress records can be closed.");
 
-			if (record.Status != ComplianceRecordStatus.Resolved)
-			{
-				throw new InvalidOperationException("Only resolved records can be verified.");
-			}
-
-			record.Status = ComplianceRecordStatus.Verified;
-			record.UpdatedAt = DateTime.UtcNow;
-			record.Result = "Verified";
+			record.Status          = ComplianceRecordStatus.Closed;
+			record.ResolutionNotes = resolutionNotes;
+			record.UpdatedAt       = DateTime.UtcNow;
 
 			await _recordRepo.UpdateAsync(record);
-			return _mapper.Map<ComplianceRecordDto>(record);
+
+			// Re-resolve display names on the way out so the UI gets a complete row back.
+			var dto      = _mapper.Map<ComplianceRecordDto>(record);
+			var policy   = await _policyRepo.GetByIdAsync(record.PolicyID);
+			var policies = policy != null
+				? new Dictionary<Guid, Policy> { [policy.Id] = policy }
+				: new Dictionary<Guid, Policy>();
+			ResolveDisplayNames(dto, record, policies);
+			return dto;
 		}
 
-		public async Task<ComplianceRecordDto> CloseRecordAsync(Guid id)
+		public async Task<PagedResult<ComplianceRecordDto>> GetPagedRecordsAsync(int page, int pageSize, string? status = null)
 		{
-			var record = await _recordRepo.GetByIdAsync(id);
-			if (record == null) throw new KeyNotFoundException("Record not found.");
-
-			if (record.Status != ComplianceRecordStatus.Verified)
+			var all = (await GetAllRecordsAsync()).ToList();
+			var filtered = string.IsNullOrEmpty(status) || status == "All"
+				? all
+				: all.Where(r => r.Status == status).ToList();
+			var total = filtered.Count;
+			var items = filtered.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<ComplianceRecordDto>
 			{
-				throw new InvalidOperationException("A record must be 'Verified' before it can be officially closed.");
-			}
-
-			record.Status = ComplianceRecordStatus.Closed;
-			record.UpdatedAt = DateTime.UtcNow;
-			record.Result = "Closed";
-
-			await _recordRepo.UpdateAsync(record);
-
-			return _mapper.Map<ComplianceRecordDto>(record);
+				Items      = items,
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
 		}
 	}
 }

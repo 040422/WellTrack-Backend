@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using WellTrack.Services.Participation.Application.DTOs;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Participation.Application.Interfaces
 {
@@ -13,7 +14,7 @@ namespace WellTrack.Services.Participation.Application.Interfaces
 		//READ GET BY EMPLOYEE ID
 		//"""
 		Task<IEnumerable<GoalDto>> GetGoalsByEmployeeIdAsync(Guid employeeId);
-		// EDIT GOAL 
+		// EDIT GOAL
 		//EDIt
 		Task<GoalDto> UpdateGoalAsync(Guid id, UpdateGoalDto updateGoalDto);
 
@@ -24,5 +25,7 @@ namespace WellTrack.Services.Participation.Application.Interfaces
 		// DELETE GOAL
 		// delete
 		Task DeleteGoalAsync(Guid goalId, Guid employeeId);
+
+		Task<PagedResult<GoalDto>> GetPagedGoalsAsync(Guid employeeId, int page, int pageSize, string? status = null);
 	}
 }

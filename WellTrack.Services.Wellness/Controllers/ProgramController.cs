@@ -31,12 +31,14 @@ namespace WellTrack.Services.Wellness.Controllers
 
 		[HttpGet]
 		// Removed redundant [Route("GetAllPrograms")] to follow REST standards (GET api/v1/programs)
-		public async Task<ActionResult<ApiResponse<IEnumerable<ProgramDto>>>> GetAll()
+		public async Task<ActionResult<ApiResponse<PagedResult<ProgramDto>>>> GetAll(
+			[FromQuery] int page = 1,
+			[FromQuery] int pageSize = 9,
+			[FromQuery] string? search = null,
+			[FromQuery] string? status = null)
 		{
-			var programs = await _programService.GetAllProgramsAsync();
-			// Map to DTOs if the service returns Entities; if it already returns DTOs, just pass it through.
-			var programDtos = _mapper.Map<IEnumerable<ProgramDto>>(programs);
-			return Ok(new ApiResponse<IEnumerable<ProgramDto>>(programDtos));
+			var data = await _programService.GetPagedProgramsAsync(page, pageSize, search, status);
+			return Ok(new ApiResponse<PagedResult<ProgramDto>>(data));
 		}
 
 		[HttpGet("{id:guid}", Name = "GetProgram")]
