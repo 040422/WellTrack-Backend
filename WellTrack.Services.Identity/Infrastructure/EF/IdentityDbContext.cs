@@ -47,7 +47,7 @@ public class IdentityDbContext : DbContext
     var coachId = Guid.Parse("44444444-4444-4444-4444-444444444444");
 
     // Static hash for "WellTrack@123" - generated once to remain constant
-    const string staticHash = "$2a$11$mC7Gdc9H0H90.fQZ.5BwzO0R7fFkP/fS5G6X.YVqO6f5m6n7p8q9r";
+    const string staticHash = "$2b$11$MtBrbgLpRb67uI9uolZE4.7xB7ufnS2Hec96PNuHqT8W0G4dEvQQ6";
     var seedDate = new DateTime(2026, 3, 10, 0, 0, 0, DateTimeKind.Utc);
 
     var users = new List<User>

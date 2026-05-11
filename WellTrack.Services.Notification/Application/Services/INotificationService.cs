@@ -10,4 +10,6 @@ public interface INotificationService
     Task MarkAsReadAsync(Guid id);
     Task DeleteAsync(Guid id);
     Task SendEmailNotificationAsync(Guid userId, string subject, string body);
+
+	Task<int> MarkAllAsReadAsync(Guid userId);
 }

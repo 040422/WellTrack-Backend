@@ -60,19 +60,22 @@ namespace WellTrack.Services.Identity.Repositories
 		{
 			var existingUser = await context.Users.FindAsync(entity.Id);
 
-			if (existingUser != null)
+			if (existingUser == null) return;
+
+			existingUser.Name = entity.Name;
+			existingUser.Phone = entity.Phone;
+			existingUser.Role = entity.Role;          // ✅ ADDED — was missing
+			existingUser.Status = entity.Status;
+			existingUser.UpdatedAt = DateTime.UtcNow;
+
+			// Only update password if it was changed (avoid overwriting on profile edits)
+			if (!string.IsNullOrEmpty(entity.PasswordHash) &&
+				entity.PasswordHash != existingUser.PasswordHash)
 			{
-				existingUser.Name = entity.Name;
-				existingUser.Phone = entity.Phone;
-				existingUser.Status = entity.Status;
-				existingUser.PasswordHash = entity.PasswordHash; 
-
-				
-				existingUser.UpdatedAt = DateTime.UtcNow;
-
-				
-				await context.SaveChangesAsync();
+				existingUser.PasswordHash = entity.PasswordHash;
 			}
+
+			await context.SaveChangesAsync();
 		}
 	}
 }

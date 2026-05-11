@@ -162,13 +162,15 @@ namespace WellTrack.Services.Identity.Application.Services
 				throw new NotFoundException(nameof(user), id);
 			}
 
-			user = mapper.Map<User>(updateUserDto);
+			// ✅ Update properties in place — keeps Id, Email, PasswordHash, CreatedAt intact
+			user.Name = updateUserDto.Name;
+			user.Phone = updateUserDto.Phone;
+			user.Role = updateUserDto.Role;
+			user.Status = updateUserDto.Status;
 
 			await userRepository.UpdateAsync(user);
 
-			var userDto = mapper.Map<UserDto>(user);
-
-			return userDto;
+			return mapper.Map<UserDto>(user);
 		}
 
 	}

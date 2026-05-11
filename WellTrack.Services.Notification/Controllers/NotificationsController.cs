@@ -77,4 +77,12 @@ public class NotificationsController : ControllerBase
         await _notificationService.SendEmailNotificationAsync(userId, emailDto.subject, emailDto.body);
         return Ok(new ApiResponse<object>("Email sent"));
     }
+
+	[HttpPatch("mark-all-read")]
+	public async Task<ActionResult<ApiResponse<object>>> MarkAllAsRead()
+	{
+		var userId = _currentUserService.UserId;
+		var count = await _notificationService.MarkAllAsReadAsync(userId);
+		return Ok(new ApiResponse<object>(new { count }, $"Marked {count} as read"));
+	}
 }

@@ -5,4 +5,6 @@ namespace WellTrack.Services.Notification.Repositories;
 
 public interface INotificationRepository : IRepository<NotificationEntity>
 {
+
+	Task<int> MarkAllAsReadAsync(Guid userId);
 }

@@ -1,10 +1,11 @@
 using AutoMapper;
 using MailKit.Net.Smtp;
+using Microsoft.EntityFrameworkCore;
 using MimeKit;
 using WellTrack.Services.Notification.Application.DTOs;
 using WellTrack.Services.Notification.Domain.Entities;
-using WellTrack.Services.Notification.Repositories;
 using WellTrack.Services.Notification.Infrastructure.Identity;
+using WellTrack.Services.Notification.Repositories;
 using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Exceptions;
 
@@ -29,14 +30,16 @@ public class NotificationService : INotificationService
         _identityUserService = identityUserService;
     }
 
-    public async Task<NotificationDto> CreateNotificationAsync(CreateNotificationDto createDto)
-    {
-        var entity = _mapper.Map<NotificationEntity>(createDto);
-        entity     = await _repository.AddAsync(entity);
-        return _mapper.Map<NotificationDto>(entity);
-    }
+	public async Task<NotificationDto> CreateNotificationAsync(CreateNotificationDto createDto)
+	{
+		var entity = _mapper.Map<NotificationEntity>(createDto);
+		entity.CreatedAt = DateTime.UtcNow;        // ← add this line
+		entity.Status = StatusType.Active;      // ← also good practice
+		entity = await _repository.AddAsync(entity);
+		return _mapper.Map<NotificationDto>(entity);
+	}
 
-    public async Task DeleteAsync(Guid id)
+	public async Task DeleteAsync(Guid id)
     {
         var entity = await _repository.GetByIdAsync(id)
             ?? throw new NotFoundException(nameof(NotificationEntity), id);
@@ -99,4 +102,10 @@ public class NotificationService : INotificationService
             await smtpClient.DisconnectAsync(true);
         }
     }
+
+
+	public async Task<int> MarkAllAsReadAsync(Guid userId)
+	{
+		return await _repository.MarkAllAsReadAsync(userId);
+	}
 }

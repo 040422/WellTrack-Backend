@@ -14,5 +14,8 @@ namespace WellTrack.Services.Identity.Domain.Entities
 		public UserRole Role { get; set; }
 		public string? Phone { get; set; }
 		public StatusType Status { get; set; } = StatusType.Active;
+
+		public string? PasswordResetToken { get; set; }
+		public DateTime? PasswordResetTokenExpiry { get; set; }
 	}
 }

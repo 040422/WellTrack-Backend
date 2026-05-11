@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Services.Identity.Application.DTOs;
 using WellTrack.Services.Identity.Application.Services;
@@ -58,4 +59,22 @@ public class AuthController : ControllerBase
 
 		return Ok(new ApiResponse<object>("Password changed successfully"));
 	}
+
+	[HttpPost("forgot-password")]
+	[AllowAnonymous]
+	public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
+	{
+		var result = await authService.ForgotPasswordAsync(request.Email);
+		return Ok(result);
+	}
+
+	[HttpPost("reset-password")]
+	[AllowAnonymous]
+	public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequestDto request)
+	{
+		var result = await authService.ResetPasswordAsync(request);
+		if (!result.Succeeded) return BadRequest(result);
+		return Ok(result);
+	}
 }
+
