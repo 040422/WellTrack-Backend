@@ -19,8 +19,5 @@ namespace WellTrack.Services.Wellness.Repositories
 		Task DeleteAttendanceAsync(ActivityAttendance record);
 		Task<int> CountAttendanceAsync(Expression<Func<ActivityAttendance, bool>> predicate);
 
-		// Resources
-		Task<IEnumerable<ActivityResource>> GetResourcesByActivityIdAsync(Guid activityId);
-		Task AddResourceAsync(ActivityResource resource);
 	}
 }

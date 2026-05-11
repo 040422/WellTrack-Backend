@@ -10,7 +10,6 @@ public class ProgramDbContext : DbContext
 	public DbSet<programs> Programs { get; set; }
 	public DbSet<Activity> Activities { get; set; }
 	public DbSet<ActivityAttendance> ActivityAttendances { get; set; }
-	public DbSet<ActivityResource> ActivityResources { get; set; }
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
@@ -48,17 +47,6 @@ public class ProgramDbContext : DbContext
 			entity.HasKey(e => e.Id);
 			entity.Property(e => e.EmployeeName).HasMaxLength(200);
 			entity.Property(e => e.Notes).HasMaxLength(1000);
-			entity.HasIndex(e => e.ActivityID);
-		});
-
-		modelBuilder.Entity<ActivityResource>(entity =>
-		{
-			entity.ToTable("ActivityResources", "Wellness");
-			entity.HasKey(e => e.Id);
-			entity.Property(e => e.Title).IsRequired().HasMaxLength(300);
-			entity.Property(e => e.Type).IsRequired().HasMaxLength(50);
-			entity.Property(e => e.Url).HasMaxLength(1000);
-			entity.Property(e => e.Description).HasMaxLength(1000);
 			entity.HasIndex(e => e.ActivityID);
 		});
 

@@ -351,21 +351,6 @@ namespace WellTrack.Services.Wellness.Application.Services
 			return result;
 		}
 
-		public async Task<IEnumerable<ActivityResourceDto>> GetResourcesAsync(Guid activityId)
-		{
-			var resources = await _activityRepo.GetResourcesByActivityIdAsync(activityId);
-			return _mapper.Map<IEnumerable<ActivityResourceDto>>(resources);
-		}
-
-		public async Task<ActivityResourceDto> AddResourceAsync(Guid activityId, CreateActivityResourceDto dto, Guid uploaderId)
-		{
-			var resource = _mapper.Map<ActivityResource>(dto);
-			resource.ActivityID = activityId;
-			resource.UploadedBy = uploaderId;
-			await _activityRepo.AddResourceAsync(resource);
-			return _mapper.Map<ActivityResourceDto>(resource);
-		}
-
 		public async Task<PagedResult<ActivityDto>> GetPagedActivitiesAsync(
 			int page, int pageSize,
 			Guid? programId = null,

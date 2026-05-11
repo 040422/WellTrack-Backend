@@ -25,8 +25,6 @@ namespace WellTrack.Services.Wellness.Application.Services
 		Task<AttendanceDto> MarkAttendanceAsync(Guid activityId, MarkAttendanceDto dto);
 		Task<ActivityDto> FinalizeAttendanceAsync(Guid activityId, FinalizeAttendanceDto dto);
 
-		Task<IEnumerable<ActivityResourceDto>> GetResourcesAsync(Guid activityId);
-		Task<ActivityResourceDto> AddResourceAsync(Guid activityId, CreateActivityResourceDto dto, Guid uploaderId);
 
 		Task<PagedResult<ActivityDto>> GetPagedActivitiesAsync(int page, int pageSize, Guid? programId = null, string? search = null, string? mode = null, string? status = null, string? view = null);
 	}

@@ -171,19 +171,5 @@ namespace WellTrack.Services.Wellness.Controllers
 			return Ok(new ApiResponse<ActivityDto>(activity, "Attendance finalized"));
 		}
 
-		[HttpGet("{id}/resources")]
-		public async Task<ActionResult<ApiResponse<IEnumerable<ActivityResourceDto>>>> GetResources(Guid id)
-		{
-			var resources = await _activityService.GetResourcesAsync(id);
-			return Ok(new ApiResponse<IEnumerable<ActivityResourceDto>>(resources));
-		}
-
-		[HttpPost("{id}/resources")]
-		[Authorize(Roles = "Coach,Admin,HR")]
-		public async Task<ActionResult<ApiResponse<ActivityResourceDto>>> AddResource(Guid id, [FromBody] CreateActivityResourceDto dto)
-		{
-			var resource = await _activityService.AddResourceAsync(id, dto, _currentUser.UserId);
-			return Ok(new ApiResponse<ActivityResourceDto>(resource, "Resource added successfully"));
-		}
 	}
 }

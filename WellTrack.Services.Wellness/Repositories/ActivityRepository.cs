@@ -85,15 +85,5 @@ namespace WellTrack.Services.Wellness.Repositories
 
 		public async Task<int> CountAttendanceAsync(Expression<Func<ActivityAttendance, bool>> predicate) =>
 			await _dbContext.ActivityAttendances.CountAsync(predicate);
-
-		// --- Resources ---
-		public async Task<IEnumerable<ActivityResource>> GetResourcesByActivityIdAsync(Guid activityId) =>
-			await _dbContext.ActivityResources.Where(r => r.ActivityID == activityId).ToListAsync();
-
-		public async Task AddResourceAsync(ActivityResource resource)
-		{
-			await _dbContext.ActivityResources.AddAsync(resource);
-			await _dbContext.SaveChangesAsync();
-		}
 	}
 }

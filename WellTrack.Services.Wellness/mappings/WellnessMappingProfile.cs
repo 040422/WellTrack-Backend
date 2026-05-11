@@ -39,12 +39,6 @@ namespace WellTrack.Services.Wellness.mappings
 			CreateMap<MarkAttendanceDto, ActivityAttendance>()
 				.ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => DateTime.UtcNow));
 
-			// --- Resources ---
-			CreateMap<ActivityResource, ActivityResourceDto>();
-			CreateMap<CreateActivityResourceDto, ActivityResource>()
-				.ForMember(dest => dest.Id,        opt => opt.MapFrom(src => Guid.NewGuid()))
-				.ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTime.UtcNow))
-				.ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => DateTime.UtcNow));
 		}
 	}
 }
