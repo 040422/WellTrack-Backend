@@ -66,6 +66,7 @@ builder.Services.AddSwaggerGen(c =>
 
 // ── Notification part ───────────────────────────────────────────────────────────────────
 builder.Services.AddNotificationClient(builder.Configuration);
+builder.Services.AddIdentityClient(builder.Configuration);
 
 var app = builder.Build();
 

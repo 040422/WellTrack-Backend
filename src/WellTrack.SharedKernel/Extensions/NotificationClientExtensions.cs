@@ -20,4 +20,16 @@ public static class NotificationClientExtensions
 
 		return services;
 	}
+
+	public static IServiceCollection AddIdentityClient(this IServiceCollection services, IConfiguration configuration)
+	{
+		services.AddHttpContextAccessor();
+		var baseUrl = configuration["Services:Identity"] ?? "http://localhost:5001";
+		services.AddHttpClient<IIdentityClient, IdentityClient>(client =>
+		{
+			client.BaseAddress = new Uri(baseUrl);
+			client.Timeout = TimeSpan.FromSeconds(5);
+		});
+		return services;
+	}
 }

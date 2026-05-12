@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
+using System.Linq;
+using System.Threading.Tasks;
 using AutoMapper;
-
 using WellTrack.Services.Participation.Application.DTOs;
 using WellTrack.Services.Participation.Application.Interfaces;
 using WellTrack.Services.Participation.Domain.Entities;
 using WellTrack.Services.Participation.Repository;
+using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Exceptions;
+using WellTrack.SharedKernel.HttpClients;
 using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Participation.Application.Services
@@ -17,32 +18,19 @@ namespace WellTrack.Services.Participation.Application.Services
 	{
 		private readonly IGoalRepository _goalRepository;
 		private readonly IMapper _mapper;
-		private readonly IHttpClientFactory _httpClientFactory;
-		private readonly IHttpContextAccessor _httpContextAccessor;
-		private readonly ILogger<GoalTrackingService> _logger;
+		private readonly INotificationClient _notify;
 
 		public GoalTrackingService(
 			IGoalRepository goalRepository,
 			IMapper mapper,
-			IHttpClientFactory httpClientFactory,
-			IHttpContextAccessor httpContextAccessor,
-			ILogger<GoalTrackingService> logger)
+			INotificationClient notify)
 		{
-			_goalRepository      = goalRepository;
-			_mapper              = mapper;
-			_httpClientFactory   = httpClientFactory;
-			_httpContextAccessor = httpContextAccessor;
-			_logger              = logger;
+			_goalRepository = goalRepository;
+			_mapper = mapper;
+			_notify = notify;
 		}
-		
-		private HttpClient NotificationClient()
-		{
-			var client = _httpClientFactory.CreateClient("NotificationClient");
-			var auth   = _httpContextAccessor.HttpContext?.Request.Headers.Authorization.ToString();
-			if (!string.IsNullOrWhiteSpace(auth))
-				client.DefaultRequestHeaders.Authorization = AuthenticationHeaderValue.Parse(auth);
-			return client;
-		}
+
+		// ─── Create ────────────────────────────────────────────────────────
 
 		public async Task<GoalDto> CreateGoalAsync(CreateGoalDto createGoalDto)
 		{
@@ -64,22 +52,16 @@ namespace WellTrack.Services.Participation.Application.Services
 			goal.CurrentValue = 0;
 			await _goalRepository.AddAsync(goal);
 
-			try
-			{
-				await NotificationClient().PostAsJsonAsync("/api/v1/notifications", new
-				{
-					UserID   = createGoalDto.EmployeeID,
-					Message  = $"New goal created: \"{createGoalDto.Description}\". Target: {createGoalDto.TargetValue}.",
-					Category = "Goal"
-				});
-			}
-			catch (Exception ex)
-			{
-				_logger.LogWarning(ex, "Failed to send notification for goal creation - user {UserId}", createGoalDto.EmployeeID);
-			}
+			// 🔔 Notify the goal owner
+			await _notify.NotifyAsync(
+				createGoalDto.EmployeeID,
+				$"New goal created: '{createGoalDto.Description}'",
+				"Goal");
 
 			return _mapper.Map<GoalDto>(goal);
 		}
+
+		// ─── Read ──────────────────────────────────────────────────────────
 
 		public async Task<IEnumerable<GoalDto>> GetGoalsByEmployeeIdAsync(Guid employeeId)
 		{
@@ -87,16 +69,39 @@ namespace WellTrack.Services.Participation.Application.Services
 			return _mapper.Map<IEnumerable<GoalDto>>(goals);
 		}
 
+		// ─── Update ────────────────────────────────────────────────────────
+
 		public async Task<GoalDto> UpdateGoalAsync(Guid id, UpdateGoalDto updateGoalDto)
 		{
 			var goal = await _goalRepository.GetByIdAsync(id)
 				?? throw new NotFoundException(nameof(Goal), id);
 
+			var wasComplete = goal.Status == StatusType.Completed;
+
 			_mapper.Map(updateGoalDto, goal);
+
 			if (goal.CurrentValue >= goal.TargetValue)
-				goal.Status = SharedKernel.Enum.StatusType.Completed;
+				goal.Status = StatusType.Completed;
 
 			await _goalRepository.UpdateAsync(goal);
+
+			// 🔔 Notify on completion (only when crossing the threshold)
+			if (!wasComplete && goal.Status == StatusType.Completed)
+			{
+				await _notify.NotifyAsync(
+					goal.EmployeeID,
+					$"🎉 Goal completed: '{goal.Description}'",
+					"Goal");
+			}
+			else
+			{
+				// Regular update notification
+				await _notify.NotifyAsync(
+					goal.EmployeeID,
+					$"Goal updated: '{goal.Description}'",
+					"Goal");
+			}
+
 			return _mapper.Map<GoalDto>(goal);
 		}
 
@@ -105,42 +110,67 @@ namespace WellTrack.Services.Participation.Application.Services
 			var goal = await _goalRepository.GetByIdAsync(goalId)
 				?? throw new NotFoundException(nameof(Goal), goalId);
 
+			var wasComplete = goal.Status == StatusType.Completed;
+
 			goal.CurrentValue = progressValue;
 			goal.Status = goal.CurrentValue >= goal.TargetValue
-				? SharedKernel.Enum.StatusType.Completed
-				: SharedKernel.Enum.StatusType.Active;
+				? StatusType.Completed
+				: StatusType.Active;
 
 			await _goalRepository.UpdateAsync(goal);
+
+			// 🔔 Notify on completion (only when crossing the threshold)
+			if (!wasComplete && goal.Status == StatusType.Completed)
+			{
+				await _notify.NotifyAsync(
+					goal.EmployeeID,
+					$"🎉 Congrats! You completed your goal: '{goal.Description}'",
+					"Goal");
+			}
 		}
+
+		// ─── Delete ────────────────────────────────────────────────────────
 
 		public async Task DeleteGoalAsync(Guid goalId, Guid employeeId)
 		{
 			var goal = await _goalRepository.GetByIdAsync(goalId)
 				?? throw new NotFoundException(nameof(Goal), goalId);
 
-			if (goal.Status == SharedKernel.Enum.StatusType.Completed)
+			if (goal.Status == StatusType.Completed)
 				throw new ValidationException(new Dictionary<string, string[]>
 				{
 					{ "status", new[] { "Completed goals cannot be deleted." } }
 				});
 
 			await _goalRepository.DeleteAsync(goal);
+
+			// 🔔 Confirm deletion
+			await _notify.NotifyAsync(
+				employeeId,
+				$"Goal deleted: '{goal.Description}'",
+				"Goal");
 		}
 
-		public async Task<PagedResult<GoalDto>> GetPagedGoalsAsync(Guid employeeId, int page, int pageSize, string? status = null)
+		// ─── Pagination ────────────────────────────────────────────────────
+
+		public async Task<PagedResult<GoalDto>> GetPagedGoalsAsync(
+			Guid employeeId, int page, int pageSize, string? status = null)
 		{
 			var all = (await GetGoalsByEmployeeIdAsync(employeeId)).ToList();
+
 			var filtered = string.IsNullOrEmpty(status) || status == "All"
 				? all
 				: all.Where(g => g.Status == status).ToList();
+
 			var total = filtered.Count;
 			var items = filtered.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
 			return new PagedResult<GoalDto>
 			{
-				Items      = items,
+				Items = items,
 				TotalCount = total,
-				Page       = page,
-				PageSize   = pageSize
+				Page = page,
+				PageSize = pageSize
 			};
 		}
 	}

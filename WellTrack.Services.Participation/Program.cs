@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using WellTrack.Api.Extensions;
+using WellTrack.Services.Participation.Extensions;
 using WellTrack.Services.Participation.Infrastructure.EF;
 using WellTrack.Services.Participation.mappings;
-using WellTrack.Services.Participation.Extensions;
 using WellTrack.Services.Participation.Middleware;
 using WellTrack.Services.Participation.Services;
+using WellTrack.SharedKernel.Extensions;
 using WellTrack.SharedKernel.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -63,6 +64,9 @@ builder.Services.AddSwaggerGen(c =>
 		Array.Empty<string>()
 	}});
 });
+//-----notification client ------
+builder.Services.AddNotificationClient(builder.Configuration);
+builder.Services.AddIdentityClient(builder.Configuration);
 
 var app = builder.Build();
 

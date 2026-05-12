@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Services.Identity.Application.DTOs;
 using WellTrack.Services.Identity.Application.Services;
+using WellTrack.SharedKernel.Enum;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
@@ -136,5 +137,18 @@ public class UsersController : ControllerBase
 		await userService.DeleteUserAsync(id);
 
 		return Ok(new ApiResponse<object>("User deleted successfully"));
+	}
+
+
+	[HttpGet("ids-by-role")]
+	[Authorize]
+	public async Task<IActionResult> GetUserIdsByRole([FromQuery] string role)
+	{
+		if (!Enum.TryParse<UserRole>(role, out var roleEnum))
+			return BadRequest("Invalid role");
+
+		var users = await userService.GetUsersAsync(1, 10000, role);
+		var ids = users.Items.Select(u => u.Id).ToList();
+		return Ok(new ApiResponse<List<Guid>>(ids));
 	}
 }

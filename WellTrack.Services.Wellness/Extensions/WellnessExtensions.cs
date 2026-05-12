@@ -14,7 +14,6 @@ public static class WellnessExtensions
 		services.AddScoped<IProgramRepository, ProgramRepository>();
 		services.AddScoped<IActivityRepository, ActivityRepository>();
 		services.AddHttpClient();
-		services.AddScoped<INotificationPublisher, Services.NotificationPublisher>();
 		return services;
 	}
 }

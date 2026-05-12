@@ -68,16 +68,6 @@ public class NotificationsController : ControllerBase
         return Ok(new ApiResponse<object>("Notification deleted"));
     }
 
-    [HttpPost("email/{userId}")]
-    [Authorize(Roles = "Admin")]
-    public async Task<ActionResult<ApiResponse<object>>> SendEmailNotification(
-        [FromRoute] Guid userId,
-        [FromBody] EmailDto emailDto)
-    {
-        await _notificationService.SendEmailNotificationAsync(userId, emailDto.subject, emailDto.body);
-        return Ok(new ApiResponse<object>("Email sent"));
-    }
-
 	[HttpPatch("mark-all-read")]
 	public async Task<ActionResult<ApiResponse<object>>> MarkAllAsRead()
 	{

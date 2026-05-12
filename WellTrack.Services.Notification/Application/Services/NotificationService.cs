@@ -1,7 +1,5 @@
 using AutoMapper;
-using MailKit.Net.Smtp;
 using Microsoft.EntityFrameworkCore;
-using MimeKit;
 using WellTrack.Services.Notification.Application.DTOs;
 using WellTrack.Services.Notification.Domain.Entities;
 using WellTrack.Services.Notification.Infrastructure.Identity;
@@ -68,41 +66,6 @@ public class NotificationService : INotificationService
         entity.UpdatedAt = DateTime.UtcNow;
         await _repository.UpdateAsync(entity);
     }
-
-    public async Task SendEmailNotificationAsync(Guid userId, string subject, string body)
-    {
-        // Fetch user contact info from Identity service via HTTP
-        var user = await _identityUserService.GetUserByIdAsync(userId);
-        if (user == null)
-            throw new NotFoundException("User not found");
-
-        if (string.IsNullOrEmpty(user.Email)) return;
-
-        var smtpServer  = _configuration["EmailSettings:SmtpServer"];
-        var port        = int.Parse(_configuration["EmailSettings:Port"] ?? "587");
-        var senderName  = _configuration["EmailSettings:SenderName"];
-        var senderEmail = _configuration["EmailSettings:SenderEmail"];
-        var password    = _configuration["EmailSettings:Password"];
-
-        var message = new MimeMessage();
-        message.From.Add(new MailboxAddress(senderName ?? "WellTrack", senderEmail ?? string.Empty));
-        message.To.Add(new MailboxAddress(user.Name, user.Email));
-        message.Subject = subject;
-        message.Body    = new TextPart("html") { Text = body };
-
-        var smtpClient = new SmtpClient();
-        try
-        {
-            await smtpClient.ConnectAsync(smtpServer, port, MailKit.Security.SecureSocketOptions.StartTls);
-            await smtpClient.AuthenticateAsync(senderEmail, password);
-            await smtpClient.SendAsync(message);
-        }
-        finally
-        {
-            await smtpClient.DisconnectAsync(true);
-        }
-    }
-
 
 	public async Task<int> MarkAllAsReadAsync(Guid userId)
 	{

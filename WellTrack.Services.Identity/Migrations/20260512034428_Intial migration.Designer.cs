@@ -12,8 +12,8 @@ using WellTrack.Services.Identity.Infrastructure.EF;
 namespace WellTrack.Services.Identity.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
-    [Migration("20260427130108_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260512034428_Intial migration")]
+    partial class Intialmigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -86,12 +86,6 @@ namespace WellTrack.Services.Identity.Migrations
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PasswordResetToken")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("PasswordResetTokenExpiry")
-                        .HasColumnType("datetime2");
 
                     b.Property<string>("Phone")
                         .HasMaxLength(20)

@@ -12,8 +12,5 @@ namespace WellTrack.Services.Identity.Application.Services
 		Task<UserDto> GetProfileAsync(Guid userId);
 
 		Task ChangePasswordAsync(Guid userId, ChangePasswordDto changePasswordDto);
-		Task<ApiResponse<string>> ForgotPasswordAsync(string email);
-
-		Task<ApiResponse<string>> ResetPasswordAsync(ResetPasswordRequestDto request);
 	}
 }
