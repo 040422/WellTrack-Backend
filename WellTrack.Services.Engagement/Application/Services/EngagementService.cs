@@ -146,41 +146,6 @@ namespace WellTrack.Services.Engagement.Application.Services
                 .ToList();
         }
 
-        public async Task<IEnumerable<AtRiskDto>> GetAtRiskAsync()
-        {
-            var all = (await _repository.GetAllAsync()).ToList();
-
-            // Group by employee — flag if their overall avg is Low AND not improving
-            return all
-                .GroupBy(e => e.EmployeeID)
-                .Where(g =>
-                {
-                    var avg      = (double)g.Average(e => e.TotalScore);
-                    var avgPrev  = g.Any(e => e.PreviousScore.HasValue)
-                        ? (double?)g.Where(e => e.PreviousScore.HasValue)
-                                    .Average(e => e.PreviousScore!.Value)
-                        : null;
-                    var notImproving = avgPrev == null || avg <= avgPrev;
-                    return avg < 40 && notImproving;
-                })
-                .Select(g =>
-                {
-                    // Surface the worst-performing program for this employee
-                    var worst = g.OrderBy(e => e.TotalScore).First();
-                    return new AtRiskDto
-                    {
-                        EmployeeId          = g.Key,
-                        TotalScore          = worst.TotalScore,
-                        PreviousScore       = worst.PreviousScore,
-                        EngagementLevel     = worst.EngagementLevel,
-                        ProgramId           = worst.ProgramID,
-                        DaysSinceCalculated = (int)(DateTime.UtcNow - worst.LastCalculatedAt).TotalDays,
-                    };
-                })
-                .OrderBy(x => x.TotalScore)
-                .ToList();
-        }
-
         public async Task<FactorHealthDto> GetFactorHealthAsync()
         {
             var all = (await _repository.GetAllAsync()).ToList();

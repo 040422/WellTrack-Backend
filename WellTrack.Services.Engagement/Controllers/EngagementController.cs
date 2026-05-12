@@ -56,15 +56,6 @@ namespace WellTrack.Services.Engagement.Controllers
             return Ok(new ApiResponse<IEnumerable<MostImprovedEntryDto>>(result));
         }
 
-        /// <summary>Employees with Low engagement whose score is not improving — action list for HR.</summary>
-        [HttpGet("at-risk")]
-        [Authorize(Roles = "HR,Admin")]
-        public async Task<ActionResult<ApiResponse<IEnumerable<AtRiskDto>>>> GetAtRisk()
-        {
-            var result = await _engagementService.GetAtRiskAsync();
-            return Ok(new ApiResponse<IEnumerable<AtRiskDto>>(result));
-        }
-
         /// <summary>Org-wide avg per factor as % of max — shows WHERE engagement is weak.</summary>
         [HttpGet("factor-health")]
         [Authorize(Roles = "HR,Admin")]

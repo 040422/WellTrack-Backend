@@ -19,9 +19,6 @@ namespace WellTrack.Services.Engagement.Application.Services
         /// <summary>Top-N employees with the biggest positive score delta since last calc.</summary>
         Task<IEnumerable<MostImprovedEntryDto>> GetMostImprovedAsync(int top = 10);
 
-        /// <summary>Employees with Low engagement whose score is not improving.</summary>
-        Task<IEnumerable<AtRiskDto>> GetAtRiskAsync();
-
         /// <summary>Org-wide avg per factor as % of max — shows WHERE engagement is weak.</summary>
         Task<FactorHealthDto> GetFactorHealthAsync();
 
