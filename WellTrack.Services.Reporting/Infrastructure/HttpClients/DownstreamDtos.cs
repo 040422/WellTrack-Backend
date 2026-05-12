@@ -29,8 +29,8 @@ public class DEngagementDto
     public Guid Id { get; set; }
     public Guid EmployeeID { get; set; }
     public Guid ProgramID { get; set; }
-    public decimal Score { get; set; }
-    public DateTime Date { get; set; }
+    public decimal TotalScore { get; set; }
+    public DateTime LastCalculatedAt { get; set; }
 }
 
 // ── Compliance service mirrors ────────────────────────────────────────────

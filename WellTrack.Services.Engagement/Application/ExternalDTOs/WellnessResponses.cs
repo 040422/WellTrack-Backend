@@ -11,6 +11,11 @@ namespace WellTrack.Services.Engagement.Application.ExternalDTOs
 		public T? Data { get; set; }
 	}
 
+	internal class ExternalPagedResult<T>
+	{
+		public List<T> Items { get; set; } = new();
+	}
+
 	internal class AttendanceResponse
 	{
 		public Guid EmployeeID { get; set; }

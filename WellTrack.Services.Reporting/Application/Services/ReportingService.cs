@@ -74,10 +74,10 @@ public class ReportingService : IReportingService
 
     public async Task<ProgramReportDto> GetProgramReportAsync()
     {
-        // Fetch from Wellness (5002) and Participation (5003) in parallel
-        var (programs, participations) = await FetchParallel(
-            GetList<DProgramDto>("WellnessClient", "/api/v1/programs"),
+        var (programsPaged, participations) = await FetchParallel(
+            GetPaged<DProgramDto>("WellnessClient", "/api/v1/programs?pageSize=1000"),
             GetList<DParticipationDto>("ParticipationClient", "/api/v1/participation"));
+        var programs = programsPaged.Items;
 
         int total     = programs.Count;
         int active    = programs.Count(p => p.Status == 1); // StatusType.Active
@@ -106,29 +106,31 @@ public class ReportingService : IReportingService
         if (engagements.Count == 0)
             return new EngagementReportDto();
 
-        double avgScore = engagements.Average(e => (double)e.Score);
+        double avgScore = engagements.Average(e => (double)e.TotalScore);
 
         // Per-employee averages to classify engagement level
         var empAvgs = engagements
             .GroupBy(e => e.EmployeeID)
-            .Select(g => g.Average(x => (double)x.Score))
+            .Select(g => g.Average(x => (double)x.TotalScore))
             .ToList();
 
         return new EngagementReportDto
         {
             TotalFeedbacks         = engagements.Count,
-            AverageRating          = Math.Round((decimal)avgScore / 2m, 1),   // 0-10 → 0-5 stars
+            AverageRating          = Math.Round((decimal)avgScore / 20m, 1),  // 0-100 → 0-5 stars
             AverageEngagementScore = Math.Round((decimal)avgScore, 2),
-            HighlyEngagedEmployees = empAvgs.Count(s => s >= 7),
-            LowEngagementEmployees = empAvgs.Count(s => s < 4)
+            HighlyEngagedEmployees = empAvgs.Count(s => s >= 70),             // 0-100 scale: high ≥ 70
+            LowEngagementEmployees = empAvgs.Count(s => s < 40)               // 0-100 scale: low < 40
         };
     }
 
     public async Task<ComplianceReportDto> GetComplianceReportAsync()
     {
-        var (audits, records) = await FetchParallel(
-            GetList<DAuditDto>("ComplianceClient", "/api/v1/audits"),
-            GetList<DComplianceRecordDto>("ComplianceClient", "/api/v1/compliance-records"));
+        var (auditsPaged, recordsPaged) = await FetchParallel(
+            GetPaged<DAuditDto>("ComplianceClient", "/api/v1/audits?pageSize=1000"),
+            GetPaged<DComplianceRecordDto>("ComplianceClient", "/api/v1/compliance-records?pageSize=1000"));
+        var audits  = auditsPaged.Items;
+        var records = recordsPaged.Items;
 
         int total   = audits.Count;
         int done    = audits.Count(a => a.Status is "Approved" or "Closed");
@@ -147,9 +149,10 @@ public class ReportingService : IReportingService
 
     public async Task<ParticipationTrendReportDto> GetParticipationTrendsAsync()
     {
-        var (participations, programs) = await FetchParallel(
+        var (participations, programsPaged) = await FetchParallel(
             GetList<DParticipationDto>("ParticipationClient", "/api/v1/participation"),
-            GetList<DProgramDto>("WellnessClient", "/api/v1/programs"));
+            GetPaged<DProgramDto>("WellnessClient", "/api/v1/programs?pageSize=1000"));
+        var programs = programsPaged.Items;
 
         var programMap = programs.ToDictionary(p => p.Id, p => p.Title);
 
@@ -167,14 +170,15 @@ public class ReportingService : IReportingService
             {
                 ProgramId    = g.Key,
                 Participants = g.Select(x => x.EmployeeID).Distinct().Count(),
-                DoneCount    = g.Count(x => x.Status == "Completed"),
+                DoneCount    = g.Count(x => x.Status is "Active" or "Joined" or "Completed"),
                 TotalCount   = g.Count()
             })
             .OrderByDescending(x => x.Participants)
             .Take(5)
+            .Where(x => programMap.ContainsKey(x.ProgramId))
             .Select(x => new ProgramParticipationStat
             {
-                ProgramName    = programMap.GetValueOrDefault(x.ProgramId, x.ProgramId.ToString()),
+                ProgramName    = programMap[x.ProgramId],
                 Participants   = x.Participants,
                 CompletionRate = x.TotalCount > 0
                     ? Math.Round(x.DoneCount / (double)x.TotalCount * 100, 1)
@@ -182,16 +186,24 @@ public class ReportingService : IReportingService
             })
             .ToList();
 
+        // Exclude current month — only show completed past months
+        var currentMonthLabel = DateTime.UtcNow.ToString("MMM yyyy", CultureInfo.InvariantCulture);
+
         var monthlyTrends = participations
             .GroupBy(p => p.Date.ToString("MMM yyyy", CultureInfo.InvariantCulture))
             .Select(g => new MonthlyTrendPoint
             {
                 Month               = g.Key,
                 Participants        = g.Select(x => x.EmployeeID).Distinct().Count(),
-                ActivitiesCompleted = g.Count(x => x.Status == "Completed")
+                ActivitiesCompleted = g.Count(x => x.Status is "Active" or "Joined" or "Completed")
             })
+            .Where(m => m.Month != currentMonthLabel)
             .OrderBy(m => DateTime.ParseExact(m.Month, "MMM yyyy", CultureInfo.InvariantCulture))
             .ToList();
+
+        // ── Month-over-month comparison ───────────────────────────────────
+        var current  = monthlyTrends.Count >= 1 ? monthlyTrends[^1] : null;
+        var previous = monthlyTrends.Count >= 2 ? monthlyTrends[^2] : null;
 
         return new ParticipationTrendReportDto
         {
@@ -199,22 +211,34 @@ public class ReportingService : IReportingService
             ActiveParticipants = activePax,
             ParticipationRate  = rate,
             TopPrograms        = topPrograms,
-            MonthlyTrends      = monthlyTrends
+            MonthlyTrends      = monthlyTrends,
+
+            CurrentMonth             = current?.Month  ?? string.Empty,
+            CurrentMonthParticipants = current?.Participants ?? 0,
+            CurrentMonthCompleted    = (int)(current?.ActivitiesCompleted ?? 0),
+            LastMonth                = previous?.Month ?? string.Empty,
+            LastMonthParticipants    = previous?.Participants ?? 0,
+            LastMonthCompleted       = (int)(previous?.ActivitiesCompleted ?? 0)
         };
     }
 
     public async Task<EngagementScoreReportDto> GetEngagementScoresAsync()
     {
-        var engagements = await GetList<DEngagementDto>("EngagementClient", "/api/v1/engagement");
+        var (engagements, usersPaged) = await FetchParallel(
+            GetList<DEngagementDto>("EngagementClient", "/api/v1/engagement"),
+            GetPaged<DUserDto>("IdentityClient", "/api/v1/users?pageSize=1000"));
 
         if (engagements.Count == 0)
             return new EngagementScoreReportDto();
 
-        double avgScore = engagements.Average(e => (double)e.Score);
+        // Build a name lookup: EmployeeID → Name
+        var userMap = usersPaged.Items.ToDictionary(u => u.Id, u => u.Name);
+
+        double avgScore = engagements.Average(e => (double)e.TotalScore);
 
         var empAvgs = engagements
             .GroupBy(e => e.EmployeeID)
-            .Select(g => new { Id = g.Key, Avg = g.Average(x => (double)x.Score) })
+            .Select(g => new { Id = g.Key, Avg = g.Average(x => (double)x.TotalScore) })
             .ToList();
 
         var topEmployees = empAvgs
@@ -222,17 +246,17 @@ public class ReportingService : IReportingService
             .Take(3)
             .Select(x => new EmployeeEngagementPoint
             {
-                Name  = x.Id.ToString("N")[..8],   // short ID until names are available
+                Name  = userMap.GetValueOrDefault(x.Id, x.Id.ToString("N")[..8]),
                 Score = Math.Round(x.Avg, 1)
             })
             .ToList();
 
         var trend = engagements
-            .GroupBy(e => e.Date.ToString("MMM yyyy", CultureInfo.InvariantCulture))
+            .GroupBy(e => e.LastCalculatedAt.ToString("MMM yyyy", CultureInfo.InvariantCulture))
             .Select(g => new EngagementTrendPoint
             {
                 Label       = g.Key,
-                Score       = Math.Round(g.Average(x => (double)x.Score), 1),
+                Score       = Math.Round(g.Average(x => (double)x.TotalScore), 1),
                 ActiveUsers = g.Select(x => x.EmployeeID).Distinct().Count()
             })
             .OrderBy(t => DateTime.ParseExact(t.Label, "MMM yyyy", CultureInfo.InvariantCulture))
@@ -241,9 +265,9 @@ public class ReportingService : IReportingService
         return new EngagementScoreReportDto
         {
             AverageScore       = Math.Round(avgScore, 2),
-            HighlyEngaged      = empAvgs.Count(x => x.Avg >= 7),
-            ModeratelyEngaged  = empAvgs.Count(x => x.Avg >= 4 && x.Avg < 7),
-            LowEngaged         = empAvgs.Count(x => x.Avg < 4),
+            HighlyEngaged      = empAvgs.Count(x => x.Avg >= 70),
+            ModeratelyEngaged  = empAvgs.Count(x => x.Avg >= 40 && x.Avg < 70),
+            LowEngaged         = empAvgs.Count(x => x.Avg < 40),
             TopEmployees       = topEmployees,
             Trend              = trend
         };
@@ -251,7 +275,6 @@ public class ReportingService : IReportingService
 
     public async Task<List<UserDistributionDto>> GetUserDistributionAsync()
     {
-        // GET /api/v1/users requires Admin role; returns PagedResult<UserDto>
         var paged = await GetPaged<DUserDto>("IdentityClient", "/api/v1/users?pageSize=1000");
         var users = paged.Items;
 

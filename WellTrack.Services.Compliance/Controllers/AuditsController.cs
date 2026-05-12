@@ -23,7 +23,7 @@ namespace WellTrack.Services.Compliance.Controllers
 		}
 
 		[HttpGet]
-		[Authorize(Roles = "Admin,ComplianceOfficer")]
+		[Authorize(Roles = "Admin,HR,ComplianceOfficer")]
 		public async Task<ActionResult<ApiResponse<PagedResult<AuditDto>>>> GetAll(
 			[FromQuery] int page = 1, [FromQuery] int pageSize = 9)
 		{
