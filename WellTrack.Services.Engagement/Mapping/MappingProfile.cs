@@ -1,38 +1,32 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using AutoMapper;
 using WellTrack.Services.Engagement.Application.DTOs;
 using WellTrack.Services.Engagement.Domain.Entities;
 
 namespace WellTrack.Services.Engagement.Mapping
 {
-	public class MappingProfile: Profile
+	public class MappingProfile : Profile
 	{
 		public MappingProfile()
 		{
-			// --- Engagement Mappings ---
-			CreateMap<EngagementEntity, EngagementDto>();
+			// ── Engagement ────────────────────────────────────────────────
+			// Entity → HR DTO (full breakdown for HR/Admin views)
+			CreateMap<EngagementEntity, HrEngagementDto>();
 
-			CreateMap<RecordEngagementDto, EngagementEntity>()
-				.ForMember(dest => dest.Id, opt => opt.Ignore())
-				.ForMember(dest => dest.Date, opt => opt.Ignore())
-				.ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-				.ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
-
-			// --- Feedback Mappings ---
+			// ── Feedback ──────────────────────────────────────────────────
 			CreateMap<Feedback, FeedbackDto>();
 
 			CreateMap<CreateFeedbackDto, Feedback>()
-				.ForMember(dest => dest.Id, opt => opt.Ignore())
-				.ForMember(dest => dest.Date, opt => opt.MapFrom(src => DateTime.UtcNow))
-				.ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-				.ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+				.ForMember(dest => dest.Id,            opt => opt.Ignore())
+				.ForMember(dest => dest.Date,          opt => opt.MapFrom(_ => DateTime.UtcNow))
+				.ForMember(dest => dest.CreatedAt,     opt => opt.Ignore())
+				.ForMember(dest => dest.UpdatedAt,     opt => opt.Ignore())
+				.ForMember(dest => dest.ActivityID,    opt => opt.MapFrom(src => src.ActivityId))
+				.ForMember(dest => dest.ActivityTitle, opt => opt.MapFrom(src => src.ActivityTitle));
 
 			CreateMap<UpdateFeedbackDto, Feedback>()
-				.ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => DateTime.UtcNow))
-				// Ignore fields that shouldn't be changed during a simple update
-				.ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
+				.ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))
+				// Only overwrite non-null values so partial updates work correctly
+				.ForAllMembers(opt => opt.Condition((_, _, srcMember) => srcMember != null));
 		}
 	}
 }

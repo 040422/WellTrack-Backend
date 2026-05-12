@@ -60,6 +60,22 @@ public class UsersController : ControllerBase
 	}
 
 
+	// Lightweight, role-restricted lookup that HR / Admin use to populate
+	// "Assign Coach" dropdowns. Returns only Active users with the Coach role,
+	// so HR doesn't gain visibility into the full user table.
+	[HttpGet("coaches")]
+	[Authorize(Roles = "Admin,HR")]
+	public async Task<ActionResult<ApiResponse<List<UserDto>>>> GetCoaches()
+	{
+		// Page through "Coach" filter — pageSize 1000 covers any realistic org size.
+		var paged = await userService.GetUsersAsync(1, 1000, "Coach");
+		var activeCoaches = paged.Items
+			.Where(u => string.Equals(u.Status, "Active", StringComparison.OrdinalIgnoreCase))
+			.ToList();
+		return Ok(new ApiResponse<List<UserDto>>(activeCoaches));
+	}
+
+
 	[HttpGet("{id}")]
 	[Authorize(Roles = "Admin")]
 	public async Task<ActionResult<ApiResponse<UserDto>>> GetUser([FromRoute] Guid id)

@@ -23,14 +23,16 @@ namespace WellTrack.Services.Compliance.Controllers
 		}
 
 		[HttpGet]
-		public async Task<ActionResult<ApiResponse<IEnumerable<AuditDto>>>> GetAll()
+		[Authorize(Roles = "Admin,HR,ComplianceOfficer")]
+		public async Task<ActionResult<ApiResponse<PagedResult<AuditDto>>>> GetAll(
+			[FromQuery] int page = 1, [FromQuery] int pageSize = 9)
 		{
-			var audits = await _auditService.GetAllAuditsAsync();
-			return Ok(new ApiResponse<IEnumerable<AuditDto>>(audits));
+			var data = await _auditService.GetPagedAuditsAsync(page, pageSize);
+			return Ok(new ApiResponse<PagedResult<AuditDto>>(data, "Audits retrieved."));
 		}
 
 		[HttpPost]
-		[Authorize(Roles = "ComplianceOfficer,Admin")]
+		[Authorize(Roles = "ComplianceOfficer")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Create([FromBody] CreateAuditDto dto)
 		{
 
@@ -44,7 +46,7 @@ namespace WellTrack.Services.Compliance.Controllers
 		}
 
 		[HttpPatch("{id}/submit")]
-		[Authorize(Roles = "ComplianceOfficer,Admin")]
+		[Authorize(Roles = "ComplianceOfficer")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Submit(Guid id)
 		{
 			var audit = await _auditService.SubmitAuditAsync(id);
@@ -59,20 +61,13 @@ namespace WellTrack.Services.Compliance.Controllers
 			return Ok(new ApiResponse<AuditDto>(audit, "Audit approved"));
 		}
 
+		// Reject auto-closes the audit (terminal state) and stores the rejection reason.
 		[HttpPatch("{id}/reject")]
 		[Authorize(Roles = "Admin")]
 		public async Task<ActionResult<ApiResponse<AuditDto>>> Reject(Guid id, [FromBody] RejectAuditDto dto)
 		{
 			var audit = await _auditService.RejectAuditAsync(id, dto);
-			return Ok(new ApiResponse<AuditDto>(audit, "Audit Rejected"));
-		}
-
-		[HttpPatch("{id}/close")]
-		[Authorize(Roles = "Admin")]
-		public async Task<ActionResult<ApiResponse<AuditDto>>> CloseAuditAsync(Guid id, [FromBody] CloseAuditDto dto)
-		{
-			var audit = await _auditService.CloseAuditAsync(id, dto);
-			return Ok(new ApiResponse<AuditDto>(audit, "Audit closed"));
+			return Ok(new ApiResponse<AuditDto>(audit, "Audit rejected and closed"));
 		}
 	}
 }

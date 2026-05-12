@@ -5,6 +5,7 @@ using AutoMapper;
 using WellTrack.Services.Compliance.Application.DTOs;
 using WellTrack.Services.Compliance.Domain.Entities;
 using WellTrack.Services.Compliance.Repository;
+using WellTrack.SharedKernel.Wrappers;
 
 namespace WellTrack.Services.Compliance.Application.Services
 {
@@ -55,16 +56,27 @@ namespace WellTrack.Services.Compliance.Application.Services
 			return _mapper.Map<PolicyDto>(existingPolicy);
 		}
 
-		public async Task<bool> SetPolicyStatusAsync(Guid id, PolicyStatus newStatus)
+		public async Task<bool> DeletePolicyAsync(Guid id)
 		{
 			var policy = await _repo.GetByIdAsync(id);
 			if (policy == null) return false;
 
-			policy.Status = newStatus;
-			policy.UpdatedAt = DateTime.UtcNow;
-
-			await _repo.UpdateAsync(policy);
+			await _repo.DeleteAsync(policy);
 			return true;
+		}
+
+		public async Task<PagedResult<PolicyDto>> GetPagedPoliciesAsync(int page, int pageSize)
+		{
+			var all   = (await _repo.GetAllAsync()).ToList();
+			var total = all.Count;
+			var items = all.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+			return new PagedResult<PolicyDto>
+			{
+				Items      = _mapper.Map<List<PolicyDto>>(items),
+				TotalCount = total,
+				Page       = page,
+				PageSize   = pageSize
+			};
 		}
 	}
 }

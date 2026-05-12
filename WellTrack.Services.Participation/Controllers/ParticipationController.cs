@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WellTrack.Services.Participation.Application.Services;
 using WellTrack.Services.Participation.Application.DTOs;
+using WellTrack.Services.Participation.Services;
 using WellTrack.SharedKernel.Interfaces;
 using WellTrack.SharedKernel.Wrappers;
 
@@ -16,18 +17,30 @@ namespace WellTrack.Services.Participation.Controllers
 	{
 		private readonly IParticipationService _services;
 		private readonly ICurrentUserService _currentUserService;
+		private readonly EngagementTrigger _engagement;
 
-		public ParticipationController(IParticipationService services, ICurrentUserService currentUserService)
+		public ParticipationController(
+			IParticipationService services,
+			ICurrentUserService currentUserService,
+			EngagementTrigger engagement)
 		{
-			_services = services;
+			_services           = services;
 			_currentUserService = currentUserService;
+			_engagement         = engagement;
 		}
 
 		[HttpPost("join-activity")]
 		public async Task<ActionResult<ApiResponse<object>>> JoinActivity([FromBody] JoinActivityRequest req)
 		{
-			var employeeId = _currentUserService.UserId;
+			var employeeId      = _currentUserService.UserId;
 			var participationId = await _services.JoinActivityAsync(employeeId, req);
+
+			// Trigger engagement recalc — joining an activity boosts activity + consistency scores
+			_engagement.Trigger(
+				employeeId,
+				req.ProgramId,
+				Request.Headers.Authorization.ToString());
+
 			return Ok(new ApiResponse<object>(new { participationId }, "Activity joined successfully"));
 		}
 
@@ -45,10 +58,13 @@ namespace WellTrack.Services.Participation.Controllers
 		}
 
 		[HttpGet("my")]
-		public async Task<ActionResult<ApiResponse<IEnumerable<ParticipationDto>>>> GetMine()
+		public async Task<ActionResult<ApiResponse<PagedResult<ParticipationDto>>>> GetMine(
+			[FromQuery] int page = 1,
+			[FromQuery] int pageSize = 9,
+			[FromQuery] string? status = null)
 		{
-			var participations = await _services.GetByEmployeeIdAsync(_currentUserService.UserId);
-			return Ok(new ApiResponse<IEnumerable<ParticipationDto>>(participations));
+			var data = await _services.GetPagedMineAsync(_currentUserService.UserId, page, pageSize, status);
+			return Ok(new ApiResponse<PagedResult<ParticipationDto>>(data));
 		}
 
 		[HttpPost]

@@ -1,1075 +1,649 @@
 {
     "Routes": [
 
-        {
-            "UpstreamPathTemplate": "/api/v1/auth/login",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/auth/login",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ]
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/auth/logout",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/auth/logout",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/auth/profile",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/auth/profile",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/auth/change-password",
-            "UpstreamHttpMethod": [ "PUT" ],
-            "DownstreamPathTemplate": "/api/v1/auth/change-password",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/auth/forgot-password",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/auth/forgot-password",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ]
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/auth/reset-password",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/auth/reset-password",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ]
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/auth/login",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/auth/login",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ]
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/auth/logout",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/auth/logout",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/auth/profile",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/auth/profile",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/auth/change-password",
+      "UpstreamHttpMethod": [ "PUT" ],
+      "DownstreamPathTemplate": "/api/v1/auth/change-password",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/users/me/change-password",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/users/me/change-password",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/users/me",
-            "UpstreamHttpMethod": [ "GET", "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/users/me",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/users/{id}/{action}",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/users/{id}/{action}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/users/{id}",
-            "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ],
-            "DownstreamPathTemplate": "/api/v1/users/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/users",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/users",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/users/me/change-password",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/users/me/change-password",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/users/me",
+      "UpstreamHttpMethod": [ "GET", "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/users/me",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/users/{id}/{action}",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/users/{id}/{action}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/users/{id}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/users/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/users",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/users",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/audit-logs",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/audit-logs",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/audit-logs",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/audit-logs",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/employees/{id}",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/employees/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/employees",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/employees",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5001
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/employees/{id}",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/employees/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/employees",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/employees",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5001 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/programs/{id}/deactivate",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/programs/{id}/deactivate",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/programs/{id}",
-            "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ],
-            "DownstreamPathTemplate": "/api/v1/programs/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/programs",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/programs",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/programs/{id}/deactivate",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/programs/{id}/deactivate",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/programs/{id}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/programs/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/programs",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/programs",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/activities/{id}/assign-coach",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/activities/{id}/assign-coach",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/activities/{id}/complete",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/activities/{id}/complete",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/activities/{id}/leaderboard",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/activities/{id}/leaderboard",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/activities",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/activities",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/activities/{id}/assign-coach",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/activities/{id}/assign-coach",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/activities/{id}/complete",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/activities/{id}/complete",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/activities/{id}/leaderboard",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/activities/{id}/leaderboard",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/activities",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/activities",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/all",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/all",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/Upcoming",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/Upcoming",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/stats",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/stats",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/{id}/session",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/{id}/session",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/{id}/status",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/{id}/status",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/{id}/partipants",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/{id}/partipants",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/{id}/attendance",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/{id}/attendance",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/{id}/resources",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/{id}/resources",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions/{id}/feedback",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions/{id}/feedback",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/Sessions",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/Sessions",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5002
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/all",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/all",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/Upcoming",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/Upcoming",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/stats",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/stats",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/{id}/session",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/{id}/session",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/{id}/status",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/{id}/status",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/{id}/partipants",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/{id}/partipants",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/{id}/attendance",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/{id}/attendance",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/{id}/resources",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/{id}/resources",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions/{id}/feedback",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions/{id}/feedback",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/Sessions",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/Sessions",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5002 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/goals/{id}/progress",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/goals/{id}/progress",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/goals/{id}",
-            "UpstreamHttpMethod": [ "PUT", "DELETE" ],
-            "DownstreamPathTemplate": "/api/v1/goals/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/goals",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/goals",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/goals/{id}/progress",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/goals/{id}/progress",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/goals/{id}",
+      "UpstreamHttpMethod": [ "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/goals/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/goals",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/goals",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/participation/join-activity",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/participation/join-activity",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/participation/my",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/participation/my",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/participation",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/participation",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/participation/join-activity",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/participation/join-activity",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/participation/my",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/participation/my",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/participation",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/participation",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/recommendations/{id}/approve",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/recommendations/{id}/approve",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/recommendations/{id}/reject",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/recommendations/{id}/reject",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/recommendations/pending",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/recommendations/pending",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/recommendations/approved",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/recommendations/approved",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/recommendations/my",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/recommendations/my",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/recommendations",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/recommendations",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5003
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/recommendations/{id}/approve",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/recommendations/{id}/approve",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/recommendations/{id}/reject",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/recommendations/{id}/reject",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/recommendations/pending",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/recommendations/pending",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/recommendations/approved",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/recommendations/approved",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/recommendations/my",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/recommendations/my",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/recommendations",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/recommendations",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5003 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/engagement/my",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/engagement/my",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/engagement/employee/{employeeId}",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/engagement/employee/{employeeId}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/engagement/program/{programId}/average",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/engagement/program/{programId}/average",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/engagement/program/{programId}/leaderboard",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/engagement/program/{programId}/leaderboard",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/engagement/program/{programId}",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/engagement/program/{programId}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/engagement",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/engagement",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/engagement/my",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/engagement/my",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/engagement/employee/{employeeId}",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/engagement/employee/{employeeId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/engagement/program/{programId}/average",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/engagement/program/{programId}/average",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/engagement/program/{programId}/leaderboard",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/engagement/program/{programId}/leaderboard",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/engagement/program/{programId}",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/engagement/program/{programId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/engagement",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/engagement",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/feedback/program/{programId}/stats",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/feedback/program/{programId}/stats",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/feedback",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/feedback",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5004
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/feedback/program/{programId}/stats",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/feedback/program/{programId}/stats",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/feedback",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/feedback",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5004 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/audits/{id}/submit",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/audits/{id}/submit",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/audits/{id}/approve",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/audits/{id}/approve",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/audits/{id}/reject",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/audits/{id}/reject",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/audits/{id}/close",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/audits/{id}/close",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/audits",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/audits",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/audits/{id}/submit",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/audits/{id}/submit",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/audits/{id}/approve",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/audits/{id}/approve",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/audits/{id}/reject",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/audits/{id}/reject",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/audits/{id}/close",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/audits/{id}/close",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/audits",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/audits",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/stats",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/stats",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/assign",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/assign",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/mark-inprogress",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/mark-inprogress",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/resolve",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/resolve",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/verify",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/verify",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/close",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/close",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records/{id}",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/compliance-records",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/compliance-records",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/stats",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/stats",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/assign",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/assign",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/mark-inprogress",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/mark-inprogress",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/resolve",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/resolve",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/verify",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/verify",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/{id}/close",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/{id}/close",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records/{id}",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/compliance-records",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/compliance-records",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/policies/{id}/status",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/policies/{id}/status",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/policies/{id}",
-            "UpstreamHttpMethod": [ "GET", "PUT" ],
-            "DownstreamPathTemplate": "/api/v1/policies/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/policies",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/policies",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5005
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/policies/{id}/status",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/policies/{id}/status",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/policies/{id}",
+      "UpstreamHttpMethod": [ "GET", "PUT" ],
+      "DownstreamPathTemplate": "/api/v1/policies/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/policies",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/policies",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5005 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/programs",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/programs",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/engagement",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/engagement",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/complaince",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/complaince",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/participation",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/participation",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/participation-trends",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/participation-trends",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/engagement-scores",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/engagement-scores",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/reports/user-distribution",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/reports/user-distribution",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5006
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/programs",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/programs",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/engagement",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/engagement",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/complaince",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/complaince",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/participation",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/participation",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/participation-trends",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/participation-trends",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/engagement-scores",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/engagement-scores",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/reports/user-distribution",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/reports/user-distribution",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5006 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
 
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications/admin-notifications",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/notifications/admin-notifications",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications/unread-count",
-            "UpstreamHttpMethod": [ "GET" ],
-            "DownstreamPathTemplate": "/api/v1/notifications/unread-count",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications/email/{userId}",
-            "UpstreamHttpMethod": [ "POST" ],
-            "DownstreamPathTemplate": "/api/v1/notifications/email/{userId}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications/{id}/read",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/notifications/{id}/read",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications/{id}",
-            "UpstreamHttpMethod": [ "DELETE" ],
-            "DownstreamPathTemplate": "/api/v1/notifications/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications",
-            "UpstreamHttpMethod": [ "GET", "POST" ],
-            "DownstreamPathTemplate": "/api/v1/notifications",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        },
-        {
-            "UpstreamPathTemplate": "/api/v1/notifications/mark-all-read",
-            "UpstreamHttpMethod": [ "PATCH" ],
-            "DownstreamPathTemplate": "/api/v1/notifications/mark-all-read",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5007
-                }
-            ],
-            "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
-        }
+    {
+      "UpstreamPathTemplate": "/api/v1/notifications/admin-notifications",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/notifications/admin-notifications",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5007 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/notifications/unread-count",
+      "UpstreamHttpMethod": [ "GET" ],
+      "DownstreamPathTemplate": "/api/v1/notifications/unread-count",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5007 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/notifications/email/{userId}",
+      "UpstreamHttpMethod": [ "POST" ],
+      "DownstreamPathTemplate": "/api/v1/notifications/email/{userId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5007 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/notifications/{id}/read",
+      "UpstreamHttpMethod": [ "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/notifications/{id}/read",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5007 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/notifications/{id}",
+      "UpstreamHttpMethod": [ "DELETE" ],
+      "DownstreamPathTemplate": "/api/v1/notifications/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5007 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    },
+    {
+      "UpstreamPathTemplate": "/api/v1/notifications",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "DownstreamPathTemplate": "/api/v1/notifications",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "localhost", "Port": 5007 } ],
+      "AuthenticationOptions": { "AuthenticationProviderKey": "Bearer" }
+    }
 
     ],
   "GlobalConfiguration": {
-    "BaseUrl": "http://localhost:5000"
+    "BaseUrl": "http://localhost:5000",
+    "DownstreamScheme": "http"
   }
 }

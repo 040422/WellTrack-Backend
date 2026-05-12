@@ -30,6 +30,10 @@ builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddHttpClient("NotificationClient",
     c => c.BaseAddress = new Uri(builder.Configuration["ServiceUrls:Notification"]!));
 
+// ── HTTP client + engagement trigger ─────────────────────────────────────
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<WellTrack.Services.Participation.Services.EngagementTrigger>();
+
 // ── Business Logic ────────────────────────────────────────────────────────
 builder.Services.AddParticipationModules();
 
