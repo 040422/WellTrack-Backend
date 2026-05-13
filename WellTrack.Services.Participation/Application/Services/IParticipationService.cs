@@ -13,5 +13,6 @@ namespace WellTrack.Services.Participation.Application.Services
 		Task<ParticipationDto> CreateParticipationAsync(CreateParticipationDto createParticipationDto);
 		Task<Guid> JoinActivityAsync(Guid employeeId, JoinActivityRequest req);
 		Task<PagedResult<ParticipationDto>> GetPagedMineAsync(Guid employeeId, int page, int pageSize, string? status = null);
+		Task CompleteByActivityAsync(Guid activityId);
 	}
 }

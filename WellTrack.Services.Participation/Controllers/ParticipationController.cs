@@ -67,6 +67,13 @@ namespace WellTrack.Services.Participation.Controllers
 			return Ok(new ApiResponse<PagedResult<ParticipationDto>>(data));
 		}
 
+		[HttpPost("complete-by-activity/{activityId}")]
+		public async Task<ActionResult<ApiResponse<object>>> CompleteByActivity(Guid activityId)
+		{
+			await _services.CompleteByActivityAsync(activityId);
+			return Ok(new ApiResponse<object>(null, "Participation records completed"));
+		}
+
 		[HttpPost]
 		public async Task<ActionResult<ApiResponse<ParticipationDto>>> Create([FromBody] CreateParticipationDto createParticipationDto)
 		{

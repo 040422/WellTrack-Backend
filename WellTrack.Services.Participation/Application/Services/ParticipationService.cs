@@ -71,6 +71,18 @@ namespace WellTrack.Services.Participation.Application.Services
 
 		// ─── Pagination ────────────────────────────────────────────────────
 
+		public async Task CompleteByActivityAsync(Guid activityId)
+		{
+			var records = (await _participationRepository.FindAsync(
+				p => p.ActivityID == activityId && p.Status == SharedKernel.Enum.StatusType.Active))
+				.ToList();
+			foreach (var r in records)
+			{
+				r.Status = SharedKernel.Enum.StatusType.Completed;
+				await _participationRepository.UpdateAsync(r);
+			}
+		}
+
 		public async Task<PagedResult<ParticipationDto>> GetPagedMineAsync(
 			Guid employeeId, int page, int pageSize, string? status = null)
 		{

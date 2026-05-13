@@ -30,6 +30,7 @@ builder.Services.AddJwtAuthentication(builder.Configuration);
 // ── HTTP clients (used by EngagementTrigger) ──────────────────────────────
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<WellTrack.Services.Wellness.Services.EngagementTrigger>();
+builder.Services.AddScoped<WellTrack.Services.Wellness.Services.ParticipationTrigger>();
 
 // ── Business Logic ────────────────────────────────────────────────────────
 builder.Services.AddWellnessModule();

@@ -18,15 +18,18 @@ namespace WellTrack.Services.Wellness.Controllers
 		private readonly IActivityService _activityService;
 		private readonly ICurrentUserService _currentUser;
 		private readonly EngagementTrigger _engagement;
+		private readonly ParticipationTrigger _participation;
 
 		public ActivitiesController(
 			IActivityService activityService,
 			ICurrentUserService currentUser,
-			EngagementTrigger engagement)
+			EngagementTrigger engagement,
+			ParticipationTrigger participation)
 		{
 			_activityService = activityService;
 			_currentUser     = currentUser;
 			_engagement      = engagement;
+			_participation   = participation;
 		}
 
 		[HttpGet]
@@ -88,6 +91,7 @@ namespace WellTrack.Services.Wellness.Controllers
 		public async Task<ActionResult<ApiResponse<ActivityDto>>> MarkComplete(Guid id)
 		{
 			var activity = await _activityService.CompleteActivityAsync(id);
+			_participation.CompleteActivity(id, Request.Headers.Authorization.ToString());
 			return Ok(new ApiResponse<ActivityDto>(activity, "Activity marked as completed"));
 		}
 
